@@ -17,8 +17,8 @@ We are going to represent in with R classes some data servers. We make the assum
 A class DataSet simulate a basic data dictionary and the data itself. The following fields and methods:
 
 **Fields:** 
-*meda.data (list) (public)
-*  data (data.frame)(public)
+* meda.data (list) (public)
+* data (data.frame)(public)
 
 **Methods:** 
 * initialize(meta.data, data) (public)
@@ -110,7 +110,8 @@ Connection <- R6Class("Connection", list(
                         stopifnot(is.R6(server))
                         self$servers[[server.name]] <- server
                       },
-                      upload = function(server.name, path.to.data, meta.data, dataset.name)
+                      upload = function(server.name, path.to.data, 
+                                        meta.data, dataset.name)
                       {
                         stopifnot(is.character(server.name))
                         stopifnot(file.exists(path.to.data))
