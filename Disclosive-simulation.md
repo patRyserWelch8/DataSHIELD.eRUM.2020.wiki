@@ -63,3 +63,7 @@ Server  <- R6Class("Server", list(
   
 ))
 ```
+
+
+## Connection simulation
+In a client-server architecture, the client and the server communicate by exchanging some messages. Those are referred as _requests_ and _responses_. 
