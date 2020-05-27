@@ -1,4 +1,3 @@
-# Disclosive architecture
 
 ## Useful readings
 
@@ -11,7 +10,11 @@ The code and examples simulate a client-server architecture. The server stores s
 ## Server Simulation
 We are going to represent in with R classes some data servers. We make the assumptions a server holds several datasets. The latter have each some data and a data dictionary.  This class will be latter on extended to demonstrate some of the programming techniques DataSHIELD programmers experience. No encapsulation is yet to be applied; this will be added at a later stage.
 
+
 **Resources:** [TutorialDisclosive/R_Scripts_disclosive/disclosive_server.R](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/TutorialDisclosive/R_Scripts_disclosive/disclosive_server.R)
+
+### Practice
+Readers can implement each class based on the description given below. A solution is provided in the aforementioned scripts. It is simple to keep the simulation easy to understand. However, readers can implement their own version with a many error checking as they wishes.
 
 ### DataSet class
 A class DataSet simulate a basic data dictionary and the data itself. The following fields and methods:
@@ -24,6 +27,8 @@ A class DataSet simulate a basic data dictionary and the data itself. The follow
 * initialize(meta.data, data) (public)
 
 The meta data provides the names of the columns of the data frame. The data frames simulates a a single table database (Flat database).
+
+
 
 **Possible solution:**
 
