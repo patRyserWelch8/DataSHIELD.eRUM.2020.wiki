@@ -9,26 +9,56 @@
 The code and examples simulate a client-server architecture. The server stores some datasets with some basic metadata. Object-oriented programming offers valuable features to present some concepts and ideas behind DataSHIELD.
 
 ## Server Simulation
-The first element to create is a class DataSet with the following fields and methods:
+We are going to represent in with R classes some data servers. We make the assumptions a server holds several datasets. The latter have each some data and a data dictionary.  This class will be latter on extended to demonstrate some of the programming techniques DataSHIELD programmers experience. No encapsulation is yet to be applied; this will be added at a later stage.
+
+
+### DataSet class
+A class DataSet simulate a basic data dictionary and the data itself. The following fields and methods:
 
 * **Fields:** meda.data (list), data (data.frame)
 * **Methods:** initialize(meta.data, data) (public)
 
-No encapsulation is yet to be applied; this will be added at a later stage.
+The meta data provides the names of the columns of the data frame. The data frames simulates a a single table database (Flat database).
 
-``>DataSet <- R6Class("DataSet", list(
->           meta.data = list(),
->           data = data.frame(),
->           initialize = function(meta.data, data)
->           {
->              stopifnot(is.list(meta.data), is.data.frame(data))
->              stopifnot(length(meta.data) == ncol(data))
->              
->              self$meta.data      <- meta.data
->              self$data           <- data
->              colnames(self$data) <- self$meta.data
->           }
-> ))
+**Possible solution:**
 
+```
+DataSet <- R6Class("DataSet", list(
+           meta.data = list(),
+           data = data.frame(),
+           initialize = function(meta.data, data)
+           {
+              stopifnot(is.list(meta.data), is.data.frame(data))
+              stopifnot(length(meta.data) == ncol(data))
+              
+              self$meta.data      <- meta.data
+              self$data           <- data
+              colnames(self$data) <- self$meta.data
+           }
+ ))
+```
 
+### Server class
+A class DataSet simulate a basic data dictionary and the data itself. The following fields and methods:
 
+* **Fields:** data.sets(list)
+* **Methods:** initialize() (public), upload(meta.data, data, name) (public) 
+
+The datasets field represents a collection of the class Dataset. It simulates any data servers can hold none or many different datasets. Each dataset is given a unique name; the latter becomes the tag of each element of a list.
+
+**Possible solution:**
+```
+Server  <- R6Class("Server", list(
+           datasets = NULL, 
+           initaliaze = function()
+           {
+             self$datasets <- list()
+           },
+           upload = function(meta.data, data, name)
+           {
+             new.dataset <- DataSet$new(meta.data, data)
+             self$datasets[[name]] <- new.dataset
+           }
+  
+))
+```
