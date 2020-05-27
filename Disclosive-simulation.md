@@ -16,8 +16,12 @@ We are going to represent in with R classes some data servers. We make the assum
 ### DataSet class
 A class DataSet simulate a basic data dictionary and the data itself. The following fields and methods:
 
-* **Fields:** meda.data (list), data (data.frame)
-* **Methods:** initialize(meta.data, data) (public)
+**Fields:** 
+*meda.data (list) (public)
+*  data (data.frame)(public)
+
+**Methods:** 
+* initialize(meta.data, data) (public)
 
 The meta data provides the names of the columns of the data frame. The data frames simulates a a single table database (Flat database).
 
@@ -42,8 +46,12 @@ DataSet <- R6Class("DataSet", list(
 ### Server class
 A class DataSet simulate a basic data dictionary and the data itself. The following fields and methods:
 
-* **Fields:** data.sets(list)
-* **Methods:** initialize() (public), upload(meta.data, data, name) (public) 
+**Fields:** 
+* data.sets(list) (public)
+
+**Methods:** 
+* initialize() (public)
+* upload(meta.data, data, name) (public) 
 
 The datasets field represents a collection of the class Dataset. It simulates any data servers can hold none or many different datasets. Each dataset is given a unique name; the latter becomes the tag of each element of a list.
 
@@ -64,9 +72,52 @@ Server  <- R6Class("Server", list(
 ))
 ```
 
-
 ## Connection simulation
 In a client-server architecture, the client and the server communicate by exchanging some messages. Those are referred as _requests_ and _responses_.  A simulation of these ideas can be modelled using the memory address of a  n instantiation of a Server class as the unique address of the server.  The requests are the call made to access the fields or call a method. The responses are (loosely) modelled by the valued returned. If no value is return, then it is assumed no response is required. 
 
 **Resources:** [TutorialDisclosive/R_Scripts_disclosive/disclosive_client.R](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/TutorialDisclosive/R_Scripts_disclosive/disclosive_client.R)
 
+### Connection class
+
+A class named _Connection_ holds some unique addresses to the servers. The latter are the references to an instantiation of a Server class. 
+
+**Fields:** 
+* servers(list) (public)
+
+**Methods:** 
+* initialize() (public) 
+* start.server() (public)
+* connect(public) 
+* upload(server.name, path.to.data, meta.data, dataset.name) (public)
+
+The servers field represents the existing connections to some servers. The method _start.server_ instantiates the class Server and return a Server object. The Method _connect_ adds a new server to the servers list. Finally the method _upload_ provides a tool to upload a data set to an existing server. 
+
+**Possible solution:**
+```
+Connection <- R6Class("Connection", list(
+                      servers = NULL,
+                      initaliaze = function()
+                      {
+                        self$server <- list()
+                      },
+                      start.server = function()
+                      {
+                        return(Server$new())
+                      },
+                      connect = function(server.name,server)
+                      {
+                        stopifnot(is.character(server.name))
+                        stopifnot(is.R6(server))
+                        self$servers[[server.name]] <- server
+                      },
+                      upload = function(server.name, path.to.data, meta.data, dataset.name)
+                      {
+                        stopifnot(is.character(server.name))
+                        stopifnot(file.exists(path.to.data))
+                        stopifnot(is.list(meta.data))
+                        stopifnot(server.name %in% names(self$servers))
+                        data <- read_csv(path.to.data)
+                        self$servers[[server.name]]$upload(meta.data, data, dataset.name)
+                      }
+))
+```
