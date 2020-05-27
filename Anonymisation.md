@@ -48,5 +48,5 @@ print(connections$servers[["London"]]$datasets[["classic"]]$data[,c("Author","Ti
 ```
 
 ## Practice
-Using the **TutorialAnonymised** available in the repository, retrieve more data from the data stored in the servers. 
+Using the **TutorialAnonymised**  scripts available in the repository, retrieve more data from the data stored in the servers. 
 
