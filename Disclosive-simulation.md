@@ -132,7 +132,7 @@ Connection <- R6Class("Connection", list(
 ))
 ```
 
-## Client script
+# Client script
 In this example a R script uses an instantiation of the class _Connection_ to (1) start a server, (2) connect to the server, (3) upload the data from the server, (4) retrieve the data stored in a server.
 
 **Resources:** [TutorialDisclosive/R_Scripts_disclosive/main_disclosive.R](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/TutorialDisclosive/R_Scripts_disclosive/main_disclosive.R)
