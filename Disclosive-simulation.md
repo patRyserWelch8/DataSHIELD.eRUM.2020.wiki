@@ -16,19 +16,19 @@ The first element to create is a class DataSet with the following fields and met
 
 No encapsulation is yet to be applied; this will be added at a later stage.
 
-``DataSet <- R6Class("DataSet", list(
-          meta.data = list(),
-          data = data.frame(),
-          initialize = function(meta.data, data)
-          {
-             stopifnot(is.list(meta.data), is.data.frame(data))
-             stopifnot(length(meta.data) == ncol(data))
-             
-             self$meta.data      <- meta.data
-             self$data           <- data
-             colnames(self$data) <- self$meta.data
-          }
-))
+``>DataSet <- R6Class("DataSet", list(
+>           meta.data = list(),
+>           data = data.frame(),
+>           initialize = function(meta.data, data)
+>           {
+>              stopifnot(is.list(meta.data), is.data.frame(data))
+>              stopifnot(length(meta.data) == ncol(data))
+>              
+>              self$meta.data      <- meta.data
+>              self$data           <- data
+>              colnames(self$data) <- self$meta.data
+>           }
+> ))
 
 
 
