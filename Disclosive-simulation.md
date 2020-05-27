@@ -66,4 +66,4 @@ Server  <- R6Class("Server", list(
 
 
 ## Connection simulation
-In a client-server architecture, the client and the server communicate by exchanging some messages. Those are referred as _requests_ and _responses_. 
+In a client-server architecture, the client and the server communicate by exchanging some messages. Those are referred as _requests_ and _responses_.  A simulation of these ideas can be modelled using the memory address of a  n instantiation of a Server class as the unique address of the server.  The requests are the call made to access the fields or call a method. The responses are (loosely) modelled by the valued returned. If no value is return, then it is assumed no response is required. 
