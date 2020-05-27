@@ -1,22 +1,22 @@
 
-## Useful readings
+# Useful readings
 
 * [S6 classes documentation](https://cran.r-project.org/web/packages/R6/R6.pdf)
 * [Object Oriented Programming Paradigm](https://www.tutorialspoint.com/human_computer_interface/object_oriented_programming.htm)
 
-## Purpose
+# Purpose
 The code and examples simulate a client-server architecture. The server stores some datasets with some basic metadata. Object-oriented programming offers valuable features to present some concepts and ideas behind DataSHIELD.
 
-## Server Simulation
+# Server Simulation
 We are going to represent in with R classes some data servers. We make the assumptions a server holds several datasets. The latter have each some data and a data dictionary.  This class will be latter on extended to demonstrate some of the programming techniques DataSHIELD programmers experience. No encapsulation is yet to be applied; this will be added at a later stage.
 
 
 **Resources:** [TutorialDisclosive/R_Scripts_disclosive/disclosive_server.R](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/TutorialDisclosive/R_Scripts_disclosive/disclosive_server.R)
 
-### Practice
+## Practice
 Readers can implement each class based on the description given below. A solution is provided in the aforementioned scripts. It is simple to keep the simulation easy to understand. However, readers can implement their own version with a many error checking as they wishes.
 
-### DataSet class
+## DataSet class
 A class DataSet simulate a basic data dictionary and the data itself. The following fields and methods:
 
 **Fields:** 
@@ -48,7 +48,7 @@ DataSet <- R6Class("DataSet", list(
  ))
 ```
 
-### Server class
+## Server class
 A class DataSet simulate a basic data dictionary and the data itself. The following fields and methods:
 
 **Fields:** 
@@ -77,12 +77,16 @@ Server  <- R6Class("Server", list(
 ))
 ```
 
-## Connection simulation
+# Connection simulation
 In a client-server architecture, the client and the server communicate by exchanging some messages. Those are referred as _requests_ and _responses_.  A simulation of these ideas can be modelled using the memory address of a  n instantiation of a Server class as the unique address of the server.  The requests are the call made to access the fields or call a method. The responses are (loosely) modelled by the valued returned. If no value is return, then it is assumed no response is required. 
 
 **Resources:** [TutorialDisclosive/R_Scripts_disclosive/disclosive_client.R](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/TutorialDisclosive/R_Scripts_disclosive/disclosive_client.R)
 
-### Connection class
+## Practice
+Readers can implement each class based on the description given below. A solution is provided in the aforementioned scripts. It is simple to keep the simulation easy to understand. However, readers can implement their own version with a many error checking as they wishes.
+
+
+## Connection class
 
 A class named _Connection_ holds some unique addresses to the servers. The latter are the references to an instantiation of a Server class. 
 
