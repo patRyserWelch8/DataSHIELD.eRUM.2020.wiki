@@ -146,12 +146,14 @@ connections$connect("Edinburgh",London)
 print("-------------- upload all the data in the servers using the connections -------------------")
 print("The Great Fire data set is uploaded in the London Server")
 path.to.data <- "data/GreatFire.csv"
-meta.data <- list("Name","record_ID","Material", "Title","Country_pub", "Place_pub", "Publisher","Date_pub","Pages")
+meta.data <- list("Name","record_ID","Material", "Title","Country_pub", "Place_pub", 
+                  "Publisher","Date_pub","Pages")
 connections$upload("London",path.to.data,meta.data,"GreatFire")
 
 print("The Black history data set is uploaded in the Newcastle Server")
 path.to.data <- "data/BritishHistoryCleaned.csv"
-meta.data <- list("Name","Country of publication", "Place of publication","Date of publication","Pages","Languages","BMI","BMR")
+meta.data <- list("Name","Country of publication", "Place of publication",
+                  "Date of publication","Pages","Languages","BMI","BMR")
 connections$upload("Newcastle",path.to.data,meta.data,"BlackHistory")
 
 
