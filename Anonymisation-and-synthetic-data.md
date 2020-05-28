@@ -144,10 +144,29 @@ print(connections$servers[["London"]]$datasets[["classic"]]$data[,c("YearPub","W
 print(connections$servers[["Edinburgh"]]$datasets[["classic"]]$data[,c("YearPub","Words","GreatReadScore")])
 ```
 
-
 ## Practice
 Using the **TutorialAnonymised**  scripts available in the repository, retrieve more fully anonymised data from the data stored in the servers. You could try to find more authors name or use again the classic datasets to find all the authors.
 
-
 # Synthetic data 
-The authors would need to accept how their data are likely to be used
+The authors would need to accept how their own data can be used. A data controller would feel more comfortable to generate to make available some synthetic datasets instead. So we generated a normal distribution with the mean and standard deviation of the original dataset. 
+
+```
+generate.synthetic.data <- function(dataset, name.synth.data)
+{
+    data       <- read_csv(dataset)
+    synth.GR   <- rnorm(nrow(data),mean = mean(data$GR), sd = sd(data$GR))
+    synth.GR   <- synth.GR * sign(synth.GR)
+    synth.WDS  <- as.integer(rnorm(nrow(data),mean = mean(data$WDS), sd = sd(data$WDS)))
+    synth.WDS   <- synth.WDS * sign(synth.WDS)
+    synth.YEAR <- as.integer(rnorm(nrow(data),mean = mean(data$YEAR), sd = sd(data$YEAR)))
+    synth.YEAR   <- synth.YEAR * sign(synth.YEAR)
+    synth.data <- data.frame(GR = synth.GR, WDS = synth.WDS, YEAR= synth.YEAR)
+    write.csv (synth.data, name.synth.data, row.names = FALSE)
+}
+```
+
+<div style="padding: 15px; border: 1px solid transparent; border-color: transparent; margin-bottom: 20px; border-radius: 4px; color: #8a6d3b;; background-color: #fcf8e3; border-color: #faebcc;">
+I am a warning message
+</div> 
+
+
