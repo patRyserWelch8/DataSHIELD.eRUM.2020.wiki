@@ -80,8 +80,6 @@ connections$connect("London",London.less.disclosive)
 connections$connect("Newcastle",Newcastle.less.disclosive)
 connections$connect("Edinburgh",Edinburgh.less.disclosive)
 
-
-
 print("-------------- upload the classic datasets -------------------")
 print("Newcastle has upload classic 1 datasets")
 path.to.data <- "data/anonymised_classic_1.csv"
@@ -107,5 +105,49 @@ print(connections$servers[["Edinburgh"]]$datasets[["classic"]]$data[,c("YearPub"
 ## Practice
 Using the **TutorialAnonymised**  scripts available in the repository, retrieve more anonymised data from the data stored in the servers. You could try to find more authors name or use again the classic datasets to find all the authors.
 
-# 
+# Prevention of disclosure
+This third example uses a less disclosure dataset. To prevent all the indiscretions we have discovered so far, we have now reduced our datasets to the year of publication, number of words and great read score. It has become more challenging to infer the name of the author. It has yet to prevent merging this information with another dataset. Then we could discover the author name and the title. 
 
+
+
+```
+connections <- Connection$new()
+London.even.less.disclosive <- connections$start.server()
+Newcastle.even.less.disclosive <- connections$start.server()
+Edinburgh.even.less.disclosive <- connections$start.server()
+
+connections$connect("London",London.even.less.disclosive)
+connections$connect("Newcastle",Newcastle.even.less.disclosive)
+connections$connect("Edinburgh",Edinburgh.even.less.disclosive)
+
+
+
+print("-------------- upload the classic datasets -------------------")
+print("Newcastle has upload classic 1 datasets")
+path.to.data <- "data/fully_anonymised_classic_1.csv"
+meta.data <- list("GreatReadScore","Words","YearPub")
+connections$upload("Newcastle",path.to.data,meta.data,"classic")
+
+print("London has upload classic 1 datasets")
+path.to.data <- "data/fully_anonymised_classic_2.csv"
+meta.data <- list("GreatReadScore","Words","YearPub")
+connections$upload("London",path.to.data,meta.data,"classic")
+
+print("Edinbugh has upload classic 1 datasets")
+path.to.data <- "data/fully_anonymised_classic_3.csv"
+meta.data <- list("GreatReadScore","Words","YearPub")
+connections$upload("Edinburgh",path.to.data,meta.data,"classic")
+
+print("----  retrieve some of the data from the servers and display them -----")
+print(connections$servers[["Newcastle"]]$datasets[["classic"]]$data[,c("YearPub","Words","GreatReadScore")])
+print(connections$servers[["London"]]$datasets[["classic"]]$data[,c("YearPub","Words","GreatReadScore")])
+print(connections$servers[["Edinburgh"]]$datasets[["classic"]]$data[,c("YearPub","Words","GreatReadScore")])
+```
+
+
+## Practice
+Using the **TutorialAnonymised**  scripts available in the repository, retrieve more fully anonymised data from the data stored in the servers. You could try to find more authors name or use again the classic datasets to find all the authors.
+
+
+# Synthetic data 
+The authors would need to accept how their data are likely to be used
