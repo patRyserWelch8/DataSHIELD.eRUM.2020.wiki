@@ -8,7 +8,7 @@ The code and examples demonstrate the limitations of anonymisation of data.
 **Resources:** [TutorialAnonymised/R_Scripts_anonymised/anonymised_client.R](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/TutorialAnonymised/R_Scripts_anonymised/anonymised_client.R)
 
 # Disclosure of data
-In this example, we are using a list of classic books. For the purpose of the example, we are assuming that finding an author names is not appropriate. So, the code below is a _client_ script. It upload some data into some servers (i.e., Newcastle, London and Edinburgh). Some data are retrieved directly from the server to exposed the names of the author listed in our datasets.
+In this example, we are using a list of classic books. For the purpose of the example, we are assuming that finding an author names is not appropriate. So, the code below is a _client_ script. It uploads some data into some servers (i.e., Newcastle, London and Edinburgh). Some data are retrieved directly from the server to exposed the names of the author listed in our datasets.
 
 ```
 print("-------------- Start servers  and connect to servers -------------------")
@@ -49,4 +49,63 @@ print(connections$servers[["London"]]$datasets[["classic"]]$data[,c("Author","Ti
 
 ## Practice
 Using the **TutorialAnonymised**  scripts available in the repository, retrieve more data from the data stored in the servers. 
+
+# Reduction of disclosure
+This second example uses a dataset with no author names. The data analyst or scientist can still obtained some useful information to infer the name of the author; the year of publication and the title can be informative to identify the name of the author. From the first 10 rows, we can find out that _William Golding_ is the author of the ``Lord of the Flies". If we lack of classic literature knowledge, a Google search, a library search, or merging another datasets on the title and publication year could help identifying all these authors to a certain level of accuracy.
+
+```
+   YearPub Title              
+     <dbl> <chr>              
+ 1    1899 Heart of Darkness  
+ 2    1966 Wide Sargasso Sea  
+ 3    1945 Loving             
+ 4    1907 The Secret Agent   
+ 5    1911 Zuleika Dobson     
+ 6    1916 A Portait of the A…
+ 7    1913 Sons and Lovers    
+ 8    1900 Lord Jim           
+ 9    1903 The Way of All Fle…
+10    1954 Lord of the Flies  
+```
+
+
+```
+print("-------------- Start servers  and connect to servers -------------------")
+connections <- Connection$new()
+London.less.disclosive <- connections$start.server()
+Newcastle.less.disclosive <- connections$start.server()
+Edinburgh.less.disclosive <- connections$start.server()
+
+connections$connect("London",London.less.disclosive)
+connections$connect("Newcastle",Newcastle.less.disclosive)
+connections$connect("Edinburgh",Edinburgh.less.disclosive)
+
+
+
+print("-------------- upload the classic datasets -------------------")
+print("Newcastle has upload classic 1 datasets")
+path.to.data <- "data/anonymised_classic_1.csv"
+meta.data <- list("Title","GreatReadScore","Words","YearPub")
+connections$upload("Newcastle",path.to.data,meta.data,"classic")
+
+print("London has upload classic 1 datasets")
+path.to.data <- "data/anonymised_classic_2.csv"
+meta.data <- list("Title","GreatReadScore","Words","YearPub")
+connections$upload("London",path.to.data,meta.data,"classic")
+
+print("Edinbugh has upload classic 1 datasets")
+path.to.data <- "data/anonymised_classic_3.csv"
+meta.data <- list("Title","GreatReadScore","Words","YearPub")
+connections$upload("Edinburgh",path.to.data,meta.data,"classic")
+
+print("----  retrieve some of the data from the servers and display them -----")
+print(connections$servers[["Newcastle"]]$datasets[["classic"]]$data[,c("YearPub","Title")])
+print(connections$servers[["London"]]$datasets[["classic"]]$data[,c("YearPub","Title","Words")])
+print(connections$servers[["Edinburgh"]]$datasets[["classic"]]$data[,c("YearPub","Title")])
+```
+
+## Practice
+Using the **TutorialAnonymised**  scripts available in the repository, retrieve more anonymised data from the data stored in the servers. You could try to find more authors name or use again the classic datasets to find all the authors.
+
+# 
 
