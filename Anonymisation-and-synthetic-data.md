@@ -165,12 +165,12 @@ generate.synthetic.data <- function(dataset, name.synth.data)
 }
 ```
 
-The generation of appropriate synthetic data can be a challenging task. Our choice of using a normal distribution to generate some synthetic data may bring some issues. To overcome these issues is an own area of research and set of skills beyond this tutorial.  Nonetheless, the quality of the synthetic data may not be accurate.
+The generation of appropriate synthetic data can be a challenging task. Our choice of using a normal distribution to generate some synthetic data is simple and appropriate for our example. The generation of synthetic data is an own area of research and set of skills beyond this tutorial.  
 
-**Dataset 1**
+**Statistical comparison of original and synthetic data**
 Original data:
     YearPub   |      Words   |     GreatReadScore 
----|---|---
+---|:---|---
  Min.   :1899 |  Min.   : 49665 |  Min.   :3.390  
  1st Qu.:1912 |  1st Qu.: 77250 |  1st Qu.:3.592  
  Median :1923 |  Median : 97942  | Median :3.650  
