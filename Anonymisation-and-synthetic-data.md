@@ -165,8 +165,25 @@ generate.synthetic.data <- function(dataset, name.synth.data)
 }
 ```
 
-<div style="padding: 15px; border: 1px solid transparent; border-color: transparent; margin-bottom: 20px; border-radius: 4px; color: #8a6d3b;; background-color: #fcf8e3; border-color: #faebcc;">
-I am a warning message
-</div> 
+The generation of appropriate synthetic data can be a challenging task. Our choice of using a normal distribution to generate some synthetic data may bring some issues. To overcome these issues is an own area of research and set of skills beyond this tutorial.  Nonetheless, the quality of the synthetic data may not be accurate.
 
+**"Dataset 1"**
+Original data:
 
+ Summary | YearPub  |       Words   |     GreatReadScore 
+--------------------------------------------------------
+ Minimum | 100 | 92 |3.390 
+-------------------------------------------------------- 
+ 1st Qu.:1901   1st Qu.: 56921   1st Qu.:3.592  
+ Median :1916   Median : 87076   Median :3.650  
+ Mean   :1689   Mean   : 86316   Mean   :3.643  
+ 3rd Qu.:1937   3rd Qu.:117600   3rd Qu.:3.705  
+ Max.   :1969   Max.   :196200   Max.   :3.730  
+[1] "Synthetic data:"
+    YearPub         Words        GreatReadScore 
+ Min.   : 267   Min.   :    83   Min.   :3.465  
+ 1st Qu.:1520   1st Qu.: 34448   1st Qu.:3.612  
+ Median :1714   Median : 63612   Median :3.653  
+ Mean   :1658   Mean   : 67971   Mean   :3.656  
+ 3rd Qu.:2006   3rd Qu.: 94116   3rd Qu.:3.680  
+ Max.   :2506   Max.   :157087   Max.   :3.856
