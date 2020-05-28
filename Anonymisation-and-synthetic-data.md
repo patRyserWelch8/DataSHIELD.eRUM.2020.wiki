@@ -19,7 +19,7 @@ Edinburgh <- connections$start.server()
 
 connections$connect("London",London)
 connections$connect("Newcastle",Newcastle)
-connections$connect("Edinburgh",London)
+connections$connect("Edinburgh", Edinburgh)
 
 
 
