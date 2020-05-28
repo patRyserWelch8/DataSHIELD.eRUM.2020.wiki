@@ -167,23 +167,23 @@ generate.synthetic.data <- function(dataset, name.synth.data)
 
 The generation of appropriate synthetic data can be a challenging task. Our choice of using a normal distribution to generate some synthetic data may bring some issues. To overcome these issues is an own area of research and set of skills beyond this tutorial.  Nonetheless, the quality of the synthetic data may not be accurate.
 
-**"Dataset 1"**
+**Dataset 1**
 Original data:
+    YearPub   |      Words   |     GreatReadScore 
+---|---|---
+ Min.   :1899 |  Min.   : 49665 |  Min.   :3.390  
+ 1st Qu.:1912 |  1st Qu.: 77250 |  1st Qu.:3.592  
+ Median :1923 |  Median : 97942  | Median :3.650  
+ Mean   :1928 |  Mean   :108710  | Mean   :3.643  
+ 3rd Qu.:1944 |  3rd Qu.:124050  | 3rd Qu.:3.705  
+ Max.   :1969 |  Max.   :265391  | Max.   :3.730  
 
- Summary | YearPub  |       Words   |     GreatReadScore 
---------------------------------------------------------
- Minimum | 100 | 92 |3.390 
--------------------------------------------------------- 
- 1st Qu.:1901   1st Qu.: 56921   1st Qu.:3.592  
- Median :1916   Median : 87076   Median :3.650  
- Mean   :1689   Mean   : 86316   Mean   :3.643  
- 3rd Qu.:1937   3rd Qu.:117600   3rd Qu.:3.705  
- Max.   :1969   Max.   :196200   Max.   :3.730  
-[1] "Synthetic data:"
-    YearPub         Words        GreatReadScore 
- Min.   : 267   Min.   :    83   Min.   :3.465  
- 1st Qu.:1520   1st Qu.: 34448   1st Qu.:3.612  
- Median :1714   Median : 63612   Median :3.653  
- Mean   :1658   Mean   : 67971   Mean   :3.656  
- 3rd Qu.:2006   3rd Qu.: 94116   3rd Qu.:3.680  
- Max.   :2506   Max.   :157087   Max.   :3.856
+Synthetic data:
+    YearPub    |     Words    |    GreatReadScore 
+---|---|---
+ Min.   :1890 |  Min.   : 35314 |  Min.   :3.500  
+ 1st Qu.:1911 |  1st Qu.: 81822 |  1st Qu.:3.568  
+ Median :1930 |  Median :108856 |  Median :3.618  
+ Mean   :1927 |  Mean   :106095 |  Mean   :3.625  
+ 3rd Qu.:1939 |  3rd Qu.:122893 |  3rd Qu.:3.676  
+ Max.   :1962 |  Max.   :219793 |  Max.   :3.799  
