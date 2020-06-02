@@ -17,7 +17,7 @@ So, the code below limits the users to complete the following task:
 * **server_ls** lists the datasets available on a server
 * **set_data** sets the dataset to be used for some analysis
 * **server_dim** lists the name of fields available in the selected datasets
-* **server_mean** and **server_sd** calculates the arithmetical mean and the standard deviation for a given statistical variable
+* **server_mean**, **server_sd**, **server_max**, **server_min**, **server_factor** is a set of server functions that allows to complete some statistical analysis.
 
  
 
@@ -117,7 +117,29 @@ Server  <- R6Class("Server",
                stopifnot(is.character(variable))
                stopifnot(variable %in% as.vector(private$.datasets[[private$.current]]$meta.data))
                return(sd(private$.datasets[[private$.current]]$data[[variable]]))
+             },
+,            server.min = function(variable)
+             {
+               stopifnot(!is.null(private$.current)) 
+               stopifnot(is.character(variable))
+               stopifnot(variable %in% as.vector(private$.datasets[[private$.current]]$meta.data))
+               return(min(private$.datasets[[private$.current]]$data[[variable]]))
+             },
+             server.max = function(variable)
+             {
+               stopifnot(!is.null(private$.current)) 
+               stopifnot(is.character(variable))
+               stopifnot(variable %in% as.vector(private$.datasets[[private$.current]]$meta.data))
+               return(max(private$.datasets[[private$.current]]$data[[variable]]))
+             },
+             server.factor = function(variable)
+             {
+               stopifnot(!is.null(private$.current)) 
+               stopifnot(is.character(variable))
+               stopifnot(variable %in% as.vector(private$.datasets[[private$.current]]$meta.data))
+               return(factor(private$.datasets[[private$.current]]$data[[variable]]))
              }
+
            )
 )
 ```
