@@ -188,8 +188,8 @@ print(connections$servers[["Edinburgh"]]$datasets[["synth_classic"]]$data[,])
 
 ```
 
-Now the following calls provides some information about the data (i.e., meta-data) and let us 
-```C
+Now the following calls provides some information about the data (i.e., meta-data) and let us calls some statistical functions that are executed on the server. 
+```R
 > print("----- data sets and their meta data and retrieve meta.data -----")
 [1] "----- data sets and their meta data and retrieve meta.data -----"
 > print(connections$get_server("Newcastle")$server.ls())
