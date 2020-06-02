@@ -182,8 +182,23 @@ print(summary(connections$servers[["Edinburgh"]]$datasets[["synth_classic"]]$dat
 The **TutorialParser** is made available in the repository. Using the **main_parser.R** script, find the result of these statements....
 
 ```
-print(connections$servers[["Newcastle"]]$datasets[["classic"]]$data[,c("YearPub","Words","GreatReadScore")])
-print(connections$servers[["London"]]$datasets[["synth_classic"]]$data[,c("YearPub","Words","GreatReadScore")])
-print(connections$servers[["Edinburgh"]]$datasets[["synth_classic"]]$data[,c("YearPub","Words","GreatReadScore")])
+print(connections$servers[["Newcastle"]]$datasets[["classic"]]$data[,])
+print(connections$servers[["London"]]$datasets[["synth_classic"]]$data[,])
+print(connections$servers[["Edinburgh"]]$datasets[["synth_classic"]]$data[,])
 
+```
+
+Now the following calls provides some information about the data (i.e., meta-data) and let us 
+```C
+> print("----- data sets and their meta data and retrieve meta.data -----")
+[1] "----- data sets and their meta data and retrieve meta.data -----"
+> print(connections$get_server("Newcastle")$server.ls())
+[1] "synth_classic" "classic"      
+> connections$get_server("Newcastle")$set_dataset("classic")
+> print(connections$get_server("Newcastle")$server.dim())
+[1] "GreatReadScore" "Words"          "YearPub"       
+> print(connections$get_server("Newcastle")$server.mean("Words"))
+[1] 108710.5
+> print(connections$get_server("Newcastle")$server.sd("Words"))
+[1] 48438.31
 ```
