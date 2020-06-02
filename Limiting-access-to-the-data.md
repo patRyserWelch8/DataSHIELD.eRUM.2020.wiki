@@ -9,7 +9,12 @@ The code and examples show how the use of a parser can prevent disclosive access
 **Resources:** [Tutorial Parser](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/TutorialParser)
 
 # Keeping safe the data
-Some changes have been made to the definition of our datasets and servers. With the use of encapsulation, we demonstrate the data and the meta data have been limited. Both of elements are now private to the class. In the server, the datasets have also been defined as private, but not as active field. The access to the data can only been achieved through some public methods. That is 
+Some changes have been made to the definition of our datasets and servers. With the use of encapsulation, we demonstrate the data and the meta data have been limited. Both of elements are now private to the class. In the server, the datasets have also been defined as private, but not as active field. The access to the data can only been achieved through some public methods. The latter represents the **parser**.
+
+So, the code below limits the users to complete the following task:
+
+* **upload** some data
+* **set_data**
 
  
 
