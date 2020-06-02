@@ -14,7 +14,10 @@ Some changes have been made to the definition of our datasets and servers. With 
 So, the code below limits the users to complete the following task:
 
 * **upload** some data
-* **set_data**
+* **server_ls** lists the datasets available on a server
+* **set_data** sets the dataset to be used for some analysis
+* **server_dim** lists the name of fields available in the selected datasets
+* **server_mean** and **server_sd** calculates the arithmetical mean and the standard deviation for a given statistical variable
 
  
 
