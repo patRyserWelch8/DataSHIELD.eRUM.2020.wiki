@@ -8,7 +8,7 @@ The code and examples show how the use of a parser can prevent disclosive access
 
 **Resources:** [Tutorial Parser](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/TutorialParser)
 
-# Keeping safe the data
+# Keeping safe the data in a black box
 Some changes have been made to the definition of our datasets and servers. With the use of encapsulation, we demonstrate the data and the meta data have been limited. Both of elements are now private to the class. In the server, the datasets have also been defined as private, but not as active field. The access to the data can only been achieved through some public methods. The latter represents the **parser**.
 
 So, the code below limits the users to complete the following task:
@@ -120,4 +120,70 @@ Server  <- R6Class("Server",
              }
            )
 )
+```
+
+# Accessing the data becomes quite challenging
+Let's imagine three data servers are based in London, Newcastle and Edinburgh. We use upload two datasets, one anonymised and one synthetic. We then attempt to directly access the data.  The outcome is much different than our previous simulations.
+
+```
+print("-------------- Start servers  and connect to servers -------------------")
+connections <- Connection$new()
+London. <- connections$start.server()
+Newcastle. <- connections$start.server()
+Edinburgh. <- connections$start.server()
+
+connections$connect("London",London.)
+connections$connect("Newcastle",Newcastle.)
+connections$connect("Edinburgh",Edinburgh.)
+
+print("-------------- upload the classic datasets -------------------")
+print("Newcastle has upload classic 1 datasets")
+path.to.data <- "data/synth_classic_1.csv"
+meta.data <- list("GreatReadScore","Words","YearPub")
+connections$upload("Newcastle",path.to.data,meta.data,"synth_classic")
+path.to.data <- "data/fully_anonymised_classic_1.csv"
+connections$upload("Newcastle",path.to.data,meta.data,"classic")
+
+print("London has upload classic 2 datasets")
+path.to.data <- "data/synth_classic_2.csv"
+meta.data <- list("GreatReadScore","Words","YearPub")
+connections$upload("London",path.to.data,meta.data,"synth_classic")
+path.to.data <- "data/fully_anonymised_classic_2.csv"
+connections$upload("London",path.to.data,meta.data,"classic")
+
+print("Edinbugh has upload classic 3 datasets")
+path.to.data <- "data/synth_classic_3.csv"
+meta.data <- list("GreatReadScore","Words","YearPub")
+connections$upload("Edinburgh",path.to.data,meta.data,"synth_classic")
+path.to.data <- "data/fully_anonymised_classic_3.csv"
+connections$upload("Edinburgh",path.to.data,meta.data,"classic")
+
+print("----  retrieve some of the data from the servers and display them -----")
+print("Dataset 1")
+print("Original data:")
+print(summary(connections$servers[["Newcastle"]]$datasets[["classic"]]$data[,c("YearPub","Words","GreatReadScore")]))
+print("Synthetic data:")
+print(summary(connections$servers[["Newcastle"]]$datasets[["synth_classic"]]$data[,c("YearPub","Words","GreatReadScore")]))
+
+print("Dataset 2")
+print("Original data:")
+print(summary(connections$servers[["London"]]$datasets[["classic"]]$data[,c("YearPub","Words","GreatReadScore")]))
+print("Synthetic data:")
+print(summary(connections$servers[["London"]]$datasets[["synth_classic"]]$data[,c("YearPub","Words","GreatReadScore")]))
+
+print("Dataset 3")
+print("Original data:")
+print(summary(connections$servers[["Edinburgh"]]$datasets[["classic"]]$data[,c("YearPub","Words","GreatReadScore")]))
+print("Synthetic data:")
+print(summary(connections$servers[["Edinburgh"]]$datasets[["synth_classic"]]$data[,c("YearPub","Words","GreatReadScore")]))
+
+```
+## Practice
+The **TutorialParser** is made available in the repository. Using the **main_parser.R** script, find the result of these statements....
+
+```
+print(connections$servers[["Newcastle"]]$datasets[["classic"]]$data[,c("YearPub","Words","GreatReadScore")])
+print(connections$servers[["London"]]$datasets[["synth_classic"]]$data[,c("YearPub","Words","GreatReadScore")])
+print(connections$servers[["Edinburgh"]]$datasets[["synth_classic"]]$data[,c("YearPub","Words","GreatReadScore")])
+
 ```
