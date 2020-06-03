@@ -176,5 +176,7 @@ generate.synthetic.better.data <- function(dataset, name.synth.data)
 
 ```
 
-A statistical analysis is 
+A statistical analysis is shown below. 
+
+![Statistical comparison of  the datasets and the synthetic data](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/Images/stat.jpg)
 
