@@ -148,7 +148,10 @@ print(connections$servers[["Edinburgh"]]$datasets[["classic"]]$data[,c("YearPub"
 Using the **TutorialAnonymised**  scripts available in the repository, retrieve more fully anonymised data from the data stored in the servers. You could try to find more authors name or use again the classic datasets to find all the authors.
 
 # Synthetic data 
-The authors would need to accept how their own data can be used. A data controller would feel more comfortable to generate to make available some synthetic datasets instead. So we generated a normal distribution with the mean and standard deviation of the original dataset. 
+In the context of our scenarios, the authors of the publication would need to agree how their own data can be used and have the change to withdraw at any time their agreement. A data controller would feel more comfortable to make available some synthetic datasets. The latter would be become more appropriate to validate some mathematical models. 
+
+We are proposing two simple methods of generating some synthetic data. The first method find out a measure of centrality and spread (i.e., mean and standard deviation). The second method produces a another sample using a multivariate normal distribution. It is hope the latter should corrolate better the relationship between each statistical variables; the great read score, the number of words and year of publication.
+
 
 ```
 generate.synthetic.data <- function(dataset, name.synth.data)
@@ -164,29 +167,14 @@ generate.synthetic.data <- function(dataset, name.synth.data)
     write.csv (synth.data, name.synth.data, row.names = FALSE)
 }
 
+generate.synthetic.better.data <- function(dataset, name.synth.data)
+{
+  data       <- read_csv(dataset)
+  synth.data <- MASS::mvrnorm(n = nrow(data), mu = colMeans(data), Sigma = cov(data))
+  write.csv (synth.data, name.synth.data, row.names = FALSE)
+}
 
 ```
 
-The generation of appropriate synthetic data can be a challenging task. Our choice of using a normal distribution to generate some synthetic data is simple and appropriate for our example. The generation of synthetic data is an own area of research and set of skills beyond this tutorial.  
+A statistical analysis is 
 
-**Statistical comparison of original and synthetic data**
-
-Original data:
-    YearPub   |      Words   |     GreatReadScore 
----|:---|---
- Min.   :1899 |  Min.   : 49665 |  Min.   :3.390  
- 1st Qu.:1912 |  1st Qu.: 77250 |  1st Qu.:3.592  
- Median :1923 |  Median : 97942  | Median :3.650  
- Mean   :1928 |  Mean   :108710  | Mean   :3.643  
- 3rd Qu.:1944 |  3rd Qu.:124050  | 3rd Qu.:3.705  
- Max.   :1969 |  Max.   :265391  | Max.   :3.730  
-
-Synthetic data:
-    YearPub    |     Words    |    GreatReadScore 
----|---|---
- Min.   :1890 |  Min.   : 35314 |  Min.   :3.500  
- 1st Qu.:1911 |  1st Qu.: 81822 |  1st Qu.:3.568  
- Median :1930 |  Median :108856 |  Median :3.618  
- Mean   :1927 |  Mean   :106095 |  Mean   :3.625  
- 3rd Qu.:1939 |  3rd Qu.:122893 |  3rd Qu.:3.676  
- Max.   :1962 |  Max.   :219793 |  Max.   :3.799  
