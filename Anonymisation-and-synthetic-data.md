@@ -176,7 +176,9 @@ generate.synthetic.better.data <- function(dataset, name.synth.data)
 
 ```
 
-A statistical analysis is shown below. 
+A statistical analysis suggests the observations made in our datasets may be difficult to reproduce in some synthetic datasets. It appears some characteristics have yet to be fully been produced again in the synthetic data. The range of some values and some correlation coefficient indicate some discrepancies.
 
 ![Statistical comparison of  the datasets and the synthetic data](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/Images/stat.jpg)
+
+![Correlation coefficient between the statistical variables](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/Images/cor.jpg)
 
