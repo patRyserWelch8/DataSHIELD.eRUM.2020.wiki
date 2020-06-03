@@ -163,6 +163,8 @@ generate.synthetic.data <- function(dataset, name.synth.data)
     synth.data <- data.frame(GR = synth.GR, WDS = synth.WDS, YEAR= synth.YEAR)
     write.csv (synth.data, name.synth.data, row.names = FALSE)
 }
+
+
 ```
 
 The generation of appropriate synthetic data can be a challenging task. Our choice of using a normal distribution to generate some synthetic data is simple and appropriate for our example. The generation of synthetic data is an own area of research and set of skills beyond this tutorial.  
