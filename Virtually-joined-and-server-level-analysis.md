@@ -140,3 +140,58 @@ The whole code can be found in this [file](https://github.com/patRyserWelch8/Dat
 
 ## Practice
 Using the R project [TutorialClientFunction](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/TutorialClientFunction/R_Scripts_clientFunction), can you write your own server and client function. Can you attempt to find the standard deviation?
+
+# Disclosive analysis
+
+The analysis below uses a variety of servers call and client function call.
+
+```
+print("--- factors ---")
+print(ds.factor(connections,"GreatReadScore", combined =TRUE))
+print(ds.factor(connections,"GreatReadScore", combined =FALSE))
+```
+The results of the virtually-joint and server-level analysis brings some interesting list of values.
+
+``` 
+$combined
+ [1] 3.39 3.53 3.55 3.57 3.58 3.59 3.60 3.61 3.63 3.65 3.66 3.68 3.69 3.71 3.72 3.73
+[17] 3.75 3.76 3.77 3.78 3.79 3.80 3.81 3.82 3.83 3.84 3.85 3.87 3.89 3.91 3.92 3.93
+[33] 3.94 3.95 3.96 3.97 3.98 3.99 4.02 4.04 4.06 4.07 4.08 4.09 4.10 4.17 4.18 4.19
+[49] 4.27
+
+$London
+ [1] 3.76 3.77 3.78 3.79 3.80 3.81 3.82 3.83 3.84 3.85 3.87 3.89 3.91 3.92 3.93 3.94
+[17] 3.95 3.96 3.97 3.98 3.99 4.02 4.04 4.06 4.07 4.08 4.09 4.10 4.17 4.18 4.19 4.27
+
+$Newcastle
+ [1] 3.39 3.53 3.55 3.57 3.58 3.59 3.60 3.61 3.63 3.65 3.66 3.68 3.69 3.71 3.72 3.73
+
+$Edinburgh
+[1] 3.73 3.75 3.76
+```
+
+Now let's find more information about these datasets....
+
+```
+print("---Disclosive analysis---")
+print("---length London---")
+print(connections$get_server("London")$server.length())
+print("---length Newcastle---")
+print(connections$get_server("Newcastle")$server.length())
+print("---length Edinburgh---")
+print(connections$get_server("Edinburgh")$server.length())
+
+print("---min London---")
+print(connections$get_server("London")$server.min("GreatReadScore"))
+print("---min Newcastle---")
+print(connections$get_server("Newcastle")$server.min("GreatReadScore"))
+print("---min  Edinburgh---")
+print(connections$get_server("Edinburgh")$server.min("GreatReadScore"))
+
+print("---max London---")
+print(connections$get_server("London")$server.max("GreatReadScore"))
+print("---max Newcastle---")
+print(connections$get_server("Newcastle")$server.max("GreatReadScore"))
+print("---max  Edinburgh---")
+print(connections$get_server("Edinburgh")$server.max("GreatReadScore"))
+```
