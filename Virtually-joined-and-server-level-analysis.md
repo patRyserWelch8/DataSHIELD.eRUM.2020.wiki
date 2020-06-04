@@ -200,6 +200,9 @@ print(connections$get_server("Newcastle")$server.sd("GreatReadScore"))
 print("---std  Edinburgh---")
 print(connections$get_server("Edinburgh")$server.sd("GreatReadScore"))
 
+print ("-- mean edinburgh ---")
+print(ds.mean(connections,"GreatReadScore", combined =FALSE))
+
 ```
 The outcome of these additional analysis are provided below.
 
@@ -229,6 +232,16 @@ The outcome of these additional analysis are provided below.
 [1] 0.07558203
 [1] "---std  Edinburgh---"
 [1] 0.01341641
+1] "-- mean  ---"
+$London
+[1] 3.917576
+
+$Newcastle
+[1] 3.643333
+
+$Edinburgh
+[1] 3.744
+
 ```
 
 #Let's play Sherlock Holmes ...
