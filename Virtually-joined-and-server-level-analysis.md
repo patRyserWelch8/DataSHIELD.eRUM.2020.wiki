@@ -27,7 +27,7 @@ A _virtually-joined_ analysis generates the same results as if the data from all
   return(outcome)
 }
 ```
-A _server-level_ analysis compute the analysis on each server. The outcomes shows the statistical results for each server.
+A _server-level_ analysis compute the analysis on each server. The outcomes shows the statistical results for each server. In the example below, the mean is computed for each server and returned individually.
 
 ```
 .split.mean <- function(connections, variable.name)
@@ -45,5 +45,23 @@ A _server-level_ analysis compute the analysis on each server. The outcomes show
 ```
 
 # Client-server architecture 
-So far, we have called the server functions from a R script. To provide statistical and analytical functions, some _client functions_ have been written. The latter allows 
+So far, we have called the server functions from a R script. To provide statistical and analytical functions, some _client functions_ have been written. The latter allows both types of analysis, from one function. So the _ds.mean_ function calls one of the aforementioned function. It would depends from the type of analysis specified in an argument referred as _combined_. 
 
+```
+ds.mean <- function(connections = NULL, variable.name = NULL, combined = FALSE)
+{
+  stopifnot("Connection" %in% class(connections))
+  stopifnot(is.character(variable.name))
+  stopifnot(is.logical(combined))
+  
+  if(combined)
+  {
+    return(.combined.mean(connections,variable.name))
+  }
+  else
+  {
+    return(.split.mean(connections,variable.name))
+  }
+  
+}
+```
