@@ -65,3 +65,8 @@ ds.mean <- function(connections = NULL, variable.name = NULL, combined = FALSE)
   
 }
 ```
+Some examples of such functions can be found in:
+
+* [ds.mean](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/TutorialClientFunction/R_Scripts_clientFunction/ds.mean.R)
+* [ds.factor](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/TutorialClientFunction/R_Scripts_clientFunction/ds.factor.R)
+
