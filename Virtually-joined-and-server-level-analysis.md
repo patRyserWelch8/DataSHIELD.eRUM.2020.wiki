@@ -70,3 +70,70 @@ Some examples of such functions can be found in:
 * [ds.mean](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/TutorialClientFunction/R_Scripts_clientFunction/ds.mean.R)
 * [ds.factor](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/TutorialClientFunction/R_Scripts_clientFunction/ds.factor.R)
 
+These client function are likely to be part of a _client package_.  The latter is install on the computer executing the analysis and making the remote call. The server functions part of a _server package_. The latter is deployed by on data server. It is important to differentiate these two types of functions. 
+
+# Analysing the data has become easier
+
+```print("-------------- Start servers  and connect to servers -------------------")
+connections <- Connection$new()
+London. <- connections$start.server()
+Newcastle. <- connections$start.server()
+Edinburgh. <- connections$start.server()
+
+connections$connect("London",London.)
+connections$connect("Newcastle",Newcastle.)
+connections$connect("Edinburgh",Edinburgh.)
+
+print("-------------- upload the classic datasets -------------------")
+print("Newcastle has upload classic 1 datasets")
+path.to.data <- "data/synth_classic_1.csv"
+meta.data <- list("GreatReadScore","Words","YearPub")
+connections$upload("Newcastle",path.to.data,meta.data,"synth_classic")
+path.to.data <- "data/fully_anonymised_classic_1.csv"
+connections$upload("Newcastle",path.to.data,meta.data,"classic")
+
+
+print("London has upload classic 2 datasets")
+path.to.data <- "data/synth_classic_2.csv"
+meta.data <- list("GreatReadScore","Words","YearPub")
+connections$upload("London",path.to.data,meta.data,"synth_classic")
+path.to.data <- "data/fully_anonymised_classic_2.csv"
+connections$upload("London",path.to.data,meta.data,"classic")
+
+print("Edinbugh has upload classic 3 datasets")
+path.to.data <- "data/synth_classic_3.csv"
+meta.data <- list("GreatReadScore","Words","YearPub")
+connections$upload("Edinburgh",path.to.data,meta.data,"synth_classic")
+path.to.data <- "data/fully_anonymised_classic_3.csv"
+connections$upload("Edinburgh",path.to.data,meta.data,"classic")
+
+connections$get_server("Newcastle")$set_dataset("classic")
+connections$get_server("London")$set_dataset("classic")
+connections$get_server("Edinburgh")$set_dataset("classic")
+
+print("--- mean year publication---")
+print(ds.mean(connections,"YearPub", combined =TRUE))
+print(ds.mean(connections,"YearPub", combined =FALSE))
+```
+The results of our analysis can be obtained for both virtually-joint and server-level analysis
+
+***Virtually-joint analysis***
+```
+[1] 195596
+$combined
+[1] 1936.594
+```
+***Server-level analysis***
+```
+$London
+[1] 1940.682
+
+$Newcastle
+[1] 1927.7
+
+$Edinburgh
+[1] 1936
+```
+The whole code can be found in this [file](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/TutorialClientFunction/R_Scripts_clientFunction/main_clientFunction.R) 
+## Practice
+
