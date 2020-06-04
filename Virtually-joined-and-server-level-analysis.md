@@ -121,7 +121,6 @@ The results of our analysis can be obtained for both virtually-joint and server-
 
 ***Virtually-joint analysis***
 ```
-[1] 195596
 $combined
 [1] 1936.594
 ```
@@ -194,4 +193,43 @@ print("---max Newcastle---")
 print(connections$get_server("Newcastle")$server.max("GreatReadScore"))
 print("---max  Edinburgh---")
 print(connections$get_server("Edinburgh")$server.max("GreatReadScore"))
+print("---std London---")
+print(connections$get_server("London")$server.sd("GreatReadScore"))
+print("---std Newcastle---")
+print(connections$get_server("Newcastle")$server.sd("GreatReadScore"))
+print("---std  Edinburgh---")
+print(connections$get_server("Edinburgh")$server.sd("GreatReadScore"))
+
 ```
+The outcome of these additional analysis are provided below.
+
+```
+[1] "---Disclosive analysis---"
+[1] "---length London---"
+[1] 66
+[1] "---length Newcastle---"
+[1] 30
+[1] "---length Edinburgh---"
+[1] 5
+[1] "---min London---"
+[1] 3.76
+[1] "---min Newcastle---"
+[1] 3.39
+[1] "---min  Edinburgh---"
+[1] 3.73
+[1] "---max London---"
+[1] 4.27
+[1] "---max Newcastle---"
+[1] 3.73
+[1] "---max  Edinburgh---"
+[1] 3.76
+[1] "---std London---"
+[1] 0.127919
+[1] "---std Newcastle---"
+[1] 0.07558203
+[1] "---std  Edinburgh---"
+[1] 0.01341641
+```
+
+#Let's play Sherlock Holmes ...
+
