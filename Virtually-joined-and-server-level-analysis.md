@@ -244,5 +244,14 @@ $Edinburgh
 
 ```
 
-#Let's play Sherlock Holmes ...
+# Let's play Sherlock Holmes ...
 
+Have you considered to execute this code in your R console and compare against this [file](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/TutorialClientFunction/data/fully_anonymised_classic_3.csv) ...
+
+```
+print("--- let's reconstruct some data ---")
+print(mean(c(3.73,3.75,3.75,3.76,3.76)))
+print(mean(c(3.73,3.75,3,75,3.76,3.76)))
+print(mean(c(3.73,3.73,3.75,3.75,3.76)))
+print(sd(c(3.73,3.73,3.75,3.75,3.76)))
+```
