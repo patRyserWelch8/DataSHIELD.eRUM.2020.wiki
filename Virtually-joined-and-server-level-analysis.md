@@ -44,6 +44,8 @@ A _server-level_ analysis compute the analysis on each server. The outcomes show
 }
 ```
 
+***Resources:*** [TutorialClientFunction](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/TutorialClientFunction/R_Scripts_clientFunction)
+
 # Client-server architecture 
 So far, we have called the server functions from a R script. To provide statistical and analytical functions, some _client functions_ have been written. The latter allows both types of analysis, from one function. So the _ds.mean_ function calls one of the aforementioned function. It would depends from the type of analysis specified in an argument referred as _combined_. 
 
@@ -135,5 +137,6 @@ $Edinburgh
 [1] 1936
 ```
 The whole code can be found in this [file](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/TutorialClientFunction/R_Scripts_clientFunction/main_clientFunction.R) 
-## Practice
 
+## Practice
+Using the R project [TutorialClientFunction](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/TutorialClientFunction/R_Scripts_clientFunction), can you write your own server and client function. Can you attempt to find the standard deviation?
