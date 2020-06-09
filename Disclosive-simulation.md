@@ -32,7 +32,7 @@ The meta data provides the names of the columns of the data frame. The data fram
 
 **Possible solution:**
 
-```
+```R
 DataSet <- R6Class("DataSet", list(
            meta.data = list(),
            data = data.frame(),
