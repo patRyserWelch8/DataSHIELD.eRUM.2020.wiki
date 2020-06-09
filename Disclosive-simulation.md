@@ -61,7 +61,7 @@ A class DataSet simulate a basic data dictionary and the data itself. The follow
 The datasets field represents a collection of the class Dataset. It simulates any data servers can hold none or many different datasets. Each dataset is given a unique name; the latter becomes the tag of each element of a list.
 
 **Possible solution:**
-```
+```R
 Server  <- R6Class("Server", list(
            datasets = NULL, 
            initaliaze = function()
@@ -102,7 +102,7 @@ A class named _Connection_ holds some unique addresses to the servers. The latte
 The servers field represents the existing connections to some servers. The method _start.server_ instantiates the class Server and return a Server object. The Method _connect_ adds a new server to the servers list. Finally the method _upload_ provides a tool to upload a data set to an existing server. 
 
 **Possible solution:**
-```
+```R
 Connection <- R6Class("Connection", list(
                       servers = NULL,
                       initaliaze = function()
@@ -140,7 +140,7 @@ In this example a R script uses an instantiation of the class _Connection_ to (1
 
 The code below shows how all the above operations are achieved.
 
-```
+```R
 print("-------------- Start servers  and connect to servers -------------------")
 connections <- Connection$new()
 London <- connections$start.server()
