@@ -7,5 +7,5 @@
 * [Two types of analysis](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Virtually-joined-and-server-level-analysis)
 
 # Purpose
+This page demonstrates how some additional inference can be limited. We will be demonstrating how limiting some server functions can prevent inferential reconstruction of data. We also show how some threshold have been added to assess the level of disclosure of some analysis.
 
-This page demonstrates how some additional inference can be limited, using some carefully chosen client and server functions. 
