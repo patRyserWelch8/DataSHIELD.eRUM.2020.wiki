@@ -265,13 +265,11 @@ cols(
   TYPE = col_character()
 )
 ```
+The levels for London and Newcastle have been obtained for the type. However, the factors of the great-read-score have correctly been flagged as disclosive. 
 
-```
+```R
 [1] "--- factor ---"
-> print(ds.factor(connections,"Type", combined =TRUE))
-[1] "Electronic" "Hardback"   "PaperBack" 
-[1] "Electronic" "Hardback"   "PaperBack" 
-[4] "Electronic" "Hardback"   "PaperBack" 
+> print(ds.factor(connections,"Type", combined =TRUE)
 $London
 [1] "Electronic" "Hardback"   "PaperBack" 
 
@@ -293,6 +291,64 @@ $Newcastle
 
 $Edinburgh
 [1] "server warming: disclosive call"
+
+1] "--- factor Great read score ---"
+> print(ds.factor(connections,"GreatReadScore", combined =TRUE))
+$London
+[1] "Server warning: disclosive call"
+
+$Newcastle
+[1] "Server warning: disclosive call"
+
+$Edinburgh
+[1] "Server warning: disclosive call"
+
+$combined
+[1] "all server calls were disclosive"
+
+> print(ds.factor(connections,"GreatReadScore", combined =FALSE))
+$London
+[1] "server warming: disclosive call"
+
+$Newcastle
+[1] "server warming: disclosive call"
+
+$Edinburgh
+[1] "server warming: disclosive call"
+
+```
+Only the mean for London and Newcastle have been obtained. The number of observations is not extensive enough to return a mean.
+
+```R
+> print("--- mean Great read score ---")
+[1] "--- mean Great read score ---"
+> print(ds.mean(connections,"GreatReadScore", combined =TRUE))
+$London
+[1] "total: 258.56"     "observations : 66"
+
+$Newcastle
+[1] "total: 109.3"      "observations : 30"
+
+$Edinburgh
+[1] "server warming: disclosive call"
+
+$combined
+[1] 3.831875
+
+> print(ds.mean(connections,"GreatReadScore", combined =FALSE))
+[1] "numeric"
+[1] "numeric"
+$London
+[1] 3.917576
+
+$Newcastle
+[1] 3.643333
+
+$Edinburgh
+[1] "server warming: disclosive call"
 ```
 
 **Resources: ** [main_threshold.R](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/E.%20TutorialThreshold/R_Scripts_threshold/main_threshold.R) 
+
+# Practice
+The R [E. TutorialThreshold](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/E.%20TutorialThreshold) contains all the code. You can download it and perhaps try to improve the standard deviation. A standard deviation of 0 would indicate all the values in the dataset are the same.
