@@ -18,5 +18,10 @@ The participants will simulate with an Object-Oriented Programming paradigm
 3. The use of a "_server parser_" to limit the access to the data
 4. The virtually-joined and server-level analysis
 5. The use of threshold to prevent inferential reconstruction of datasets
-3. The 
+
+
+# Authors and presenters
+This workshop has been created by: 
+
+*[Dr. Patricia Ryser-Welch](https://uk.linkedin.com/in/patricia-ryser-welch-phd-fhea-58629053) 
 
