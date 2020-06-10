@@ -34,7 +34,7 @@ Using inference, we were able to attempt a few combinations of these values to r
 [1] 0.01341641
 ```
 
-To prevent this type of disclosive analysis, we extended the Server class with the following features:
+To prevent this type of disclosive analysis, we first removed some disclosive server functions; server.min and server.max. We also extended the Server class with the following features.
 
 **Adding threshold parameterisation**
 ```R
@@ -57,7 +57,8 @@ initialize = function()
 ```
 
 **Altered the server.mean method**
-```
+A minimum number of observations prevent the calculation of some sum. It is called from ds.mean for a server-level analysis.
+```R
 server.mean = function(variable)
              {
                 stopifnot(!is.null(private$.current)) 
@@ -83,13 +84,15 @@ server.mean = function(variable)
 ```
 
 **Altered server.sum method**
-```
+A minimum number of observations prevent the calculation of some sum. It is called from ds.mean for a virtually-joined analysis.
+```R
  server.sum = function(variable)
              {
                stopifnot(!is.null(private$.current)) 
                stopifnot(is.character(variable))
                stopifnot(variable %in% as.vector(private$.datasets[[private$.current]]$meta.data))
-               if (private$.datasets[[private$.current]]$get_no_observations() > private$.thresholds$min.length)
+               if (private$.datasets[[private$.current]]$get_no_observations() > 
+                   private$.thresholds$min.length)
                {
                    if(is.numeric(private$.datasets[[private$.current]]$data[[variable]]))
                    {
@@ -107,8 +110,9 @@ server.mean = function(variable)
              }
 ```
 
-**Altered server.factor**
-```
+**Altered server.factor method**
+A high ratio of levels against the number of observations has become undesirable. So, only low ratio will allow returning the levels to client. This is ideal for factor such as male and female.
+```R
 server.factor = function(variable)
              {
                stopifnot(!is.null(private$.current)) 
@@ -128,3 +132,120 @@ server.factor = function(variable)
                }
              }
 ```
+
+**Resources:** [threshold_server.R](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/E.%20TutorialThreshold/R_Scripts_threshold/threshold_server.R)
+
+The client functions ds.mean and ds.factor havenow been amended to capture these errors send back by the server. The **server-level analysis** are now capturing the error and informing the analysts of some disclosure errors. 
+
+**Server-level analysis**
+```R
+.split.mean <- function(connections, variable.name)
+{
+  no.servers    <- connections$get_no_servers()
+  server.names <- connections$get_server_names()
+  outcome       <- list()
+  for(server in 1:no.servers)
+  {
+    server.name          <- server.names[server]
+    outcome[[server.name]] <- "server warming: disclosive call"
+    tryCatch({outcome[[server.name]] <- connections$get_server(server.name)$server.mean(variable.name)},
+              error = function(error){return(0.0)}
+  }
+  return(outcome)
+}
+```
+
+```R
+.split.factor <- function(connections, variable.name)
+{
+  no.servers    <- connections$get_no_servers()
+  server.names <- connections$get_server_names()
+  outcome       <- list()
+  for(server in 1:no.servers)
+  {
+    server.name          <- server.names[server]
+    outcome[[server.name]] <- "server warming: disclosive call"
+    tryCatch({outcome[[server.name]] <- connections$get_server(server.name)$server.factor(variable.name)},
+             error = function(error){return(0.0)})
+  }
+  return(outcome)
+}
+```
+
+Both client function now accommodates the disclosure handling for the virtually joined analysis.
+
+**virtually-joined analysis**
+```R
+.combined.mean <-function(connections, variable.name)
+{
+  no.servers       <- connections$get_no_servers()
+  server.names     <- connections$get_server_names()
+  outcome          <- list()
+  totals           <- c(rep(0,no.servers))
+  no.observations  <- c(rep(0,no.servers))
+  for(server in 1:no.servers)
+  {
+    server.name             <- server.names[server]
+    tryCatch({totals[server]  <- connections$get_server(server.name)$server.sum(variable.name)},
+             error = function(error){return(0.0)})
+    if (totals[server] != 0)
+    { 
+      no.observations[server] <- connections$get_server(connections$get_server_names()[server])$server.length()
+      outcome[[server.name]] <- c(paste ("total:",totals[server]), 
+                                  paste("observations :", no.observations[server]))
+    }
+    else
+    {
+      outcome[[server.name]] <-  "server warming: disclosive call"
+    }
+  }
+  
+  if (sum(no.observations) > 0)
+  {
+    outcome[["combined"]]  <- sum(totals)/sum(no.observations)
+  }
+  
+  return(outcome)
+}
+```
+
+```R
+.combined.factor <-function(connections, variable.name)
+{
+  no.servers       <- connections$get_no_servers()
+  server.names     <- connections$get_server_names()
+  outcome          <- list()
+  factors          <- c()
+  all.factors      <- c()
+  for(server in 1:no.servers)
+  {
+    server.name   <- server.names[server]
+    outcome[[server.name]] <- NULL
+    
+    tryCatch({outcome[[server.name]] <- connections$get_server(server.name)$server.factor(variable.name)},
+             error = function(error){return(0.0)})
+    
+    if(is.null(outcome[[server.name]]))
+    {
+      outcome[[server.name]] <- "Server warning: disclosive call"
+    }
+    else
+    {
+      all.factors   <- c(all.factors, outcome[[server.name]])
+      print(all.factors)
+    }
+  }
+  
+  if (length(all.factors) > 0)
+  {
+    all.factors            <- as.factor(all.factors)
+    outcome[["combined"]]  <- levels(all.factors)
+  }
+  else
+  {
+    outcome[["combined"]]  <-"all server calls were disclosive"
+  }
+  return(outcome)
+}
+```
+
