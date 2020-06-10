@@ -34,7 +34,12 @@ In each of these tutorials, you should find at least three types of scripts:
 * **client**: The code that simulates any _client_ code. 
 * **server**: The code that simulates the _server_ code.
 
-While these simulations have been created to demonstrate certain issues with some Cloud and federated analysis, DataSHIELD libraries and other elements can installed from this page: 
+While these simulations have been created to demonstrate certain issues with some Cloud and federated analysis, [an overview of the DataSHIELD](https://www.datashield.ac.uk/about/datashielddetailedoverview/) will explain how these ideas and concepts
+
+
+DataSHIELD libraries and other elements can installed from this page: [Installing DataSHIELD](https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/931069953/Version+6+--+Training). 
+
+Once you have installed DataSHIELD, [an introductory tutorial](https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/931069953/Version+6+--+Training) can then be completed. 
 
 # Authors and presenters
 This workshop has been created by: 
