@@ -85,6 +85,7 @@ server.mean = function(variable)
 
 **Altered server.sum method**
 A minimum number of observations prevent the calculation of some sum. It is called from ds.mean for a virtually-joined analysis.
+
 ```R
  server.sum = function(variable)
              {
@@ -249,3 +250,4 @@ Both client function now accommodates the disclosure handling for the virtually 
 }
 ```
 
+**Resources: ** [ds.factor.R](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/E.%20TutorialThreshold/R_Scripts_threshold/ds.factor.R) and [ds.mean.R](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/E.%20TutorialThreshold/R_Scripts_threshold/ds.mean.R)
