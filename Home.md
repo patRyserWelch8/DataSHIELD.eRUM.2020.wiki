@@ -23,5 +23,10 @@ The participants will simulate with an Object-Oriented Programming paradigm
 # Authors and presenters
 This workshop has been created by: 
 
-*[Dr. Patricia Ryser-Welch](https://uk.linkedin.com/in/patricia-ryser-welch-phd-fhea-58629053) 
+* [Dr. Patricia Ryser-Welch](https://uk.linkedin.com/in/patricia-ryser-welch-phd-fhea-58629053) 
+* [Ms Leire Abarrategui](https://www.linkedin.com/in/leire-abarrategui/)
+* [Alex Westerberg](https://www.linkedin.com/in/alex-westerberg-1b730386/)
+* [Dr. Demetris Avraam](https://www.linkedin.com/in/demetris-avraam-b6957998/)
+* [Juan R Gonzalez](https://www.linkedin.com/in/juan-r-gonzalez-50a808171/)
+* 
 
