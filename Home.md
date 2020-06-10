@@ -19,6 +19,22 @@ The participants will simulate with an Object-Oriented Programming paradigm
 4. The virtually-joined and server-level analysis
 5. The use of threshold to prevent inferential reconstruction of datasets
 
+# How can I practice?
+In the code section of this repository, you will find five R projects. Each of them can be downloaded and use alongside the wiki pages. These R projects are referred to as:
+
+* A. TutorialDisclosive
+* B. TutorialAnonymised
+* C. TutorialParser
+* D. TutorialClientFunction
+* E. TutorialThreshold
+
+In each of these tutorials, you should find at least three types of scripts:
+
+* **main**  : The code that can be executed to demonstrate some analysis and their disclosivity. 
+* **client**: The code that simulates any _client_ code. 
+* **server**: The code that simulates the _server_ code.
+
+While these simulations have been created to demonstrate certain issues with some Cloud and federated analysis, DataSHIELD libraries and other elements can installed from this page: 
 
 # Authors and presenters
 This workshop has been created by: 
