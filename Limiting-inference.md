@@ -251,3 +251,48 @@ Both client function now accommodates the disclosure handling for the virtually 
 ```
 
 **Resources: ** [ds.factor.R](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/E.%20TutorialThreshold/R_Scripts_threshold/ds.factor.R) and [ds.mean.R](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/E.%20TutorialThreshold/R_Scripts_threshold/ds.mean.R)
+
+
+# New results to some analysis
+To demonstrate how the disclosure settings are affecting our simulation. We have added a new column to our data; TYPE. 
+
+```
+Parsed with column specification:
+cols(
+  GR = col_double(),
+  WDS = col_double(),
+  YEAR = col_double(),
+  TYPE = col_character()
+)
+```
+
+```
+[1] "--- factor ---"
+> print(ds.factor(connections,"Type", combined =TRUE))
+[1] "Electronic" "Hardback"   "PaperBack" 
+[1] "Electronic" "Hardback"   "PaperBack" 
+[4] "Electronic" "Hardback"   "PaperBack" 
+$London
+[1] "Electronic" "Hardback"   "PaperBack" 
+
+$Newcastle
+[1] "Electronic" "Hardback"   "PaperBack" 
+
+$Edinburgh
+[1] "Server warning: disclosive call"
+
+$combined
+[1] "Electronic" "Hardback"   "PaperBack" 
+
+> print(ds.factor(connections,"Type", combined =FALSE))
+$London
+[1] "Electronic" "Hardback"   "PaperBack" 
+
+$Newcastle
+[1] "Electronic" "Hardback"   "PaperBack" 
+
+$Edinburgh
+[1] "server warming: disclosive call"
+```
+
+**Resources: ** [main_threshold.R](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/E.%20TutorialThreshold/R_Scripts_threshold/main_threshold.R) 
