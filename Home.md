@@ -29,14 +29,16 @@ R project | Wiki tutorial| Author
  [C. TutorialParser](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/C.%20TutorialParser) | [Limiting Access to the data ](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Limiting-access-to-the-data) | P. Ryser-Welch
 [D. TutorialClientFunction](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/D.%20TutorialClientFunction) | [Two types of analysis](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Virtually-joined-and-server-level-analysis) | P. Ryser-Welch
 [E. TutorialThreshold](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/E.%20TutorialThreshold) | [Limiting inference](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Limiting-inference) | P.Ryser-Welch
+None | [an overview of the DataSHIELD](https://www.datashield.ac.uk/about/datashielddetailedoverview/) | P. Burton, P. Ryser-Welch, S. Wheater, M. Murtag, Yannick Macron
+None | [Installing DataSHIELD](https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/931069953/Version+6+--+Training) | A. Westerberg
 
-In each of these tutorials, you should find at least three types of scripts:
+All the tutorial starting with a letter [A-E] use three types of scripts:
 
 * **main**  : The code that can be executed to demonstrate some analysis and their disclosivity. 
 * **client**: The code that simulates any _client_ code. 
 * **server**: The code that simulates the _server_ code.
 
-While these simulations have been created to demonstrate certain issues with some Cloud and federated analysis, [an overview of the DataSHIELD](https://www.datashield.ac.uk/about/datashielddetailedoverview/) will explain how these ideas and concepts
+While these simulations have been created to demonstrate certain issues with some Cloud and some federated system analysis,  will explain how these ideas and concepts
 
 
 DataSHIELD libraries and other elements can installed from this page: [Installing DataSHIELD](https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/931069953/Version+6+--+Training). 
