@@ -20,13 +20,15 @@ The participants will simulate with an Object-Oriented Programming paradigm
 5. The use of threshold to prevent inferential reconstruction of datasets
 
 # How can I practice?
-In the code section of this repository, you will find five R projects. Each of them can be downloaded and use alongside the wiki pages. These R projects are referred to as:
+In the code section of this repository, you will find five R projects. Each of them can be downloaded and use alongside the wiki pages. The table below shows how each project relates to each tutorial in the wiki.
 
-* A. TutorialDisclosive
-* B. TutorialAnonymised
-* C. TutorialParser
-* D. TutorialClientFunction
-* E. TutorialThreshold
+R project | Wiki tutorial| Author
+----------|--------------|---------
+[A. TutorialDisclosive](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/A.%20TutorialDisclosive)| [Disclosive simulation](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Disclosive-simulation)| P. Ryser-Welch
+[B. TutorialAnonymised](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/B.%20TutorialAnonymised) | [Anonymisation and synthetic data](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Anonymisation-and-synthetic-data) | P. Ryser-Welch
+ [C. TutorialParser](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/C.%20TutorialParser) | [Limiting Access to the data ](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Limiting-access-to-the-data)
+[D. TutorialClientFunction](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/D.%20TutorialClientFunction) | [Two types of analysis](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Virtually-joined-and-server-level-analysis) | P. Ryser-Welch
+[E. TutorialThreshold](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/E.%20TutorialThreshold) | [Limiting inference](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Limiting-inference) | P.Ryser-Welch
 
 In each of these tutorials, you should find at least three types of scripts:
 
@@ -51,3 +53,6 @@ This workshop has been created by:
 * [Juan R Gonzalez](https://www.linkedin.com/in/juan-r-gonzalez-50a808171/)
 * [Stuart Wheater](https://www.linkedin.com/in/stuart-wheater-01587b3/)
 
+# DataSHIELD team 
+
+![Images of the DataSHIEDL team](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/Images/ourfaces.png)
