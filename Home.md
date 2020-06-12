@@ -26,7 +26,7 @@ R project | Wiki tutorial| Author
 ----------|--------------|---------
 [A. TutorialDisclosive](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/A.%20TutorialDisclosive)| [Disclosive simulation](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Disclosive-simulation)| P. Ryser-Welch
 [B. TutorialAnonymised](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/B.%20TutorialAnonymised) | [Anonymisation and synthetic data](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Anonymisation-and-synthetic-data) | P. Ryser-Welch
- [C. TutorialParser](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/C.%20TutorialParser) | [Limiting Access to the data ](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Limiting-access-to-the-data)
+ [C. TutorialParser](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/C.%20TutorialParser) | [Limiting Access to the data ](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Limiting-access-to-the-data) | P. Ryser-Welch
 [D. TutorialClientFunction](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/D.%20TutorialClientFunction) | [Two types of analysis](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Virtually-joined-and-server-level-analysis) | P. Ryser-Welch
 [E. TutorialThreshold](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/E.%20TutorialThreshold) | [Limiting inference](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Limiting-inference) | P.Ryser-Welch
 
