@@ -74,13 +74,29 @@ The number of features and samples can be calculated using `ds.dim()` function:
 ```R
 ds.dim(x = "rse", datasources = conns)
 ```
-The names of the features can be inspected by `ds.featureNames()`. Taking into account that the dataset has large amount of features only the first five are going to be visualized using `head()`:
+The names of the features can be inspected by `ds.featureNames()`. Taking into account that the dataset has a large number of features only the first five are going to be visualized using `head()`:
 
 ```R
 feature.names<-ds.featureNames(object = "rse", datasources = conns)
 lapply(X = feature.names,  FUN = head)
 ```
+Also, the covariate names can be obtained by `ds.varLabels()`: 
 
+```R
+ds.varLabels(object = "rse", datasources = conns)
+```
 
+We can visualize the number of participants at each level of the variable gender: 
+
+```R
+gender.table<-ds.table( "rse$gender", datasources = conns)
+gender.table$output.list$TABLE_rvar.by.study_counts
+```
+
+In order to compare the expression between female and male (`gender` covariate) we are going to perform a differential expression analysis using `ds.limma()` function: 
+
+```R
+ds.limma(model =  ~ gender, Set = "rse", )
+```
  
-
+ You can find more examples of [omic data analysis with DataSHIELD and Bioconductor](https://htmlpreview.github.io/?https://github.com/isglobal-brge/dsOmicsClient/blob/master/vignettes/dsOmics.html#3_transcriptomic_and_epigenomic_data_analysis) 
