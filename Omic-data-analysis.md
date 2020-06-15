@@ -17,4 +17,8 @@ To analyse omics data using dataSHIELD is necessary to install `dsBase`, `dOmics
 ![How to install dsOmics package  into the opal server](https://github.com/LeireAbarrategui/DataSHIELD.eRUM.2020/blob/master/Images/install_dsOmics.PNG)
 ![How to install resourcer package  into the opal server](https://github.com/LeireAbarrategui/DataSHIELD.eRUM.2020/blob/master/Images/install_resourcer.PNG)
 
+## Declare a resource
+
+
+
 
