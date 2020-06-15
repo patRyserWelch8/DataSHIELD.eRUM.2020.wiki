@@ -4,6 +4,8 @@ Resources is a feature which allows the interaction with existing data repositor
 
 The resources open the possibility to data analysts to access remotely to big, complex and domain-specific data structures using existing high-performance computers facilities. 
 
+![Resources: a new DataSHIELD infrastructure](https://github.com/LeireAbarrategui/DataSHIELD.eRUM.2020/blob/master/Images/resources_diagram.PNG)
+
 
 
 
