@@ -32,7 +32,11 @@ To analyse the data it is necessary to decelerate the resource using `resourcer`
 Before starting the data analysis the following R packages must be installed and loaded in the client-side:
 
 ```R
-devtools::install_github("datashield/DSI", dependencies = TRUE) devtools::install_github("obiba/opalr", dependencies = TRUE) devtools::install_github("datashield/DSOpal", dependencies = TRUE) devtools::install_github("datashield/dsBaseClient", ref = "v6.0-dev", dependencies = TRUE) devtools::install_github("isglobal-brge/dsOmicsClient", dependencies = TRUE)
+devtools::install_github("datashield/DSI", dependencies = TRUE)
+devtools::install_github("obiba/opalr", dependencies = TRUE)
+devtools::install_github("datashield/DSOpal", dependencies = TRUE)
+devtools::install_github("datashield/dsBaseClient", ref = "v6.1-dev", dependencies = TRUE)
+devtools::install_github("isglobal-brge/dsOmicsClient", dependencies = TRUE)
 ```
 ```R
 library(DSI) 
