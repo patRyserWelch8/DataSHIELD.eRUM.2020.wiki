@@ -11,6 +11,6 @@ The resources open the possibility to data analysts to access remotely to big, c
 
 ## Install server packages
 
-To analyse omics data using dataSHIELD is necessary to install \code{dsBase}, \code{dOmics} and \code{resourcer} in the opal server through Administration site by accessing to dataSHIELD tab. 
+To analyse omics data using dataSHIELD is necessary to install `dsBase`, `dOmics` and `resourcer` in the opal server through Administration site by accessing to dataSHIELD tab. 
 
 
