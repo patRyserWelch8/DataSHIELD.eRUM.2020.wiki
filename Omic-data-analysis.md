@@ -28,7 +28,7 @@ To analyse the data it is necessary to decelerate the resource using `resourcer`
 ![Declaration of a resource corresponding to a format ExpressionSet](https://github.com/LeireAbarrategui/DataSHIELD.eRUM.2020/blob/master/Images/declare_resource.png)
 
 # Configuring the client-side
-
+## Install and load client-side packages
 Before starting the data analysis the following R packages must be installed and loaded in the client-side:
 
 ```R
@@ -45,8 +45,42 @@ library(dsBaseClient)
 library(dsOmicsClient)
 ```
 
+# Data analysis
+In this tutorial, we are going to illustrate how to perform differential gene expression (DGE) analysis having data in a single repository (e.g. one study). 
+
+In order to perform the data analysis, first, we need to login in the opal server and assign resources to DataSHIELD: 
+
+```R
+builder <- newDSLoginBuilder()
+builder$append(server = "study1", url = "http://192.168.56.100:8080/", 
+               user = "administrator", password = "datashield_test&", 
+               resource = "OMICS.data", driver = "OpalDriver")
+
+logindata <- builder$build()
+
+conns <- datashield.login(logins = logindata, assign = TRUE, 
+                          symbol = "res")
+```
+Then, we need to coerce the resource to a `ExpressionSet` which is the type of object that is available in [ISGlobal server](https://brge.isglobal.org/category/downloads/): 
+
+```R
+datashield.assign.expr(conns = conns, 
+                       symbol = "rse",
+                       expr = quote(as.resource.object(res)))
+ds.class(x = "rse", datasources = conns)
+```
+The number of features and samples can be calculated using `ds.dim()` function: 
+
+```R
+ds.dim(x = "rse", datasources = conns)
+```
+The names of the features can be inspected by `ds.featureNames()`. Taking into account that the dataset has large amount of features only the first five are going to be visualized using `head()`:
+
+```R
+feature.names<-ds.featureNames(object = "rse", datasources = conns)
+lapply(X = feature.names,  FUN = head)
+```
 
 
-
-
+ 
 
