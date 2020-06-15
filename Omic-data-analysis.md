@@ -13,4 +13,8 @@ The resources open the possibility to data analysts to access remotely to big, c
 
 To analyse omics data using dataSHIELD is necessary to install `dsBase`, `dOmics` and `resourcer` in the opal server through Administration site by accessing to dataSHIELD tab. 
 
+![How to install dsBase package  into the opal server](https://github.com/LeireAbarrategui/DataSHIELD.eRUM.2020/blob/master/Images/install_dsBase.PNG)
+![How to install dsOmics package  into the opal server](https://github.com/LeireAbarrategui/DataSHIELD.eRUM.2020/blob/master/Images/install_dsOmics.PNG)
+![How to install resourcer package  into the opal server](https://github.com/LeireAbarrategui/DataSHIELD.eRUM.2020/blob/master/Images/install_resourcer.PNG)
+
 
