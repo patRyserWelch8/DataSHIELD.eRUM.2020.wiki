@@ -17,8 +17,23 @@ To analyse omics data using dataSHIELD is necessary to install `dsBase`, `dOmics
 ![How to install dsOmics package  into the opal server](https://github.com/LeireAbarrategui/DataSHIELD.eRUM.2020/blob/master/Images/install_dsOmics.PNG)
 ![How to install resourcer package  into the opal server](https://github.com/LeireAbarrategui/DataSHIELD.eRUM.2020/blob/master/Images/install_resourcer.PNG)
 
-## Declare a resource
+## Obtaining the data for the tutorial and declaring the resource in the server
+### Data collection 
+The data we are going to use in this tutorial is in [ISGlobal server](https://brge.isglobal.org/category/downloads/) which is in Barcelona. The data was collected by Estonian Biobank which is a population-based biobank of the Estonian Genome Center of the University of Tartu [(EGCUT)](http://www.biomarcare.eu/the-cohorts-biomarcare/24-population-based-cohorts/34-estonian-genome-center-of-the-university-of-tartu-egcut). The dataset can be downloaded from (https://brge.isglobal.org/downloads/eSet_EGCUT_inv.Rdata). 
 
-The data we are going to use in this tutorial is in [ISGlobal server] (https://brge.isglobal.org/category/downloads/) which is in Barcelona. 
+### Declare the resource in the server-side
+
+To analyse the data it is necessary to decelerate the resource using `resourcer` API. For this propose access to `Explore Data` tab through `Dashboard` site and select `+Add Resource` inside `OMICS` project. 
+
+![Declaration of a resource corresponding to a format ExpressionSet](https://github.com/LeireAbarrategui/DataSHIELD.eRUM.2020/blob/master/Images/declare_resource.png)
+
+# Configuring the client-side
+
+Before starting the data analysis the following R packages must be installed and loaded in the client-side:
+
+ 
+
+
+
 
 
