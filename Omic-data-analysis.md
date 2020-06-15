@@ -19,6 +19,6 @@ To analyse omics data using dataSHIELD is necessary to install `dsBase`, `dOmics
 
 ## Declare a resource
 
-
+The data we are going to use in this tutorial is in [ISGlobal server] [https://brge.isglobal.org/category/downloads/] which is in Barcelona. 
 
 
