@@ -96,7 +96,7 @@ gender.table$output.list$TABLE_rvar.by.study_counts
 In order to compare the expression between female and male (`gender` covariate) we are going to perform a differential expression analysis using `ds.limma()` function: 
 
 ```R
-ds.limma(model =  ~ gender, Set = "rse", )
+ds.limma(model =  ~ gender, Set = "rse")
 ```
  
 Here you can find more examples of [omic data analysis with DataSHIELD and Bioconductor](https://htmlpreview.github.io/?https://github.com/isglobal-brge/dsOmicsClient/blob/master/vignettes/dsOmics.html#3_transcriptomic_and_epigenomic_data_analysis) 
