@@ -28,8 +28,15 @@ Resources is a feature which allows the interaction with existing data repositor
 
 The resources open the possibility to data analysts to access remotely to big, complex and domain-specific data structures using existing high-performance computers facilities. 
 
+.center[
+
 ![Resources: a new DataSHIELD infrastructure](https://github.com/LeireAbarrategui/DataSHIELD.eRUM.2020/blob/master/Images/resources_diagram.PNG)
-.caption[**Fig. 1:** Resources: a new DataSHIELD infrastructure]
+
+.caption[
+**Fig. 1:** Resources: a new DataSHIELD infrastructure
+]
+
+]
 
 
 # Configure opal server
