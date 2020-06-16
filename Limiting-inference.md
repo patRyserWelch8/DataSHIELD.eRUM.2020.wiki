@@ -15,10 +15,10 @@ In the previous tutorial, some statistical analysis revealed the following infor
 Statistis| Values
 ---------|-------
 Factors  | 3.73,  3.75,  3.76
-A minima | 3.73
-A maxima | 3.76
-A arithmetical mean | 3.744
-A standard deviation | 0.01341641
+Minima | 3.73
+Maxima | 3.76
+Arithmetical mean | 3.744
+Standard deviation | 0.01341641
 Length | 5
 
 Using inference, we were able to attempt a few combinations of these values to reconstruct the dataset.
