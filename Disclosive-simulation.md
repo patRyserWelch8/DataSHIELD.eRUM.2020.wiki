@@ -7,7 +7,7 @@
 * [Object Oriented Programming Paradigm](https://www.tutorialspoint.com/human_computer_interface/object_oriented_programming.htm)
 
 # Purpose
-The code and examples simulate a client-server architecture. The server stores some datasets with some basic metadata. Object-oriented programming offers valuable features to present some concepts and ideas behind DataSHIELD.
+The code and examples simulates a client-server architecture. The server stores some datasets with some basic meta-data. Object-oriented programming offers some valuable features to present some concepts and ideas behind DataSHIELD, such as encapsulation.
 
 # Server Simulation
 We are going to represent in with R classes some data servers. We make the assumptions a server holds several datasets. The latter have each some data and a data dictionary.  This class will be latter on extended to demonstrate some of the programming techniques DataSHIELD programmers experience. No encapsulation is yet to be applied; this will be added at a later stage.
