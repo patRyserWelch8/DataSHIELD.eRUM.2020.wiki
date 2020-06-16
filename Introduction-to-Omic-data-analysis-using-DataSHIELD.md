@@ -1,6 +1,5 @@
 # Useful reading
 * [Limma for Differential Expression Analysis (DEA)](https://pubmed.ncbi.nlm.nih.gov/25605792/)
-* [Gene expression](https://www.eurofinsgenomics.eu/en/genotyping-gene-expression/gene-expression-services.aspx?gclid=Cj0KCQjwuJz3BRDTARIsAMg-HxUYMjWTKAQ-g8WcHWuJvLzoeT5uZj7XIz5bACjOawxnbFGQCThypA4aAuibEALw_wcB)
 
 # Purpose
 This tutorial describes the necessary opal server and client-side configuration for omic data analysis. Also, it includes an example of the client-side coding to carry out a Differential Expression Analysis (DEA). 
