@@ -12,7 +12,7 @@ The functions for omics data analysis are available in [`dsOmicsClient`](https:/
 
 [**Gene expression**](https://www.genome.gov/genetics-glossary/Gene-Expression): A process by which the information encoded in a gene is used in the synthesis of a functional product, such as protein. 
 
-[**limma**](https://www.bioconductor.org/packages/release/bioc/vignettes/limma/inst/doc/usersguide.pdf): an R/Bioconductor package for the analysis of data from gene expression experiments. The data for the analysis can be obtained using microarray or RNA-seq technologies.  This package has been adapted in dataSHIELD through `ds.limma` client-side and `limmaDS` server-side function. 
+[**limma**](https://www.bioconductor.org/packages/release/bioc/vignettes/limma/inst/doc/usersguide.pdf): an R/Bioconductor package for the analysis of data from gene expression experiments. The data for the analysis can be obtained using microarray or RNA-seq technologies.  This package has been adapted in dataSHIELD through [`ds.limma`](https://github.com/isglobal-brge/dsOmicsClient/blob/master/R/ds.limma.R) client-side and [`limmaDS`](https://github.com/isglobal-brge/dsOmics/blob/master/R/limmaDS.R) server-side function. 
 
 [**Microarray**](https://www.genome.gov/about-genomics/fact-sheets/DNA-Microarray-Technology): A microarray is a laboratory tool used to measure the expression levels of thousands of genes simultaneously. Samples are arranged on the array in tiny spots in defined positions, each spot containing a known DNA sequence or gene.  
 
