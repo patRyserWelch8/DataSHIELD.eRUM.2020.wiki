@@ -4,7 +4,7 @@
 # Useful Readings
 
 * [Disclosive simulation](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Disclosive-simulation)
-* [Anonymisation and synthetic Datta](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Anonymisation-and-synthetic-data)
+* [Anonymisation and synthetic Data](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Anonymisation-and-synthetic-data)
 
 # Purpose
 The code and examples show how the use of a parser can prevent disclosive access to the data. 
@@ -12,7 +12,7 @@ The code and examples show how the use of a parser can prevent disclosive access
 **Resources:** [Tutorial Parser](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/TutorialParser)
 
 # Keeping safe the data in a black box
-Some changes have been made to the definition of our datasets and servers. With the use of encapsulation, we demonstrate the data and the meta data have been limited. Both of elements are now private to the class. In the server, the datasets have also been defined as private, but not as active field. The access to the data can only been achieved through some public methods. The latter represents the **parser**.
+Some changes have been made to the definition of our datasets and servers. With the use of encapsulation, we demonstrate the access to the data is restricted through some server function calls. Both of elements are now private to the class. In the server, the datasets have also been defined as private, but not as active field. The access to the data can only been achieved through some public methods. The latter represents the **parser**.
 
 So, the code below limits the users to complete the following task:
 
@@ -21,10 +21,9 @@ So, the code below limits the users to complete the following task:
 * **set_data** sets the dataset to be used for some analysis
 * **server_dim** lists the name of fields available in the selected datasets
 * **server_mean**, **server_sd**, **server_max**, **server_min**, **server_factor** is a set of server functions that allows to complete some statistical analysis.
-
  
 
-```
+```R
 DataSet <- R6Class("DataSet", 
           private = list
           (
@@ -150,7 +149,7 @@ Server  <- R6Class("Server",
 # Accessing the data becomes quite challenging
 Let's imagine three data servers are based in London, Newcastle and Edinburgh. We use upload two datasets, one anonymised and one synthetic. We then attempt to directly access the data.  The outcome is much different than our previous simulations.
 
-```
+```R
 print("-------------- Start servers  and connect to servers -------------------")
 connections <- Connection$new()
 London. <- connections$start.server()
