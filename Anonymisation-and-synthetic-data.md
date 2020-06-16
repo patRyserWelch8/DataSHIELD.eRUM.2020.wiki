@@ -2,8 +2,10 @@
 ![eRum 2020 logo](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/Images/logo_website.png)
 
 # Useful readings
+* [Functional anonymisation: personal data and the data environment](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/B.%20TutorialAnonymised/Functional_Anonymisation_and_the_Data_Environment_Final.pdf)
 
-Before completing this part of the tutorial, the [Disclosive simulation](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Disclosive-simulation).
+* [Disclosive simulation](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Disclosive-simulation)
+
 
 # Purpose
 The code and examples demonstrate the limitations of anonymisation of data. 
@@ -13,7 +15,7 @@ The code and examples demonstrate the limitations of anonymisation of data.
 # Disclosure of data
 In this example, we are using a list of classic books. For the purpose of the example, we are assuming that finding an author names is not appropriate. So, the code below is a _client_ script. It uploads some data into some servers (i.e., Newcastle, London and Edinburgh). Some data are retrieved directly from the server to exposed the names of the author listed in our datasets.
 
-```
+```R
 print("-------------- Start servers  and connect to servers -------------------")
 connections <- Connection$new()
 London <- connections$start.server()
@@ -23,8 +25,6 @@ Edinburgh <- connections$start.server()
 connections$connect("London",London)
 connections$connect("Newcastle",Newcastle)
 connections$connect("Edinburgh", Edinburgh)
-
-
 
 print("-------------- upload the classic datasets -------------------")
 print("Newcastle has upload classic 1 datasets")
@@ -42,19 +42,19 @@ path.to.data <- "data/classic_3.csv"
 meta.data <- list("Title", "Author","GreatReadScore","Words","YearPub")
 connections$upload("Edinburgh",path.to.data,meta.data,"classic")
 
-
-
 print("----  retrieve some of the data from the servers and display them -----")
-print(connections$servers[["Newcastle"]]$datasets[["classic"]]$data[,c("Author","Title")])
-print(connections$servers[["London"]]$datasets[["classic"]]$data[,c("Author","Title","Words")])
-
+print(connections$servers[["Newcastle"]]$datasets[["classic"]]$data)
+filter <- c("Author","Title","Words")
+print(connections$servers[["London"]]$datasets[["classic"]]$data[,filter])
+filter <- c("Author","Title","Words")
+print(connections$servers[["Edinburgh"]]$datasets[["classic"]]$data[,filter])
 ```
 
 ## Practice
-Using the **TutorialAnonymised**  scripts available in the repository, retrieve more data from the data stored in the servers. 
+Using the **TutorialAnonymised** scripts available in the repository, retrieve more data from the data stored in the servers. 
 
 # Reduction of disclosure
-This second example uses a dataset with no author names. The data analyst or scientist can still obtained some useful information to infer the name of the author; the year of publication and the title can be informative to identify the name of the author. From the first 10 rows, we can find out that _William Golding_ is the author of the ``Lord of the Flies". If we lack of classic literature knowledge, a Google search, a library search, or merging another datasets on the title and publication year could help identifying all these authors to a certain level of accuracy.
+This second example uses a dataset with no author names. The data analyst or scientist can still obtain some useful information to infer the name of the author; the year of publication and the title can be informative to identify the name of the author. From the first 10 rows, we can find out that _William Golding_ is the author of the ``Lord of the Flies". If we lack of classic literature knowledge, a Google search, a library search, or merging another datasets on the title and publication year could help identifying all these authors to a certain level of accuracy.
 
 ```
    YearPub Title              
@@ -106,14 +106,14 @@ print(connections$servers[["Edinburgh"]]$datasets[["classic"]]$data[,c("YearPub"
 ```
 
 ## Practice
-Using the **TutorialAnonymised**  scripts available in the repository, retrieve more anonymised data from the data stored in the servers. You could try to find more authors name or use again the classic datasets to find all the authors.
+Using the **TutorialAnonymised** scripts available in the repository, retrieve more anonymised data from the data stored in the servers. You could try to find more authors name or use again the classic datasets to find all the authors.
 
 # Prevention of disclosure
-This third example uses a less disclosure dataset. To prevent all the indiscretions we have discovered so far, we have now reduced our datasets to the year of publication, number of words and great read score. It has become more challenging to infer the name of the author. It has yet to prevent merging this information with another dataset. Then we could discover the author name and the title. 
+This third example uses a less disclosive dataset. To prevent all the indiscretions we have discovered so far, we have now reduced our datasets to the year of publication, number of words and great read score. It has become more challenging to infer the name of the author. It has yet to prevent merging this information with another dataset. Then we could discover the author name and the title. 
 
 
 
-```
+```R
 connections <- Connection$new()
 London.even.less.disclosive <- connections$start.server()
 Newcastle.even.less.disclosive <- connections$start.server()
@@ -122,7 +122,6 @@ Edinburgh.even.less.disclosive <- connections$start.server()
 connections$connect("London",London.even.less.disclosive)
 connections$connect("Newcastle",Newcastle.even.less.disclosive)
 connections$connect("Edinburgh",Edinburgh.even.less.disclosive)
-
 
 
 print("-------------- upload the classic datasets -------------------")
@@ -153,10 +152,10 @@ Using the **TutorialAnonymised**  scripts available in the repository, retrieve 
 # Synthetic data 
 In the context of our scenarios, the authors of the publication would need to agree how their own data can be used and have the change to withdraw at any time their agreement. A data controller would feel more comfortable to make available some synthetic datasets. The latter would be become more appropriate to validate some mathematical models. 
 
-We are proposing two simple methods of generating some synthetic data. The first method find out a measure of centrality and spread (i.e., mean and standard deviation). The second method produces a another sample using a multivariate normal distribution. It is hope the latter should corrolate better the relationship between each statistical variables; the great read score, the number of words and year of publication.
+We are proposing two simple methods of generating some synthetic data. The first method find out a measure of centrality and spread (i.e., mean and standard deviation). The second method produces another sample using a multivariate normal distribution. It is hoped the latter should corrolate better the relationship between each statistical variables; the great read score, the number of words and year of publication.
 
 
-```
+```R
 generate.synthetic.data <- function(dataset, name.synth.data)
 {
     data       <- read_csv(dataset)
