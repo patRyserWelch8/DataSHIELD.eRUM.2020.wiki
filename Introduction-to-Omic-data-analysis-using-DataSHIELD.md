@@ -11,7 +11,7 @@ The functions for omics data analysis are available in [`dsOmicsClient`](https:/
 
 # Introduction
 
-**Omics**: refers to a field of study in biology that ends in the suffix *-omics*, such as genomics (genes), transcriptomics (mRNA), proteomics (proteins) and metabolomics (metabolites). 
+[**Omics**](https://link.springer.com/chapter/10.1007/978-3-319-43033-1_1): refers to a field of study in biology that ends in the suffix *-omics*, such as genomics (genes), transcriptomics (mRNA), proteomics (proteins) and metabolomics (metabolites). 
 
 **limma**: an R/Bioconductor package for the analysis of data from gene expression experiments. The data for the analysis can be obtained using microarray or RNA-seq technologies.  This package has been adapted in dataSHIELD through `ds.limma` client-side and `limmaDS` server-side functions. 
 
