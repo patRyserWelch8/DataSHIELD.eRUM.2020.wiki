@@ -42,7 +42,7 @@ To analyse omics data using dataSHIELD is necessary to install [`dsBase`](https:
 
 ## Obtaining the data for the tutorial and declaring the resource in the server
 ### Data collection 
-The data we are going to use in this tutorial is in [ISGlobal](https://brge.isglobal.org/category/downloads/) server which is in Barcelona. The data was collected by [Estonian Biobank](https://genomics.ut.ee/en/access-biobank) which is a population-based biobank of the Estonian Genome Center of the University of Tartu [(EGCUT)](http://www.biomarcare.eu/the-cohorts-biomarcare/24-population-based-cohorts/34-estonian-genome-center-of-the-university-of-tartu-egcut). The dataset can be downloaded from (https://brge.isglobal.org/downloads/eSet_EGCUT_inv.Rdata). 
+The data we are going to use in this tutorial is in [ISGlobal](https://brge.isglobal.org/category/downloads/) server which is in Barcelona. The data was collected by [Estonian Biobank](https://genomics.ut.ee/en/access-biobank) which is a population-based biobank of the Estonian Genome Center of the University of Tartu [(EGCUT)](http://www.biomarcare.eu/the-cohorts-biomarcare/24-population-based-cohorts/34-estonian-genome-center-of-the-university-of-tartu-egcut). The dataset can be downloaded through this link: https://brge.isglobal.org/downloads/eSet_EGCUT_inv.Rdata. 
 
 ### Declare the resource in the server-side
 
