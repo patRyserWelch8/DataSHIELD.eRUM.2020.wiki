@@ -4,3 +4,4 @@
 * [Limiting access to the data](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Limiting-access-to-the-data)
 * [Two-types of analysis](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Virtually-joined-and-server-level-analysis)
 * [Limiting inference](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Limiting-inference)
+* [Demonstration: gene expression](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Introduction-to-Omic-data-analysis-using-DataSHIELD)
