@@ -19,7 +19,7 @@ The functions for omics data analysis are available in [`dsOmicsClient`](https:/
 
 [**RNA-Seq**](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2949280/): RNA-seq is a sequencing technique that examines the presence and quantity of RNA sample using next-generation sequencing(NGS). 
 
-[**Next Generation Sequencing **](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3841808/): DNA sequencing technology which uses the concept of massively parallel processing. This technology can sequence the entire human genome within a day.  
+[**Next Generation Sequencing**](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3841808/): DNA sequencing technology which uses the concept of massively parallel processing. This technology can sequence the entire human genome within a day.  
 
 [**Differential Expression Analysis (DEA)**](https://www.ebi.ac.uk/training/online/course/functional-genomics-ii-common-technologies-and-data-analysis-methods/differential-gene#:~:text=Differential%20expression%20analysis%20means%20taking,expression%20levels%20between%20experimental%20groups): Statistical analysis to identify genes with significant quantitative changes in expression levels between experimental groups. 
 
