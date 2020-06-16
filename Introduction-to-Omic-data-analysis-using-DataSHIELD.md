@@ -7,7 +7,7 @@
 # Purpose
 This tutorial describes the necessary opal server and client-side configuration for omic data analysis. Also, it includes an example of the client-side coding to carry out a Differential Expression Analysis (DEA). 
 
-All the functions available in DataSHIELD for omics data analysis are in `dsOmicsClient` client-side and `dsOmics` server-side R/DataSHIELD packages. 
+The functions for omics data analysis are available in [`dsOmicsClient`](https://github.com/isglobal-brge/dsOmicsClient) client-side and [`dsOmics`](https://github.com/isglobal-brge/dsOmics) server-side R/DataSHIELD packages. 
 
 # Introduction
 
