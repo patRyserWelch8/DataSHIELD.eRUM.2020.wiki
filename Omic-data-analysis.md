@@ -1,18 +1,25 @@
 # Useful reading
 * [Limma package documentation](https://www.bioconductor.org/packages/release/bioc/vignettes/limma/inst/doc/usersguide.pdf)
-*[Limma for Differential Expression Analysis(DEA)](https://pubmed.ncbi.nlm.nih.gov/25605792/)
-*[Gene expression](https://www.eurofinsgenomics.eu/en/genotyping-gene-expression/gene-expression-services.aspx?gclid=Cj0KCQjwuJz3BRDTARIsAMg-HxUYMjWTKAQ-g8WcHWuJvLzoeT5uZj7XIz5bACjOawxnbFGQCThypA4aAuibEALw_wcB)
-*[What are omics science?](https://link.springer.com/chapter/10.1007/978-3-319-43033-1_1)
+* [Limma for Differential Expression Analysis(DEA)](https://pubmed.ncbi.nlm.nih.gov/25605792/)
+* [Gene expression](https://www.eurofinsgenomics.eu/en/genotyping-gene-expression/gene-expression-services.aspx?gclid=Cj0KCQjwuJz3BRDTARIsAMg-HxUYMjWTKAQ-g8WcHWuJvLzoeT5uZj7XIz5bACjOawxnbFGQCThypA4aAuibEALw_wcB)
+* [What are omics science?](https://link.springer.com/chapter/10.1007/978-3-319-43033-1_1)
 
 # Purpose
 Introduction to Omic data analysis using DataSHIELD. Description of opal server and client-side configuration. Also, the tutorial focuses on the client-side coding to carry out a Differential Expression Analysis (DEA). All the functions available in DataSHIELD for omics data analysis are in `dsOmicsClient` client-side and `dsOmics` server-side packages. 
 # Introduction
-*Omics*: refers to a field of study in biology that ends in the suffix *-omics*, such as genomics (genes), transcriptomics (mRNA), proteomics (proteins) and metabolomics (metabolites). 
-*limma*: an R/Bioconductor package for the analysis of data from gene expression experiments. The data for the analysis can be obtained using microarray or RNA-seq technologies.  This package has been adapted in dataSHIELD through `ds.limma` client-side and `limmaDS` server-side functions. 
-*Microarray*: A microarray is a laboratory tool used to measure the expression levels of thousands of genes simultaneously. Samples are arranged on the array in tiny spots in defined positions, each spot containing a known DNA sequence or gene.  
-*RNA-Seq*
-*high-throughput analysis*:
-*Differential Expression Analysis (DEA)*: 
+
+**Omics**: refers to a field of study in biology that ends in the suffix *-omics*, such as genomics (genes), transcriptomics (mRNA), proteomics (proteins) and metabolomics (metabolites). 
+
+**limma**: an R/Bioconductor package for the analysis of data from gene expression experiments. The data for the analysis can be obtained using microarray or RNA-seq technologies.  This package has been adapted in dataSHIELD through `ds.limma` client-side and `limmaDS` server-side functions. 
+
+**Microarray**: A microarray is a laboratory tool used to measure the expression levels of thousands of genes simultaneously. Samples are arranged on the array in tiny spots in defined positions, each spot containing a known DNA sequence or gene.  
+
+**RNA-Seq**: RNA-seq is a sequencing technique that examines the presence and quantity of RNA sample using next-generation sequencing(NGS). 
+
+**high-throughput analysis**: DNA sequencing technology which uses the concept of massively parallel processing. This technology can sequence the entire human genome within a day.  
+
+**Differential Expression Analysis (DEA)**: Statistical analysis to identify genes with significant quantitative changes in expression levels between experimental groups. 
+
 # Resources
 
 Resources is a feature which allows the interaction with existing data repositories. Instead of storing the data in Opal databases, the datasets are kept in their original format and location and they are read directly from R/DataSHIELD server session managed by Opal. So, simply it is needed to declare how to access the data. 
