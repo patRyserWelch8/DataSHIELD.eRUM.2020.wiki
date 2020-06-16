@@ -5,21 +5,28 @@
 
 The analysis of individual person-level data is often crucial in the biomedical and sciences. But ethical, legal, and regulatory restrictions often provide significant, though understandable and socially responsible, impediments to the sharing of individual-level data. Particularly, when those data are sensitive as is often the case with health data. This situation creates important challenges for the development of appropriate architectures for federated analysis systems, the associated R programming techniques, and the visualization of the data. 
 
-In this workshop, we first introduce how an architectural approach can build non-disclosive federated analysis systems. Secondly, we present some practical exercises to illustrate the concepts of non-disclosive programming techniques in R. Finally, we discuss and provide some concrete examples of non-disclosive visualization techniques.
+This workshop introduces first how an architectural approach can build non-disclosive federated analysis systems. Secondly, we present some practical exercises to illustrate the concepts of non-disclosive programming techniques in R. Finally, we discuss and provide some concrete examples of non-disclosive visualization techniques.
 
 # Structure of workshop
-In this workshop, the participants will explore
+Because of the breadth of expertises in the participants of our workshop, you will explore:
 
 1. The differences between individual person-level data and other types of data.
 2. The technological framework in place to protect the disclosure of individual person-level data
 
-The participants will simulate with an Object-Oriented Programming paradigm
+The participants will *simulate* with an Object-Oriented Programming paradigm
 
 1. A disclosive client-server architecture 
 2. Basic anonymisation and creation of synthetic data
 3. The use of a "_server parser_" to limit the access to the data
 4. The virtually-joined and server-level analysis
 5. The use of threshold to prevent inferential reconstruction of datasets
+
+The final part will : 
+
+1. Introduce DataSHIELD architecture
+2. Bring into context the aforementioned principles into a non-disclosive federated analysis system
+3. Demonstrate some DataSHIELD analysis of Covid-19 data 
+4. Demonstrate some gene expression analysis using DataSHIELD
 
 # Let's explore
 In the code section of this repository, you will find five R projects. Each of them can be downloaded and use alongside the wiki pages. The table below shows how each project relates to each tutorial in the wiki. You will need to clone or download the repository, to have access to these projects. You may need to join GitHub to continue with the tutorial.
@@ -32,8 +39,8 @@ R project | Wiki tutorial| Author
 [D. TutorialClientFunction](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/D.%20TutorialClientFunction) | [Two types of analysis](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Virtually-joined-and-server-level-analysis) | P. Ryser-Welch
 [E. TutorialThreshold](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/E.%20TutorialThreshold) | [Limiting inference](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Limiting-inference) | P.Ryser-Welch
 F. Analysing Covid-19 data | to add link | A. Westerberg
-G. Omics Data | to add link | L. Abarrategui
-H. Visualisation | to add link | D. Avraam
+G. Omics Data | [Gene expression analysis](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Introduction-to-Omic-data-analysis-using-DataSHIELD) | L. Abarrategui
+H. Visualisation | [Introduction to non-disclosive visualisation techniques](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/H.%20Visualisation/Visualisation.pdf) | D. Avraam
 None | [an overview of the DataSHIELD](https://www.datashield.ac.uk/about/datashielddetailedoverview/) | P. Burton, P. Ryser-Welch, S. Wheater, M. Murtag, Yannick Macron
 None | [Installing DataSHIELD](https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/931069953/Version+6+--+Training) | A. Westerberg
 
