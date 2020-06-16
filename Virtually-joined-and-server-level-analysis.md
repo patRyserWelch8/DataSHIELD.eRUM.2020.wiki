@@ -79,7 +79,8 @@ These client function are likely to be part of a _client package_.  The latter i
 
 # Analysing the data has become easier
 
-```print("-------------- Start servers  and connect to servers -------------------")
+```R
+print("-------------- Start servers  and connect to servers -------------------")
 connections <- Connection$new()
 London. <- connections$start.server()
 Newcastle. <- connections$start.server()
