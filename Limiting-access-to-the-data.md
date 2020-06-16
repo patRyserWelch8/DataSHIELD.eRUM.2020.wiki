@@ -185,21 +185,21 @@ connections$upload("Edinburgh",path.to.data,meta.data,"classic")
 print("----  retrieve some of the data from the servers and display them -----")
 print("Dataset 1")
 print("Original data:")
-print(summary(connections$servers[["Newcastle"]]$datasets[["classic"]]$data[,c("YearPub","Words","GreatReadScore")]))
+print(summary(connections$servers[["Newcastle"]]$datasets[["classic"]]$data[,]))
 print("Synthetic data:")
-print(summary(connections$servers[["Newcastle"]]$datasets[["synth_classic"]]$data[,c("YearPub","Words","GreatReadScore")]))
+print(summary(connections$servers[["Newcastle"]]$datasets[["synth_classic"]]$data[,]))
 
 print("Dataset 2")
 print("Original data:")
-print(summary(connections$servers[["London"]]$datasets[["classic"]]$data[,c("YearPub","Words","GreatReadScore")]))
+print(summary(connections$servers[["London"]]$datasets[["classic"]]$data[,]))
 print("Synthetic data:")
-print(summary(connections$servers[["London"]]$datasets[["synth_classic"]]$data[,c("YearPub","Words","GreatReadScore")]))
+print(summary(connections$servers[["London"]]$datasets[["synth_classic"]]$data[,]))
 
 print("Dataset 3")
 print("Original data:")
-print(summary(connections$servers[["Edinburgh"]]$datasets[["classic"]]$data[,c("YearPub","Words","GreatReadScore")]))
+print(summary(connections$servers[["Edinburgh"]]$datasets[["classic"]]$data[,]))
 print("Synthetic data:")
-print(summary(connections$servers[["Edinburgh"]]$datasets[["synth_classic"]]$data[,c("YearPub","Words","GreatReadScore")]))
+print(summary(connections$servers[["Edinburgh"]]$datasets[["synth_classic"]]$data[,]))
 
 ```
 ## Practice
