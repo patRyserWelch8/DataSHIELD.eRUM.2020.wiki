@@ -46,7 +46,7 @@ The data we are going to use in this tutorial is in [ISGlobal](https://brge.isgl
 
 ### Declare the resource in the server-side
 
-To analyse the data it is necessary to decelerate the resource using `resourcer` API. For this propose access to `Explore Data` tab through `Dashboard` site and select `+Add Resource` inside `OMICS` project. 
+To analyse the data it is necessary to decelerate the resource using **resourcer** API. For this propose access to **Explore Data** tab through **Dashboard** site and select **+Add Resource** inside **OMICS** project. 
 
 ![Declaration of a resource corresponding to a format ExpressionSet](https://github.com/LeireAbarrategui/DataSHIELD.eRUM.2020/blob/master/Images/declare_resource.png)
 
