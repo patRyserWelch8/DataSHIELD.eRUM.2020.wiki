@@ -16,10 +16,10 @@ We are going to represent in with R classes some data servers. We make the assum
 **Resources:** [TutorialDisclosive/R_Scripts_disclosive/disclosive_server.R](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/TutorialDisclosive/R_Scripts_disclosive/disclosive_server.R)
 
 ## Practice
-Readers can implement each class based on the description given below. A solution is provided in the aforementioned scripts. It is simple to keep the simulation easy to understand. However, readers can implement their own version with a many error checking as they wishes.
+Readers can implement each class based on any descriptions provided. Solutions are made available in the aforementioned scripts. The simulation has been kept to a simple level so lower the barrier of comprehension. However, readers can implement their own version with a many error checking, should they wish to.
 
 ## DataSet class
-A class DataSet simulate a basic data dictionary and the data itself. The following fields and methods:
+A class DataSet simulates how data is stored, with a basic data dictionary and the data itself. 
 
 **Fields:** 
 * meda.data (list) (public)
@@ -28,9 +28,7 @@ A class DataSet simulate a basic data dictionary and the data itself. The follow
 **Methods:** 
 * initialize(meta.data, data) (public)
 
-The meta data provides the names of the columns of the data frame. The data frames simulates a a single table database (Flat database).
-
-
+The meta-data provides the names of the columns of the data frame. The dataframe simulates a single table database (Flat database).
 
 **Possible solution:**
 
@@ -51,7 +49,8 @@ DataSet <- R6Class("DataSet", list(
 ```
 
 ## Server class
-A class DataSet simulate a basic data dictionary and the data itself. The following fields and methods:
+A class DataSet simulates a servers storing several datasets. It is a simplified version of a data server. 
+
 
 **Fields:** 
 * data.sets(list) (public)
@@ -60,7 +59,7 @@ A class DataSet simulate a basic data dictionary and the data itself. The follow
 * initialize() (public)
 * upload(meta.data, data, name) (public) 
 
-The datasets field represents a collection of the class Dataset. It simulates any data servers can hold none or many different datasets. Each dataset is given a unique name; the latter becomes the tag of each element of a list.
+The field referred as _datasets_ represents a collection made of instantiations of the class Dataset. It simulates any data servers can hold none or many different datasets. Each dataset is given a unique name; the latter becomes a unique method of calling of each element of a list.
 
 **Possible solution:**
 ```R
@@ -80,12 +79,12 @@ Server  <- R6Class("Server", list(
 ```
 
 # Connection simulation
-In a client-server architecture, the client and the server communicate by exchanging some messages. Those are referred as _requests_ and _responses_.  A simulation of these ideas can be modelled using the memory address of a  n instantiation of a Server class as the unique address of the server.  The requests are the call made to access the fields or call a method. The responses are (loosely) modelled by the valued returned. If no value is return, then it is assumed no response is required. 
+In a client-server architecture, the client and the server communicate by exchanging some messages. Those are referred as _requests_ and _responses_.  A simulation of these ideas can be modelled using the memory address of an instantiation of a Server class as the unique address of the server.  The requests are the call made to access the fields or call a method. The responses are (loosely) modelled by the valued returned. If no value is returned, then it is assumed no response is required. 
 
 **Resources:** [TutorialDisclosive/R_Scripts_disclosive/disclosive_client.R](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/TutorialDisclosive/R_Scripts_disclosive/disclosive_client.R)
 
 ## Practice
-Readers can implement each class based on the description given below. A solution is provided in the aforementioned scripts. It is simple to keep the simulation easy to understand. However, readers can implement their own version with a many error checking as they wishes.
+Readers can implement each class based on a given description. A solution is provided in the aforementioned scripts. It is simple to keep the simulation easy to understand. However, readers can implement their own version with a many error checking as they wishes.
 
 
 ## Connection class
@@ -152,8 +151,6 @@ Edinburgh <- connections$start.server()
 connections$connect("London",London)
 connections$connect("Newcastle",Newcastle)
 connections$connect("Edinburgh",London)
-
-
 
 print("-------------- upload all the data in the servers using the connections -------------------")
 print("The Great Fire data set is uploaded in the London Server")
