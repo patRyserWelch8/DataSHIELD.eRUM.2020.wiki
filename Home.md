@@ -57,8 +57,8 @@ DataSHIELD libraries and other elements can installed from this page: [Installin
 
 Once you have installed DataSHIELD, [an introductory tutorial](https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/931069953/Version+6+--+Training) can then be completed. 
 
-# Authors and presenters
-This workshop has been created by: 
+# Contributers and presenters
+This workshop would have been happening without the DataSHIELD team. In particular, 
 
 * [Dr. Patricia Ryser-Welch](https://uk.linkedin.com/in/patricia-ryser-welch-phd-fhea-58629053) 
 * [Ms Leire Abarrategui](https://www.linkedin.com/in/leire-abarrategui/)
