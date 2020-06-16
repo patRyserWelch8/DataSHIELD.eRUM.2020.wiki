@@ -5,7 +5,10 @@
 * [What are omics science?](https://link.springer.com/chapter/10.1007/978-3-319-43033-1_1)
 
 # Purpose
-Introduction to Omic data analysis using DataSHIELD. Description of opal server and client-side configuration. Also, the tutorial focuses on the client-side coding to carry out a Differential Expression Analysis (DEA). All the functions available in DataSHIELD for omics data analysis are in `dsOmicsClient` client-side and `dsOmics` server-side packages. 
+This tutorial describes the necessary opal server and client-side configuration for omic data analysis. Also, it includes an example of the client-side coding to carry out a Differential Expression Analysis (DEA). 
+
+All the functions available in DataSHIELD for omics data analysis are in `dsOmicsClient` client-side and `dsOmics` server-side R/DataSHIELD packages. 
+
 # Introduction
 
 **Omics**: refers to a field of study in biology that ends in the suffix *-omics*, such as genomics (genes), transcriptomics (mRNA), proteomics (proteins) and metabolomics (metabolites). 
