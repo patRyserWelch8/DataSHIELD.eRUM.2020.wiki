@@ -84,7 +84,7 @@ logindata <- builder$build()
 conns <- datashield.login(logins = logindata, assign = TRUE, 
                           symbol = "res")
 ```
-Then, we need to coerce the resource to a `ExpressionSet` which is the type of object that is available in [ISGlobal server](https://brge.isglobal.org/category/downloads/): 
+Then, we need to coerce the resource to a `ExpressionSet` which is the type of object that is available in [ISGlobal](https://brge.isglobal.org/category/downloads/): 
 
 ```R
 datashield.assign.expr(conns = conns, 
@@ -92,10 +92,21 @@ datashield.assign.expr(conns = conns,
                        expr = quote(as.resource.object(res)))
 ds.class(x = "rse", datasources = conns)
 ```
+```R
+$study1
+[1] "ExpressionSet"
+attr(,"package")
+[1] "Biobase"
+```
 The number of features and samples can be calculated using `ds.dim()` function: 
 
 ```R
-ds.dim(x = "rse", datasources = conns)
+ds.dim(x = "rse", type = "split", datasources = conns)
+```
+```R
+$`dimensions of rse in study1`
+Features  Samples 
+   48803      978 
 ```
 The names of the features can be inspected by `ds.featureNames()`. Taking into account that the dataset has a large number of features only the first five are going to be visualized using `head()`:
 
@@ -103,23 +114,56 @@ The names of the features can be inspected by `ds.featureNames()`. Taking into a
 feature.names<-ds.featureNames(object = "rse", datasources = conns)
 lapply(X = feature.names,  FUN = head)
 ```
+```R
+$study1
+[1] "5900364" "1710221" "2480717" "1300239" "4480719" "6020725"
+```
 Also, the covariate names can be obtained by `ds.varLabels()`: 
 
 ```R
 ds.varLabels(object = "rse", datasources = conns)
 ```
+```R
+$study1
+[1] "age"     "gender"  "inv8p23"
 
+attr(,"class")
+[1] "dsvarLabels" "list"
+```
 We can visualize the number of participants at each level of the variable gender: 
 
 ```R
 gender.table<-ds.table( "rse$gender", datasources = conns)
 gender.table$output.list$TABLE_rvar.by.study_counts
 ```
-
+```R
+          study
+rse$gender   1
+         1 490
+         2 488
+```
 In order to compare the expression between female and male (`gender` covariate) we are going to perform a differential expression analysis using `ds.limma()` function: 
 
 ```R
 ds.limma(model =  ~ gender, Set = "rse")
 ```
- 
+```R
+   id    logFC   CI.L  CI.R AveExpr     t  P.Value adj.P.Val     B
+   <chr> <dbl>  <dbl> <dbl>   <dbl> <dbl>    <dbl>     <dbl> <dbl>
+ 1 4150~ -4.43 -4.96  -3.90 -0.126  -16.4 1.11e-53  5.42e-49 107. 
+ 2 6100~ -6.05 -6.79  -5.30 -0.161  -16.0 1.92e-51  4.68e-47 102. 
+ 3 6860~ -1.75 -1.97  -1.53 -0.0456 -15.5 1.28e-48  2.08e-44  96.3
+ 4 5870~ -1.68 -1.90  -1.46 -0.0520 -15.0 4.58e-46  5.58e-42  90.7
+ 5 4390~ -1.62 -1.85  -1.39 -0.0455 -14.0 1.65e-40  1.61e-36  78.6
+ 6 2970~  1.75  1.47   2.03  0.0424  12.2 5.52e-32  4.49e-28  60.1
+ 7 7150~  1.67  1.40   1.94  0.0426  12.1 1.30e-31  9.09e-28  59.2
+ 8 1690~  1.10  0.923  1.28  0.0327  12.1 1.76e-31  1.07e-27  59.0
+ 9 2480~  1.73  1.45   2.01  0.0424  12.1 2.70e-31  1.46e-27  58.6
+10 6020~ -1.64 -1.91  -1.37 -0.0638 -12.0 3.82e-31  1.87e-27  58.2
+# ... with 48,793 more rows, and 1 more variable: SE <dbl>
+```
+Finally, you need to clear the Datashield R sessions and logout from the server
+```R
+DSI::datashield.logout(conns)
+```
 Here you can find more examples of [omic data analysis with DataSHIELD and Bioconductor](https://htmlpreview.github.io/?https://github.com/isglobal-brge/dsOmicsClient/blob/master/vignettes/dsOmics.html#3_transcriptomic_and_epigenomic_data_analysis) 
