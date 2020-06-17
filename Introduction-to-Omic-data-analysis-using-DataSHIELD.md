@@ -145,7 +145,7 @@ attr(,"class")
 ```
 Taking into account that it is non-disclosive, this means that we cannot visualize each record in the data. But we can calculate the mean and variance and plot a histogram of numerical data. Also, we can create a table with the number of observations in each level of a factor variable.  
 
-To explore age covariate we are going to plot a histogram  and calculate the mean and variance: 
+To explore age covariate we are going to plot a histogram  and calculate the mean, variance and standard deviation: 
 
 ```R
 ds.histogram(x = "rse$age", datasources = conns)
@@ -169,7 +169,7 @@ $ValidityMessage
 study1 "VALID ANALYSIS"
 ```
 ```R
-ds.var(x = "rse$age", datasources = conns)
+(variance<-ds.var(x = "rse$age", datasources = conns))
 ```
 ```R
 $Variance.by.Study
@@ -182,6 +182,13 @@ $Nstudies
 $ValidityMessage
        ValidityMessage 
 study1 "VALID ANALYSIS"
+```
+
+```R
+sqrt(variance[[1]][1])
+```
+```R
+[1] 15.92495
 ```
 We can visualize the number of participants at each level of the variable gender: 
 
