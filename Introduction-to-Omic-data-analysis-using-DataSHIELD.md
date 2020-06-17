@@ -118,8 +118,9 @@ ds.dim(x = "rse", type = "split", datasources = conns)
 $`dimensions of rse in study1`
 Features  Samples 
    48803      978 
-The datasets contain 48803 probes and 978 samples. For those who do not have experience with omics data, we can say that these are normal dimensions of this type of dataset. 
 ```
+The datasets contain 48803 probes and 978 samples. For those who do not have experience with omics data, we can say that these are normal dimensions of this type of dataset. 
+
 The names of the features can be inspected by `ds.featureNames()`. Taking into account that the dataset has a large number of features only the first five are going to be visualized using `head()`:
 
 ```R
@@ -142,6 +143,14 @@ $study1
 attr(,"class")
 [1] "dsvarLabels" "list"
 ```
+Taking into account that it is non-disclosive, this means that we cannot visualize each record in the data. But we can calculate the mean and variance and plot a histogram of numerical data. Also, we can create a table with the number of observations in each level of a factor variable.  
+
+To explore age covariate we are going to plot a histogram  and calculate the mean and variance: 
+
+```R
+ds.histogram(x = "rse$age", datasources = conns)
+```
+
 We can visualize the number of participants at each level of the variable gender: 
 
 ```R
