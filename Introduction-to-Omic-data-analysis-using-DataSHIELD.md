@@ -209,7 +209,7 @@ As it is illustrated in the above table the number of females and males particip
 Finally, in order to compare the expression between female and male (`gender` covariate) we are going to perform a differential expression analysis using `ds.limma()` function: 
 
 ```R
-ds.limma(model =  ~ gender, Set = "rse")
+(results<-ds.limma(model =  ~ gender, Set = "rse"))
 ```
 ```R
    id    logFC   CI.L  CI.R AveExpr     t  P.Value adj.P.Val     B
