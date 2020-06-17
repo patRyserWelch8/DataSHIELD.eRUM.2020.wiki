@@ -242,7 +242,7 @@ Then, we apply a fold-change cut-off, classifying genes with a logFC greater tha
 ```R
 #Up regulated genes
 keep.up.reg.genes<-which(results.sta.sig$logFC > 1)
-up.reg.genes<-results.sta.sig[keep.up.reg.genes,]
+(up.reg.genes<-results.sta.sig[keep.up.reg.genes,])
 ```
 ```R
 # A tibble: 7 x 10
@@ -260,7 +260,7 @@ up.reg.genes<-results.sta.sig[keep.up.reg.genes,]
 ```R
 #Down regulated genes
 keep.down.reg.genes<-which(results.sta.sig$logFC < (-1))
-down.reg.genes<-results.sta.sig[keep.down.reg.genes,]
+(down.reg.genes<-results.sta.sig[keep.down.reg.genes,])
 ```
 ```R
 # A tibble: 11 x 10
