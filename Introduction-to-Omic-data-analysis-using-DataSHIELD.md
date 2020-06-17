@@ -151,6 +151,38 @@ To explore age covariate we are going to plot a histogram  and calculate the mea
 ds.histogram(x = "rse$age", datasources = conns)
 ```
 
+![Age covariate histogram](https://github.com/LeireAbarrategui/DataSHIELD.eRUM.2020/blob/master/Images/histogram.png)
+
+```R
+ds.mean(x = "rse$age", datasources = conns)
+```
+```R
+$Mean.by.Study
+       EstimatedMean Nmissing Nvalid Ntotal
+study1      37.57362        0    978    978
+
+$Nstudies
+[1] 1
+
+$ValidityMessage
+       ValidityMessage 
+study1 "VALID ANALYSIS"
+```
+```R
+ds.var(x = "rse$age", datasources = conns)
+```
+```R
+$Variance.by.Study
+       EstimatedVar Nmissing Nvalid Ntotal
+study1     253.6041        0    978    978
+
+$Nstudies
+[1] 1
+
+$ValidityMessage
+       ValidityMessage 
+study1 "VALID ANALYSIS"
+```
 We can visualize the number of participants at each level of the variable gender: 
 
 ```R
