@@ -236,9 +236,18 @@ First, we identify the statistically significant genes using a 0.01 significance
 keep.sta.sig<-which(results$study1$adj.P.Val < 0.01)
 results.sta.sig<-results$study1[keep.sta.sig,] 
 ```
-Then, we apply a fold-change cut-off, classifying genes with a logFC greater than 1 logFC as over-expressed and genes with a log FC lower than -1 as under-expressed.
+Then, we apply a fold-change cut-off, classifying genes with a logFC greater than 1 logFC as over-expressed and genes with a log FC lower than -1 as under-expressed: 
 
+```R
+#Up regulated genes
+keep.up.reg.genes<-which(results.sta.sig$logFC > 1)
+up.reg.genes<-results.sta.sig[keep.up.reg.genes,]
 
+#Down regulated genes
+
+keep.down.reg.genes<-which(results.sta.sig$logFC < (-1))
+down.reg.genes<-results.sta.sig[keep.down.reg.genes,]
+```
 
 Once the data analysis is finished,  we need to clear the Datashield R sessions and logout from the server: 
 ```R
