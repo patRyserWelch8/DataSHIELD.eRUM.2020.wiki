@@ -4,7 +4,7 @@
 # Useful reading
 * [Introduction to gene differential analysis](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/G.%20Omics%20data/Intro2RNAseq.pdf)
 * [Gene expression analysis in R](https://gist.github.com/ahmedmoustafa/5520526)
-* [Limma for Differential Expression Analysis (DEA)](https://pubmed.ncbi.nlm.nih.gov/25605792/)
+* [Limma for Differential Expression Analysis (DEA)](https://academic.oup.com/nar/article/43/7/e47/2414268)
 
 # Purpose
 This tutorial describes the necessary opal server and client-side configuration for omic data analysis. Also, it includes an example of the client-side coding to carry out a Differential Expression Analysis (DEA). 
