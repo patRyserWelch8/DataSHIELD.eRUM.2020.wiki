@@ -191,7 +191,7 @@ sqrt(variance[[1]][1])
 ```R
 [1] 15.92495
 ```
-In the above results, we can see that the maximum age of the participants is 84 years and the minimum 18 years. Also, the mean age of the participants is 37.6 years with a standard deviation of 15.9 years, so we can say that the age of the participants is very spread out from the mean. 
+In the above results, we can see that the maximum age of the participants is 84 years and the minimum 18 years. Also, the mean age of the participants is 37.6 years with a standard deviation of 15.9 years, so we can say that the age of the participants spread out from the mean. 
 
 We can inspect the gender variable by visualizing a table with the number of participants at each level of the variable: 
 
