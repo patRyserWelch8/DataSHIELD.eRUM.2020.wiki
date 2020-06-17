@@ -242,12 +242,43 @@ Then, we apply a fold-change cut-off, classifying genes with a logFC greater tha
 #Up regulated genes
 keep.up.reg.genes<-which(results.sta.sig$logFC > 1)
 up.reg.genes<-results.sta.sig[keep.up.reg.genes,]
+```
+```R
+# A tibble: 7 x 10
+  id      logFC  CI.L  CI.R  AveExpr     t  P.Value adj.P.Val     B     SE
+  <chr>   <dbl> <dbl> <dbl>    <dbl> <dbl>    <dbl>     <dbl> <dbl>  <dbl>
+1 2970747  1.75 1.47   2.03 0.0424    12.2 5.52e-32  4.49e-28  60.1 0.0335
+2 7150170  1.67 1.40   1.94 0.0426    12.1 1.30e-31  9.09e-28  59.2 0.0357
+3 1690440  1.10 0.923  1.28 0.0327    12.1 1.76e-31  1.07e-27  59.0 0.0383
+4 2480600  1.73 1.45   2.01 0.0424    12.1 2.70e-31  1.46e-27  58.6 0.0291
+5 870477   1.66 1.38   1.94 0.000138  11.8 4.56e-30  2.03e-26  55.9 0.0356
+6 4540239  1.65 1.36   1.95 0.0451    11.0 1.69e-26  6.35e-23  48.1 0.0539
+7 770400   1.41 1.16   1.67 0.000671  10.7 1.87e-25  6.52e-22  45.8 0.0358
+```
 
+```R
 #Down regulated genes
-
 keep.down.reg.genes<-which(results.sta.sig$logFC < (-1))
 down.reg.genes<-results.sta.sig[keep.down.reg.genes,]
 ```
+```R
+# A tibble: 11 x 10
+   id      logFC  CI.L   CI.R AveExpr      t  P.Value adj.P.Val      B     SE
+   <chr>   <dbl> <dbl>  <dbl>   <dbl>  <dbl>    <dbl>     <dbl>  <dbl>  <dbl>
+ 1 4150600 -4.43 -4.96 -3.90  -0.126  -16.4  1.11e-53  5.42e-49 107.   0.0350
+ 2 6100687 -6.05 -6.79 -5.30  -0.161  -16.0  1.92e-51  4.68e-47 102.   0.0353
+ 3 6860102 -1.75 -1.97 -1.53  -0.0456 -15.5  1.28e-48  2.08e-44  96.3  0.0456
+ 4 5870739 -1.68 -1.90 -1.46  -0.0520 -15.0  4.58e-46  5.58e-42  90.7  0.0541
+ 5 4390070 -1.62 -1.85 -1.39  -0.0455 -14.0  1.65e-40  1.61e-36  78.6  0.0385
+ 6 6020273 -1.64 -1.91 -1.37  -0.0638 -12.0  3.82e-31  1.87e-27  58.2  0.0586
+ 7 3360343 -1.10 -1.33 -0.866 -0.0266  -9.32 7.28e-20  1.78e-16  33.7  0.0364
+ 8 1500280 -1.05 -1.28 -0.813 -0.0117  -8.75 9.45e-18  1.92e-14  29.1  0.0416
+ 9 3870338 -1.01 -1.25 -0.766 -0.0181  -8.12 1.37e-15  2.09e-12  24.4  0.0489
+10 2000148 -1.19 -1.49 -0.893 -0.0316  -7.84 1.15e-14  1.61e-11  22.4  0.0410
+11 3990170 -1.25 -1.76 -0.740 -0.0776  -4.80 1.83e- 6  5.76e- 4   4.74 0.0322
+```
+Considering the above, a total of 18 genes are differentially expressed, 7 of which over-
+expressed and 11 genes under-expressed.
 
 Once the data analysis is finished,  we need to clear the Datashield R sessions and logout from the server: 
 ```R
