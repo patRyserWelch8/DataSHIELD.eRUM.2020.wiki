@@ -190,7 +190,9 @@ sqrt(variance[[1]][1])
 ```R
 [1] 15.92495
 ```
-We can visualize the number of participants at each level of the variable gender: 
+In the above results, we can see that the maximum age of the participants is 84 years and the minimum 18 years. Also, the mean age of the participants is 37.6 years with a standard deviation of 15.9 years, so we can say that the age of the participants is very spread out from the mean. 
+
+We can inspect the gender variable by visualizing a table with the number of participants at each level of the variable: 
 
 ```R
 gender.table<-ds.table( "rse$gender", datasources = conns)
@@ -202,7 +204,9 @@ rse$gender   1
          1 490
          2 488
 ```
-In order to compare the expression between female and male (`gender` covariate) we are going to perform a differential expression analysis using `ds.limma()` function: 
+As it is illustrated in the above table the number of females and males participants in the study is similar.
+
+Finally, in order to compare the expression between female and male (`gender` covariate) we are going to perform a differential expression analysis using `ds.limma()` function: 
 
 ```R
 ds.limma(model =  ~ gender, Set = "rse")
@@ -222,7 +226,8 @@ ds.limma(model =  ~ gender, Set = "rse")
 10 6020~ -1.64 -1.91  -1.37 -0.0638 -12.0 3.82e-31  1.87e-27  58.2
 # ... with 48,793 more rows, and 1 more variable: SE <dbl>
 ```
-Finally, you need to clear the Datashield R sessions and logout from the server
+
+Once the data analysis is finished,  we need to clear the Datashield R sessions and logout from the server: 
 ```R
 DSI::datashield.logout(conns)
 ```
