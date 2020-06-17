@@ -107,6 +107,8 @@ $study1
 attr(,"package")
 [1] "Biobase"
 ```
+[ExpressionSet](https://www.bioconductor.org/packages/release/bioc/vignettes/Biobase/inst/doc/ExpressionSetIntroduction.pdf) is a Biocnductor’s data class that combines several different sources of information into a single convenient structure. It contains expression data from microarray experiments, meta-data describing samples in the experiment, annotations and meta-data related with the features on the chip or technology used for the experiment, information about the protocol used for processing each sample experiment description. Taking into account that DataSHIELD is non-disclosive only we cannot obtain all this information.  The next steps illustrate the information that we can obtain from the data. 
+
 The number of features and samples can be calculated using `ds.dim()` function: 
 
 ```R
@@ -116,6 +118,7 @@ ds.dim(x = "rse", type = "split", datasources = conns)
 $`dimensions of rse in study1`
 Features  Samples 
    48803      978 
+The datasets contain 48803 probes and 978 samples. For those who do not have experience with omics data, we can say that these are normal dimensions of this type of dataset. 
 ```
 The names of the features can be inspected by `ds.featureNames()`. Taking into account that the dataset has a large number of features only the first five are going to be visualized using `head()`:
 
