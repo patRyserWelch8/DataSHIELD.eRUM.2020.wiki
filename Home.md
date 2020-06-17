@@ -65,7 +65,7 @@ This workshop would have been happening without the DataSHIELD team. In particul
 * [Alex Westerberg](https://www.linkedin.com/in/alex-westerberg-1b730386/)
 * [Dr. Demetris Avraam](https://www.linkedin.com/in/demetris-avraam-b6957998/)
 * [Juan R Gonzalez](https://www.linkedin.com/in/juan-r-gonzalez-50a808171/)
-* [Stuart Wheater](https://www.linkedin.com/in/stuart-wheater-01587b3/)
+* [Dr Stuart Wheater](https://www.linkedin.com/in/stuart-wheater-01587b3/)
 
 # DataSHIELD team 
 
