@@ -77,15 +77,50 @@ Instead we must use only summary statistics that do not give away individual dat
 All DataSHIELD functions are prefixed with "ds.". There are 93 available as of DataSHIELD release v6.0. This list can be viewed at the wiki page https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/1184825438/List+of+all+DataSHIELD+functions+v6
 
 A useful one to start with is ds.dim, a good analogue for the regular R command dim().
+
+```R
 ds.dim(x = 'D')
-```R
-
 ```
-
+This produces R output
 ```R
+> ds.dim(x = 'D')
+  Aggregated (dimDS("D")) [==============================================================] 100% / 0s
+$`dimensions of D in africa`
+[1] 4641   11
 
+$`dimensions of D in america`
+[1] 4523   11
+
+$`dimensions of D in asia`
+[1] 5431   11
+
+$`dimensions of D in europe`
+[1] 6928   11
+
+$`dimensions of D in oceania`
+[1] 796  11
+
+$`dimensions of D in combined studies`
+[1] 22319    11
 ```
+It takes a noticeable amount of time for DataSHIELD functions to return outputs to the analyst on the clientside. The input is being relayed to the server, the server computer (here the resources allocated to the virtual machine) is performing the analysis, and then the results are being relayed back to the user.
+
+Another useful investigation is
+```R
+ds.colnames(x='D')
+```
+This produces what variables can be accessed.
+
+Multiple iterations of ds.class() on each of the colnames  then can illuminate what type of data each variable is.
+
 ## scatter plots 
+From the colnames, we have learnt that each country on each continent has case numbers and death numbers for each day of the months from January-June. **<- haven't actually deduced this... is there a way to find out what value entries there are in a column?**
+
+This is suited to producing a time series data plot, for which we have the DataSHIELD function ds.scatterplot.
+```R
+ds.scatterPlot("D$day","D$cases")
+```
+Applying scatter plot for cases over the entire dataset yields the graph:
 
 
 # Content
