@@ -26,26 +26,65 @@ The VM with the data used for this COVID-19 analysis is available from the githu
 
 Installation instructions for how to install and run the VM are found on the DataSHIELD wiki at https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/931069953/Installation%2BTraining%2BHub-%2BDataSHIELD%2Bv6
 
-Once this is complete, and DataSHIELD is installed on the clientside using
+Once this is complete, and DataSHIELD is installed on the clientside using:
 ```R
 install.packages('DSI')
 install.packages('DSOpal')
 install.packages('DSLite')
 install.packages('dsBaseClient', repos='http://cran.obiba.org', type='source')
 ```
-The rest of this demonstration can be followed with ease.
+Then, the rest of this demonstration can be followed with ease. A full R script of the demonstrated analysis is also available in https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data
 
 ## Connecting to the server
 
-The first stage of any DataSHIELD analysis is to connect to the data hosting server. This is done using a standard set of login commands using DataSHIELD Inteface ('DSI').
+The first stage of any DataSHIELD analysis is to connect to the data hosting server. This is done using a standard set of login commands using DataSHIELD Inteface ('DSI'). Firstly the required packages are loaded:
 ```R
-install.packages('DSI')
-install.packages('DSOpal')
-install.packages('DSLite')
-install.packages('dsBaseClient', repos='http://cran.obiba.org', type='source')
+library(DSI)
+library(DSOpal)
+library(dsBaseClient)
+```
+Then we use the login builder, new to DataSHIELD version 6. Each argument of the builder is relevant, and would change if connecting to a different study. Here, we have prior knowledge that each of the datasets portrays covid data from a different continent. Therefore each server gets intuitively named after the data it is accessing, e.g. "africa". the url, user and password are the default for the training virtual machines, where this covid data is hosted. The table argument is accessing a file structure as defined by the ?Opal package which controls the server?. **<- stuart???**
+```R
+builder <- DSI::newDSLoginBuilder()
+
+builder$append(server = "africa",  url = "http://192.168.56.100:8080/",
+               user = "administrator", password = "datashield_test&",
+               table = "COVID19.COVID19_geographic_distribution_1_africa", driver = "OpalDriver")
+builder$append(server = "america", url = "http://192.168.56.100:8080/",
+               user = "administrator", password = "datashield_test&",
+               table = "COVID19.COVID19_geographic_distribution_2_america", driver = "OpalDriver")
+builder$append(server = "asia", url = "http://192.168.56.100:8080/",
+               user = "administrator", password = "datashield_test&",
+               table = "COVID19.COVID19_geographic_distribution_3_asia", driver = "OpalDriver")
+builder$append(server = "europe", url = "http://192.168.56.100:8080/",
+               user = "administrator", password = "datashield_test&",
+               table = "COVID19.COVID19_geographic_distribution_4_europe", driver = "OpalDriver")
+builder$append(server = "oceania", url = "http://192.168.56.100:8080/",
+               user = "administrator", password = "datashield_test&",
+               table = "COVID19.COVID19_geographic_distribution_5_oceania", driver = "OpalDriver")
+
+logindata <- builder$build()
+
+connections <- DSI::datashield.login(logins = logindata, assign = TRUE, symbol = "D")
+```
+The DSI::datashield.login() command connects the R session to the data server behind the firewall.
+
+## Exploring the data
+We cannot directly observe the data using familiar commands such as head().
+
+Instead we must use only summary statistics that do not give away individual datapoints, which it may be very important not to disclose when dataSHIELD is deployed in a real world scenario.
+
+All DataSHIELD functions are prefixed with "ds.". There are 93 available as of DataSHIELD release v6.0. This list can be viewed at the wiki page https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/1184825438/List+of+all+DataSHIELD+functions+v6
+
+A useful one to start with is ds.dim, a good analogue for the regular R command dim().
+ds.dim(x = 'D')
+```R
 
 ```
 
+```R
+
+```
 ## scatter plots 
 
 
@@ -68,3 +107,7 @@ not fair to compare england witih new zealand. so we have to transform the data 
 
 
 -- keep any analyses within 
+
+```R
+
+```
