@@ -149,11 +149,21 @@ This unfortunately fails. By investigating the datashield.errors(), we can learn
 However running on the subset "February" sees success plotting some data.
 ![e-Rum_scatterplot_2](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_scatterplot_2.png)
 
- 
+N.B. the very different scales on the axes for number of cases. Asia peaks in the 10s of thousands, Europe is picking up into the hundreds by the end of the month, while the numbers on the other continents are tiny.
 
+The graph for March is also interesting.
 
+![e-Rum_scatterplot_3](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_scatterplot_3.png)
 
+The numbers in Europe take off, as is the case in Oceania, and Africa, in Asia the case numbers are more stable, but in the Americas one particular trend of case numbers skyrockets...
 
+Code is available in the accompanying analysis script for all the months up to June.
+
+Code is also available showing time series graphs for death statistics in each of the months also.
+
+# Investigation: comparing Asia to Oceania
+
+The scales on these plots are 
 
 
 
