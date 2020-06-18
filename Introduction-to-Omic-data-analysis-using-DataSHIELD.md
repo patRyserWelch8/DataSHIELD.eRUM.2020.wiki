@@ -207,7 +207,7 @@ rse$gender   1
 ```
 As it is illustrated in the above table, the number of females and males in the study is similar.
 
-Finally, in order to compare the expression between female and male (`gender` covariate) we are going to perform a differential expression analysis using `ds.limma()` function: 
+Finally, in order to compare the gene expression between female and male (`gender` covariate) we are going to perform a differential expression analysis using `ds.limma()` function: 
 
 ```R
 (results<-ds.limma(model =  ~ gender, Set = "rse"))
