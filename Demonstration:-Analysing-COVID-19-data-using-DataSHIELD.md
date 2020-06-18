@@ -4,10 +4,29 @@
 # Purpose
 
 This tutorial shows firstly how to prepare potentially disclosive data for DataSHIELD analysis, then changes to the client-side perspective, performing an analysis with limited access to viewing the underlying data.
+# Useful readings
+* [Introduction to workshop](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki)
+* link to source of datasets
 
-# Introduction
+# Purpose
+This brief demonstration illustrates some currently relevant COVID-19 data pertaining to case & death numbers from around the world. It shows how a DataSHIELD analyst (or data scientists) may access the data remotely using a non-disclosive federated analysis system.
 
-DataSHIELD is a ?unique? software project which specialises in fields of analysis where individual level data disclosure is not an option, such as patient data in healthcare. This brief demonstration will use some currently relevant COVID-19 data pertaining to case & death numbers from around the world to simulate such a situation where the analyst may not directly hold the data and therefore must use techniques to learn what they can given the restrictions present.
+state here data used and downloaded dates.  
+
+# Uploading data on the server
+
+screen shots about opal server dataset spreadsheet some data
+
+# Client analysis 
+## Connecting to the server
+
+
+```R
+
+```
+
+## scatter plots 
+
 
 # Content
 
