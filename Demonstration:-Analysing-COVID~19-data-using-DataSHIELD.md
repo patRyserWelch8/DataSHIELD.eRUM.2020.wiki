@@ -139,7 +139,24 @@ ds.dim("January")
 
 Subsets can be created for each of the following months 2 through 6.
 
-We are now set up ready to create some time series graphs.
+We are now set up ready to create some time series graphs. ds.scatterplot can be used to plot the cases in January against the day of that month.
+
+```R
+ds.scatterPlot("January$day","January$cases") #creates datashield.errors, so run them:
+```
+This unfortunately fails. By investigating the datashield.errors(), we can learn this is disclosive. This is not surprising, very few cases existed around the world in January, and some continents may not have any data (though we can't check that for sure!). The algorithm behind ds.scatterplot() can't find enough nearest neighbours to ensure it is fully non-disclosive.
+
+However running on the subset "February" sees success plotting some data.
+![e-Rum_scatterplot_2](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_scatterplot_2.png)
+
+ 
+
+
+
+
+
+
+
 
 ds.scatterPlot("January$day","January$cases") #creates datashield.errors, so run them:
 
