@@ -205,7 +205,7 @@ rse$gender   1
          1 490
          2 488
 ```
-As it is illustrated in the above table the number of females and males participants in the study is similar.
+As it is illustrated in the above table, the number of females and males in the study is similar.
 
 Finally, in order to compare the expression between female and male (`gender` covariate) we are going to perform a differential expression analysis using `ds.limma()` function: 
 
