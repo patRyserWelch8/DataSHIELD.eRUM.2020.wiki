@@ -94,7 +94,7 @@ logindata <- builder$build()
 conns <- datashield.login(logins = logindata, assign = TRUE, 
                           symbol = "res")
 ```
-Then, we need to coerce the resource to an `ExpressionSet` which is the object class that is available in the dataset of   [ISGlobal] (https://brge.isglobal.org/category/downloads/) server: 
+Then, we need to coerce the resource to an `ExpressionSet` which is the object class: 
 
 ```R
 datashield.assign.expr(conns = conns, 
