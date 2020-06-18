@@ -281,7 +281,7 @@ keep.down.reg.genes<-which(results.sta.sig$logFC < (-1))
 Considering the above, a total of 18 genes are differentially expressed, 7 of which over-
 expressed and 11 genes under-expressed.
 
-Once the data analysis is finished,  we need to clear the Datashield R sessions and logout from the server: 
+Once the data analysis is finished,  we need to clear the DataSHIELD R sessions and logout from the server: 
 ```R
 DSI::datashield.logout(conns)
 ```
