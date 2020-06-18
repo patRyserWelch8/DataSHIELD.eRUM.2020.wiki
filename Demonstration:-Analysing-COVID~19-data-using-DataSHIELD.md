@@ -121,6 +121,27 @@ This is suited to producing a time series data plot, for which we have the DataS
 ds.scatterPlot("D$day","D$cases")
 ```
 Applying scatter plot for cases over the entire dataset yields the graph:
+![e-Rum_scatterplot_1](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_scatterplot_1.png)
+
+It doesn't work well; the dates for all the months are overlaying; and there is no differentiation between nodes to pick out which month is highest or lowest. The early months where cases are low would be drowned out in this plot.
+
+What is needed is subsetting the data. We should use the function ds.dataFrameSubset()
+```R
+ds.dataFrameSubset(df.name="D", V1.name = "D$month", V2.name = "1", Boolean.operator = "==", newobj = "January", datasources = connections)
+```
+The above accesses the dataframe named "D" by our login instructions, and uses the Boolean operator "==" on the "month" column where it equals "1" for January. The new subset dataframe we have named "January", as it contains data from all the columns, but only for that single month.
+
+We can prove it worked by using 
+```R
+ds.dim("January")
+```
+- the dimensions are much smaller, a subset has been created. 
+
+Subsets can be created for each of the following months 2 through 6.
+
+We are now set up ready to create some time series graphs.
+
+ds.scatterPlot("January$day","January$cases") #creates datashield.errors, so run them:
 
 
 # Content
