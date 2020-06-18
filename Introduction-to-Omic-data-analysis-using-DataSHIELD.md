@@ -79,7 +79,7 @@ library(dsOmicsClient)
 ```
 
 # Data analysis
-In this tutorial, we are going to illustrate how to perform a differential gene expression (DGE) analysis having data in a single repository (e.g. one study). 
+In this tutorial, we are going to illustrate how to perform a differential gene expression (DGE) analysis having the data in a single repository (e.g. one study). 
 
 In order to perform the data analysis, first, we need to login in the opal server and assign resources to DataSHIELD: 
 
