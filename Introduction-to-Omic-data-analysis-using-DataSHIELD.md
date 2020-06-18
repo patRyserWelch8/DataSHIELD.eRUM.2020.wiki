@@ -62,7 +62,7 @@ To analyse the data it is necessary to decelerate the resource using **resourcer
 
 # Configuring the client-side
 ## Install and load client-side packages
-Before starting the data analysis the following R packages must be installed and loaded in the client-side. Note that if you already are dataSHIELD user you only need to install `dsOmicsClient`:
+Before starting the data analysis the following R packages must be installed and loaded in the client-side. Note that if you already are DataSHIELD user you only need to install `dsOmicsClient`:
 
 ```R
 devtools::install_github("datashield/DSI", dependencies = TRUE)
