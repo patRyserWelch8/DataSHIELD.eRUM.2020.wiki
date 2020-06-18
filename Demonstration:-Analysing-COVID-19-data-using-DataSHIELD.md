@@ -1,15 +1,14 @@
 ![DataSHIELD and Newcastle university logo](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/Images/logo.png)
 ![eRum 2020 logo](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/Images/logo_website.png)
 
-# Purpose
-
-This tutorial shows firstly how to prepare potentially disclosive data for DataSHIELD analysis, then changes to the client-side perspective, performing an analysis with limited access to viewing the underlying data.
 # Useful readings
 * [Introduction to workshop](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki)
-* link to source of datasets
+* Source of datasets: accessed data from https://data.europa.eu/euodp/en/data/dataset/covid-19-coronavirus-data/resource/55e8f966-d5c8-438e-85bc-c7a5a26f4863 on Monday 08/06/20
 
 # Purpose
-This brief demonstration illustrates some currently relevant COVID-19 data pertaining to case & death numbers from around the world. It shows how a DataSHIELD analyst (or data scientists) may access the data remotely using a non-disclosive federated analysis system.
+<!-- This tutorial shows firstly how to prepare potentially disclosive data for DataSHIELD analysis, then changes to the client-side perspective, performing an analysis where viewing the underlying data is limited.-->
+
+This brief demonstration illustrates some currently relevant COVID-19 data pertaining to case & death numbers from around the world. It shows how a DataSHIELD analyst (or data scientist) may access the data remotely using a non-disclosive federated analysis system.
 
 state here data used and downloaded dates.  
 
