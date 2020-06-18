@@ -163,7 +163,9 @@ Code is also available showing time series graphs for death statistics in each o
 
 # Investigation: comparing Asia to Oceania
 
-The scales on these plots are 
+The axes on these plots are not to scale. There is much talk of how well New Zealand and the rest of Oceania is doing in the news. Are these comparisons fair to make?
+
+Is it fair to compare a large continent like Asia with a small continent like Oceania? Are we giving countries like New Zealand too much praise?
 
 
 
