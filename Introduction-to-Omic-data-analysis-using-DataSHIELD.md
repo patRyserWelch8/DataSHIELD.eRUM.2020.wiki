@@ -229,7 +229,7 @@ Finally, in order to compare the gene expression between female and male (`gende
 ```
 To study the obtained results in the above analysis, it is not necessary to use DataSHIELD functions due to this information is in the client-side, so we can use the native R functions. 
 
-For the identification of differentially expressed genes, we are going to use the `logFC` and `adj.P.Val` columns. For those with are not familiar, the log fold change (logFC) describes the log difference in expression level between experimental conditions ([logFC visual explanation](http://rstudio-pubs-static.s3.amazonaws.com/13988_bb11d85b79b2436280de434988558140.html)). 
+For the identification of differentially expressed genes, we are going to use the `logFC` and `adj.P.Val` columns. For those who are not familiar, the log fold change (logFC) describes the log difference in expression level between experimental conditions ([logFC visual explanation](http://rstudio-pubs-static.s3.amazonaws.com/13988_bb11d85b79b2436280de434988558140.html)). 
 
 First, we identify the statistically significant genes using a 0.01 significance level: 
 
