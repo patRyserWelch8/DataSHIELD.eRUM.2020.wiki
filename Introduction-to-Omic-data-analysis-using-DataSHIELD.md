@@ -146,7 +146,7 @@ attr(,"class")
 ```
 As mentioned before, DataSHIELD is non-disclosive which means that we cannot visualize each record in the data. However, we can calculate the mean and variance and plot a histogram of numerical data. Also, we can create a table with the number of observations in each level of a factor variable.  
 
-To explore age covariate we are going to plot a histogram  and calculate the mean, variance and standard deviation: 
+To explore the age covariate we are going to plot a histogram  and calculate the mean, variance and standard deviation: 
 
 ```R
 ds.histogram(x = "rse$age", datasources = conns)
