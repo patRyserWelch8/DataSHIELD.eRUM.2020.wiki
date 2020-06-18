@@ -122,7 +122,7 @@ Features  Samples
 ```
 The dataset contains 48803 probes and 978 samples. For those who do not have any experience with omics data, we can say that these are normal dimensions for this type of data. 
 
-The names of the features can be inspected by `ds.featureNames()`. Taking into account that the dataset has a large number of features only the first five are going to be visualized using `head()`:
+The names of the features can be inspected by `ds.featureNames()`. Taking into account that the dataset has a large number of features only the first five are visualized using `head()`:
 
 ```R
 feature.names<-ds.featureNames(object = "rse", datasources = conns)
