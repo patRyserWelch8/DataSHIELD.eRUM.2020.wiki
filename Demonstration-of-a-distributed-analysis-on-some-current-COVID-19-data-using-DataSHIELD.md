@@ -1,3 +1,6 @@
+![DataSHIELD and Newcastle university logo](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/Images/logo.png)
+![eRum 2020 logo](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/Images/logo_website.png)
+
 # Purpose
 
 This tutorial shows firstly how to prepare potentially disclosive data for DataSHIELD analysis, then changes to the client-side perspective, performing an analysis with limited access to viewing the underlying data.
