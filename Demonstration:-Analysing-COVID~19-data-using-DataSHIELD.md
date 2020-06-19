@@ -118,7 +118,7 @@ Multiple iterations of ds.class() on each of the colnames  then can illuminate w
 
 
 ## Scatter plots 
-From the colnames, we have learnt that each country on each continent has case numbers and death numbers for each day of the months from January-June. **<- haven't actually deduced this... is there a way to find out what value entries there are in a column?**
+From the colnames, we have learnt that each country on each continent has case numbers and death numbers for each day of the months (January-June). 
 
 This is suited to producing a time series data plot, for which we have the DataSHIELD function ds.scatterplot.
 ```R
@@ -131,13 +131,13 @@ It doesn't work well; the dates for all the months are overlaying; and there is 
 
 What is needed is subsetting the data. We should use the function ds.dataFrameSubset()
 ```R
-ds.dataFrameSubset(df.name="D", V1.name = "D$month", V2.name = "1", Boolean.operator = "==", newobj = "January", datasources = connections)
+ds.dataFrameSubset(df.name="D", V1.name = "D$month", V2.name = "1", Boolean.operator = "==", newobj = "January.subset", datasources = connections)
 ```
-The above accesses the dataframe named "D" by our login instructions, and uses the Boolean operator "==" on the "month" column where it equals "1" for January. The new subset dataframe we have named "January", as it contains data from all the columns, but only for that single month.
+The above accesses the dataframe named "D" by our login instructions, and uses the Boolean operator "==" on the "month" column where it equals "1" for January. The new subset dataframe we have named "January.subset", as it contains data from all the columns, but only for that single month.
 
 We can prove it worked by using 
 ```R
-ds.dim("January")
+ds.dim("January.subset")
 ```
 - the dimensions are much smaller, a subset has been created. 
 
@@ -146,11 +146,11 @@ Subsets can be created for each of the following months 2 through 6.
 We are now set up ready to create some time series graphs. ds.scatterplot can be used to plot the cases in January against the day of that month.
 
 ```R
-ds.scatterPlot("January$day","January$cases")
+ds.scatterPlot("January.subset$day","January.subset$cases")
 ```
-This unfortunately fails. By investigating the datashield.errors(), we can learn this is disclosive. This is not surprising, very few cases existed around the world in January, and some continents may not have any data (though we can't check that for sure!). The algorithm behind ds.scatterplot() can't find enough nearest neighbours to ensure it is fully non-disclosive.
+This unfortunately fails. By investigating the datashield.errors(), we can learn this is disclosive. This is not surprising, very few cases existed around the world in January, and some continents may not have any data (though we can't check that for sure!). The algorithm behind ds.scatterplot() can't find enough nearest neighbours to ensure it is fully non-disclosive. **post link to demetris' slides for methodology?**
 
-However running on the subset "February" sees success plotting some data.
+However running on the subset "February.subset" sees success plotting some data.
 ![e-Rum_scatterplot_2](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_scatterplot_2.png)
 
 N.B. the very different scales on the axes for number of cases. Asia peaks in the 10s of thousands, Europe is picking up into the hundreds by the end of the month, while the numbers on the other continents are tiny.
