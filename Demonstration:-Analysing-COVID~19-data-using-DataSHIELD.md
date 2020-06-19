@@ -113,7 +113,7 @@ This produces what variables can be accessed.
 
 Multiple iterations of ds.class() on each of the colnames  then can illuminate what type of data each variable is.
 
-## scatter plots 
+## Scatter plots 
 From the colnames, we have learnt that each country on each continent has case numbers and death numbers for each day of the months from January-June. **<- haven't actually deduced this... is there a way to find out what value entries there are in a column?**
 
 This is suited to producing a time series data plot, for which we have the DataSHIELD function ds.scatterplot.
