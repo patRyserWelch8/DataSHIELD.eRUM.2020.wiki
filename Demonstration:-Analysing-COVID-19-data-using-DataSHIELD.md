@@ -38,7 +38,7 @@ The login builder was introduced to DataSHIELD version 6, but prototyped in vers
 
 In this demonstration, we are simulating our five DataSHIELD servers using one virtual machine. DataSHIELD Analysts are strongly encouraged to use HTTPS for securing their communication and keep the login data safely within their consortium or organisations. A driver allows to connect to a variety of storage, such data warehouse or gene databases, for examples.
 
-A data cleaning process has ensured each server uses the same meta-data (see above data dictionary). Therefore each server gets intuitively named after the data it is representing, e.g. "africa". the url, user and password are the default for the training virtual machines, where this covid data is hosted. The table argument specifies the table which should be loaded into data frame call "D" from from the database.
+A data cleaning process has ensured each server uses the same meta-data (see above data dictionary). Therefore each server gets intuitively named after the data it is representing, e.g. "africa". the url, user and password are the default for the training virtual machines, where the Covid data is hosted. The symbol argument specifies name of the dataframe on each DataSHIELD server. In our code, we named it "D". Other name, can be used.
 
 ```R
 builder <- DSI::newDSLoginBuilder()
