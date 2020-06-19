@@ -173,7 +173,7 @@ Is it fair to compare cases on a small continent like Oceania with a large conti
 
 It may be an idea to normalise cases per million population (most data in this dataset are from country-level counts; if not then they are subnational areas).
 
-We can do this using ds.make(). "ds.make()" is an assign type function. It creates an object that gets stored on the serverside **<- Stuart: serverside or server-side?**. We cannot directly view it. But we can do some functions on it that investigate its properties, and we can use it for other things like plotting.
+We can do this using ds.make(). "ds.make()" is an assign type function. It creates an object that gets stored on the server-side. We cannot directly view it. But we can do some functions on it that investigate its properties, and we can use it for other things like plotting.
 
 ```R
 ?ds.make()                      # to view the help, which arguments to use for what.
