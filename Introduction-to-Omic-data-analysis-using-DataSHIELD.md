@@ -2,10 +2,10 @@
 ![eRum 2020 logo](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/Images/logo_website.png)
 
 # Useful reading
-* [Introduction to gene differential analysis](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/G.%20Omics%20data/Intro2RNAseq.pdf)
-* [Gene expression analysis in R](https://gist.github.com/ahmedmoustafa/5520526)
+* [Limma User's Guide](https://www.bioconductor.org/packages/release/bioc/vignettes/limma/inst/doc/usersguide.pdf)
 * [Limma for Differential Expression Analysis (DEA)](https://academic.oup.com/nar/article/43/7/e47/2414268)
 * [DataSHIELD installation and training](https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/931069953/Installation+Training+Hub-+DataSHIELD+v6)
+* [Gene expression analysis in R](https://gist.github.com/ahmedmoustafa/5520526)
 
 # Purpose
 This tutorial describes the necessary opal server and client-side configuration for omic data analysis. Also, it includes an example of the client-side coding to carry out a Differential Expression Analysis (DEA). 
