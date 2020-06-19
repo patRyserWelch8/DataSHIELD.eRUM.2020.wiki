@@ -189,7 +189,7 @@ ds.mean(x="Population_scaled_cases")
 We're not separating the months, instead seeing the worst cases across all months stand out.
 What we can see is that Europe comes in "worst", with cases in the order of x10^3 for some case numbers in some countries. Asia, Africa, and America are all around the x10^2 magnitude. Oceania is still doing the best with none being greater than x10^1 magnitude.
 
-## Further investigation: central tendency and spread?
+## Mean , variance, and their interpretation
 
 The final step of this demonstration is to compare the continents in terms of central tendency and spread. 
 
@@ -213,7 +213,6 @@ ds.scatterPlot("D$day", "Population_sqrt_scaled_cases")
 
 It is very noticeable that the clustering has changed a lot. The spread is made more even (even though there is some tail). This is a better state to see if the transformed data is normally distributed.
 
-## Mean & variance, and their interpretation
 There are DataSHIELD functions to directly calculate these two statistics:
 ```R
 ds.mean(x="Population_sqrt_scaled_cases", datasources= connections)
