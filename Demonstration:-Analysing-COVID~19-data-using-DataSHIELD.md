@@ -113,7 +113,7 @@ This produces what variables can be accessed.
 
 Multiple iterations of ds.class() on each of the colnames  then can illuminate what type of data each variable is.
 
-##STUART: what simple function can be used to artificially create a "disclosure error"?
+## STUART: what simple function can be used to artificially create a "disclosure error"?
 
 
 ## Scatter plots 
