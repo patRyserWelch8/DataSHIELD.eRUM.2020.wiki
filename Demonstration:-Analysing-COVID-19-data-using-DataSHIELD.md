@@ -19,17 +19,17 @@ For this demonstration, we took publicly-available data and uploaded them to a s
 
 # Uploading data on the server
 
-The .xls file provided by the EU Open Data Portal contained 20,000+ entries about countries across the world's continents. For the purposes of learning about studying different servers, we cut the spreadsheet by continent, and saved it as a .csv file format.
+The .xls file provided by the EU Open Data Portal contained 20,000+ entries about countries across the world's continents. For the purposes of learning about analysing distributed servers, we cut the spreadsheet by continent, and saved it as a .csv file format.
 
 ![e-Rum_data_preparation_1](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_data_preparation_1.PNG)
 
-For the Opal server, each .csv needs a dictionary metadata file, which is uploaded in .xls form. 
+For the Opal server, each .csv needs a data dictionary (meta-data) file, which is uploaded in .xls form. 
 
 ![e-Rum_data_preparation_2](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_data_preparation_2.PNG)
 
 The first page of the spreadsheet contains the variables, while the second "categories" page holds information about any factor levels for variables that are factors. In this particular case, there are no factors to define.
 
-Once the data has been cleaned and prepared, it can be added to the Opal server by the online portal, for a Virtual Machine this is accessed via the broswser at http://192.168.56.100:8080/
+Once the data has been cleaned and prepared, it can be added to the Opal server by the online portal, for a Virtual Machine this is accessed via the browser at http://192.168.56.100:8080/
 
 ![e-Rum_data_preparation_3](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_data_preparation_3.PNG)
 
@@ -41,7 +41,7 @@ With the project created, each metadata file can be added using "Add table from 
 
 ![e-Rum_data_preparation_5](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_data_preparation_5.PNG)
 
-And to each metadata file is added the .csv data file.
+And the relevant .csv data file is imported to each metadata file.
 
 ![e-Rum_data_preparation_6](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_data_preparation_6.PNG)
 
@@ -57,10 +57,12 @@ A data cleaning process has ensured each server uses the same meta-data (see abo
 
 The client analysis has several steps:
 
-1. Connecting to at least DataSHIELD server
+1. Connecting to DataSHIELD server
 2. Exploring the data
+3. Plotting the data
+4. Conducting a comparison analysis.
 
-## Connecting to some DataSHIELD server
+## Connecting to DataSHIELD server
 
 The first stage of any DataSHIELD analysis is to connect to the data hosting server. This is done using a standard set of login commands using DataSHIELD Inteface ('DSI'). 
 
@@ -99,9 +101,9 @@ connections <- DSI::datashield.login(logins = logindata, assign = TRUE, symbol =
 The DSI::datashield.login() command connects the R session to the data server behind a firewall. A TCP/IP connection occurs to an Opal Server. This Opal servers starts an R session on a R Server. If the data is stored in a database (i.e., document-based or relational), then the data is uploaded as data frame or a tibble in the R Server session. Otherwise, the link to the data source is managed in a transparent manner.
 
 ## Exploring the data
-We cannot directly observe the data using familiar commands such as head(). All the data is kept on a DataSHIELD server. Instead we must use only summary statistics that do not reveal individual data points. It is essential not to disclose any data, otherwise the data governance agreement is breached. 
+We cannot directly observe the data using familiar commands such as head(). All the data are kept on a DataSHIELD server. Instead we must use only summary statistics that do not reveal individual data points. It is essential not to disclose any data, otherwise the data governance agreement is breached. 
 
-All DataSHIELD client-side functions are prefixed with "ds.". 93 are currently available, and we are developing more related to non-parametric statistics and in the future some non-disclosive federated machine learning.  This [list](https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/1184825438/List+of+all+DataSHIELD+functions+v6)  provides more information.
+All DataSHIELD client-side functions are prefixed with _ds_. 93 are currently available, and we are developing more related to non-parametric statistics and in the future some non-disclosive federated machine learning.  This [list](https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/1184825438/List+of+all+DataSHIELD+functions+v6)  provides more information.
 
 The function _ds.dim_ provides similar functionality as the regular R command dim(). It shows to the DataSHIELD Analyst the structure of the data available on each server.
 
@@ -126,13 +128,12 @@ $`dimensions of D in oceania`
 $`dimensions of D in combined studies`
 [1] 22319    11
 ```
-It takes a reasonable amount of time for DataSHIELD servers to return outputs to the analyst on the client-side. An http requests has been sent to each server individually and the client-function has collected each server response to compute its outcome.
+It takes a reasonable amount of time for DataSHIELD servers to return outputs to the analyst on the client-side. An http request has been sent to each server individually and the client-function has collected each server response to compute its outcome.
 
-The DataSHIELD analyst has also explored further the data with ds.colnames and ds.class. These client-side functions provides the name of the columns and the classes (R data type) of each column.
+The DataSHIELD analyst has also explored further the data with ds.colnames and ds.class. These client-side functions provide the names of the columns and the classes (R data type) of each column.
 
 ## Scatter plots 
-The names of the columns have indicated each continent has some observations related to the number of cases and death over time (January-June).  The DataSHIELD analyst has then created some non-disclosive scatterplot with 
-the server function _ds.scatterplot_.
+The names of the columns have indicated each continent has some observations related to the number of cases and death over time (January-June).  The DataSHIELD analyst has then created some non-disclosive scatterplots with the server function _ds.scatterplot_.
 
 ```R
 ds.scatterPlot("D$day","D$cases")
