@@ -192,7 +192,31 @@ This plot is still not the best it could be. The spread of possible case numbers
 
 There is however another solution- the cases variable can be square-root transformed. "This will have a moderate effect on the distribution and usually works for data with non-constant variance. However, it is considered to be weaker than logarithmic or cube root transforms." [1]
 
+```R
+ds.make(toAssign = "(Population_scaled_cases)^0.5", newobj = "Population_sqrt_scaled_cases", datasources = connections)
+ds.mean(x="Population_sqrt_scaled_cases", datasources= connections)
+```
+The ds.mean() to check it has created values in sensible range. With this confirmation, we can proceed with plotting.
 
+```R
+ds.scatterPlot("D$day", "Population_sqrt_scaled_cases") # IT FLIPPIN WORKS!
+```
+It is very noticeable that the clustering has changed a lot. The spread is made more even (even though there is some tail). This is a better state to see if the transformed data is normally distributed.
+
+## Mean & Variance, and their interpretation
+There are dataSHIELD functions to directly calculate these two statistics:
+```R
+ds.mean(x="Population_sqrt_scaled_cases", datasources= connections)
+?ds.var()
+ds.var(x="Population_sqrt_scaled_cases", datasources= connections)
+```
+
+These can be used to plot locally in RStudio, by extracting individual entries of the DataSHIELD output:
+```R
+ds.mean(x="Population_sqrt_scaled_cases", datasources= connections)[[1]][[1,1]] 
+ds.var(x="Population_sqrt_scaled_cases", datasources= connections)[[1]][[1,1]]
+```
+The first [[x]] isolates the first part of the output which is a table, the second [[y,z]] accesses the element of the table. Here the first row and first column refers to the mean and variance for africa, respectively.
 
 
 # Speaking notes
