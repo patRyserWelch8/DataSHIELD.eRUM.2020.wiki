@@ -31,6 +31,8 @@ A data cleaning process has ensured each server uses the same meta-data (see abo
 The client analysis has several steps:
 
 1. Connecting to at least DataSHIELD server
+2. Exploring the data
+
 ## Connecting to some DataSHIELD server
 
 The first stage of any DataSHIELD analysis is to connect to the data hosting server. This is done using a standard set of login commands using DataSHIELD Inteface ('DSI'). 
@@ -102,16 +104,16 @@ It takes a reasonable amount of time for DataSHIELD servers to return outputs to
 The DataSHIELD analyst has also explored further the data with ds.colnames and ds.class. These client-side functions provides the name of the columns and the classes (R data type) of each column.
 
 ## Scatter plots 
-From the colnames, we have learnt that each country on each continent has case numbers and death numbers for each day of the months (January-June). 
+The names of the columns have indicated each continent has some observations related to the number of cases and death over time (January-June).  The DataSHIELD analyst has then created some non-disclosive scatterplot with 
+the server function _ds.scatterplot_.
 
-This is suited to producing a time series data plot, for which we have the DataSHIELD function ds.scatterplot.
 ```R
 ds.scatterPlot("D$day","D$cases")
 ```
 Applying scatter plot for cases over the entire dataset yields the graph:
 ![e-Rum_scatterplot_1](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_scatterplot_1.png)
 
-It doesn't work well; the dates for all the months are overlaying; and there is no differentiation between nodes **<-- Patricia: is nodes the right term?** to pick out which month is highest or lowest. The early months where cases are low would be drowned out in this plot.
+It does not work well; the dates for all the months are overlaying; and there is no differentiation between nodes **<-- Patricia: is nodes the right term?** to pick out which month is highest or lowest. The early months where cases are low would be drowned out in this plot.
 
 What is needed is subsetting the data. We should use the function ds.dataFrameSubset()
 ```R
