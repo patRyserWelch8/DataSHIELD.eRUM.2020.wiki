@@ -60,7 +60,7 @@ The client analysis has several steps:
 1. Connecting to DataSHIELD servers
 2. Exploring the data
 3. Plotting the data
-4. Conducting a comparison analysis.
+4. Conducting an analysis.
 
 ## Connecting to DataSHIELD server
 
@@ -167,14 +167,12 @@ The graph for March is also interesting.
 The pandemic is sadly developing in Europe, in Oceania, and Africa. In Asia, the case numbers are more stable, but in the Americas one particular trend of case numbers are increasing sharply.
 
 
-# Investigation: comparing Asia to Oceania
-The axes on these plots are not to scale. There is much talk of how well New Zealand and the rest of Oceania is doing in the news. Are these comparisons fair to make?
-
-Is it fair to compare cases on a small continent like Oceania with a large continent like Asia? Are we giving countries like New Zealand too much praise?
+# Investigation: comparing small continents to large
+The axes on these plots are not to scale. There is much talk of how well New Zealand and the rest of Oceania is doing in the news. Is it fair to compare cases on a small continent like Oceania with a large continent like Asia? Are we giving countries like New Zealand too much praise?
 
 It may be an idea to normalise cases per million population (most data in this dataset are from country-level counts; if not then they are subnational areas).
 
-We can do this using ds.make(). "ds.make()" is an assign type function. It creates an object that gets stored on the server-side. We cannot directly view it. But we can do some functions on it that investigate its properties, and we can use it for other things like plotting.
+We can do this using _ds.make()_, which is an assign type function. It creates an object that gets stored on the server-side. We cannot directly view it. But we can do some functions on it that investigate its properties, and we can use it for other things that return to the client-side like plotting.
 
 ```R
 ?ds.make()                      # to view the help, which arguments to use for what.
@@ -189,30 +187,36 @@ ds.mean(x="Population_scaled_cases")
 
 ```
 We're not separating the months, instead seeing the worst cases across all months stand out.
-what we can see is that europe comes in "worst", with cases in the order of x10^3 for some case numbers in some countries. Asia, Africa, and America are all around the x10^2 magnitude. Oceania is still doing the best with none being greater than x10^1 magnitude.
+What we can see is that Europe comes in "worst", with cases in the order of x10^3 for some case numbers in some countries. Asia, Africa, and America are all around the x10^2 magnitude. Oceania is still doing the best with none being greater than x10^1 magnitude.
 
 ## Further investigation: central tendency and spread?
 
-This plot is still not the best it could be. The spread of possible case numbers is clearly not normally distributed, it is highly clustered towards the zero lower bound end and very dispersed at the upper end of case numbers.
-<!-- It could be replotted with a logged y axis - but there were some errors while performing ds.log(). **<-should i talk about errors??** -->
-There is a solution - the cases variable can be square-root transformed. "This will have a moderate effect on the distribution and usually works for data with non-constant variance. However, it is considered to be weaker than logarithmic or cube root transforms." [1]
+The final step of this demonstration is to compare the continents in terms of central tendency and spread. 
+
+This plot is still not the best it could be. The spread of possible case numbers is clearly not evenly distributed, it is highly clustered towards the zero lower bound end and very dispersed at the upper end of case numbers.
+
+It would be statistically incorrect to investigate the distribution of case numbers under the assumption that they were normally distributed
+
+
+We will do this using the assumption that non-normally distributed data can be square root-transformed to become normally distributed. <!--"This will have a moderate effect on the distribution and usually works for data with non-constant variance. However, it is considered to be weaker than logarithmic or cube root transforms." [1]-->
 
 ```R
 ds.make(toAssign = "(Population_scaled_cases)^0.5", newobj = "Population_sqrt_scaled_cases", datasources = connections)
 ds.mean(x="Population_sqrt_scaled_cases", datasources= connections)
 ```
-The ds.mean() to check it has created values in sensible range. With this confirmation, we can proceed with plotting.
+_ds.mean()_ checks the created values are a size we expect them to be. With this confirmation, we can proceed with plotting.
 
 ```R
 ds.scatterPlot("D$day", "Population_sqrt_scaled_cases") 
 ```
+![e-Rum_scatterplot_4](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_scatterplot_4.png)
+
 It is very noticeable that the clustering has changed a lot. The spread is made more even (even though there is some tail). This is a better state to see if the transformed data is normally distributed.
 
-## Mean & Variance, and their interpretation
+## Mean & variance, and their interpretation
 There are DataSHIELD functions to directly calculate these two statistics:
 ```R
 ds.mean(x="Population_sqrt_scaled_cases", datasources= connections)
-?ds.var()
 ds.var(x="Population_sqrt_scaled_cases", datasources= connections)
 ```
 The outputs of these are an interesting comparison between continents:
@@ -258,14 +262,12 @@ asia    "VALID ANALYSIS"
 europe  "VALID ANALYSIS"
 oceania "VALID ANALYSIS"
 ```
-
-
 These can be used to plot locally in RStudio, by extracting individual entries of the DataSHIELD output:
 ```R
 ds.mean(x="Population_sqrt_scaled_cases", datasources= connections)[[1]][[1,1]] 
 ds.var(x="Population_sqrt_scaled_cases", datasources= connections)[[1]][[1,1]]
 ```
-The first [[x]] isolates the first part of the output which is a table, the second [[y,z]] accesses the element of the table. Here the first row and first column refers to the mean and variance for africa, respectively. The double square brackets are necessary as datashield outputs are often in the form of a "list".
+The first [[x]] isolates the first part of the output which is a table, the second [[y,z]] accesses the element of the table. Here the first row and first column refers to the mean and variance for africa, respectively. The double square brackets are necessary as DataSHIELD outputs are often in the form of a "list".
 
 From this we can simply create a visualisation of the cases in africa over the 6 monoth period:
 ```R
@@ -313,7 +315,7 @@ b) the underlying dataset is not normally distributed. This is the more likely o
 
 The DataSHIELD analysis script, and software, is available should you want to try any of these things, or if you have an idea of your own!
 
-# Speaking notes
+<!--# Speaking notes
 --- explain why subsets take so long
 
 --- do the generic scatterplot- explain DataSHIELD is capable of doing it- but explain why it's no good and solution
@@ -333,7 +335,7 @@ not fair to compare england witih new zealand. so we have to transform the data 
 ```R
 
 ```
-
 # References:
 
 [1] https://www.statisticshowto.com/transformation-statistics/#:~:text=Log%20transformation%20is%20where%20you,data%20with%20non%2Dconstant%20variance. , Accessed 19/06/20
+-->
