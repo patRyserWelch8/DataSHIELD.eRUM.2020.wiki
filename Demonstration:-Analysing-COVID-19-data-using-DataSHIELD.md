@@ -113,43 +113,31 @@ ds.scatterPlot("D$day","D$cases")
 Applying scatter plot for cases over the entire dataset yields the graph:
 ![e-Rum_scatterplot_1](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_scatterplot_1.png)
 
-It does not work well; the dates for all the months are overlaying; and there is no differentiation between nodes **<-- Patricia: is nodes the right term?** to pick out which month is highest or lowest. The early months where cases are low would be drowned out in this plot.
+These initial graphical representations have indicated the data could be benefit from being split into monthly subsets. In its current format, it is challenging to see some clear patterns. So the DataSHIELD analyst use the client-side function  _ds.dataFrameSubset_ to split the data on each server. So, for example a new R object was created on the **server** and named "January.subset". The example below specifies the server-object named "D" (i.e., data frame created at login). The Boolean operator "==" compares the values of  the "month" column against the value "1" for January.  When we checked for the dimension of this new server object, a disclosure error was thrown; the dimensions are much smaller, but a subset has been created. Further subsets were created by the DataSHIELD analyst for the remaining months. 
 
-What is needed is subsetting the data. We should use the function ds.dataFrameSubset()
 ```R
 ds.dataFrameSubset(df.name="D", V1.name = "D$month", V2.name = "1", Boolean.operator = "==", newobj = "January.subset", datasources = connections)
-```
-The above accesses the dataframe named "D" by our login instructions, and uses the Boolean operator "==" on the "month" column where it equals "1" for January. The new subset dataframe we have named "January.subset", as it contains data from all the columns, but only for that single month.
-
-We can prove it worked by using 
-```R
 ds.dim("January.subset")
 ```
-- the dimensions are much smaller, a subset has been created. 
 
-Subsets can be created for each of the following months 2 through 6.
-
-We are now set up ready to create some time series graphs. ds.scatterplot can be used to plot the cases in January against the day of that month.
+The DataSHIELD analysts created some scatterplots. The client-side function  ds.scatterplot indicated the January data were too small to successfully generate a graph. The result would be too disclosive.
 
 ```R
 ds.scatterPlot("January.subset$day","January.subset$cases")
 ```
-This unfortunately fails. By investigating the datashield.errors(), we can learn this is disclosive. This is not surprising, very few cases existed around the world in January, and some continents may not have any data (though we can't check that for sure!). The algorithm behind ds.scatterplot() can't find enough nearest neighbours to ensure it is fully non-disclosive. **post link to demetris' slides for methodology?**
+By investigating the datashield.errors(), we can learn this is disclosive. This is not surprising, very few cases existed around the world in January. Some continents may not have any cases observed. The algorithm behind ds.scatterplot() is based on k-nearest neighbours anonymisation. Some small-cells exists and no nearest neighbours grouping can be computed. This would provide a non-disclosive method to show the pattern of the data and prevent individual identification. More explanations can be found in the [visualisation section](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/H.%20Visualisation/Visualisation.pdf).
 
 However running on the subset "February.subset" sees success plotting some data.
 ![e-Rum_scatterplot_2](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_scatterplot_2.png)
 
-N.B. the very different scales on the axes for number of cases. Asia peaks in the 10s of thousands, Europe is picking up into the hundreds by the end of the month, while the numbers on the other continents are tiny.
+It is worth noting, the very different scales on the axes for number of cases. Asia peaks in the 10s of thousands, Europe is picking up into the hundreds by the end of the month, while the numbers on the other continents are tiny.
 
 The graph for March is also interesting.
 
 ![e-Rum_scatterplot_3](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_scatterplot_3.png)
 
-The numbers in Europe take off, as is the case in Oceania, and Africa, in Asia the case numbers are more stable, but in the Americas one particular trend of case numbers skyrockets...
+The pandemic is sadly developing in Europe, in Oceania, and Africa. In Asia, the case numbers are more stable, but in the Americas one particular trend of case numbers are increasing sharply.
 
-Code is available in the accompanying analysis script for all the months up to June.
-
-Code is also available showing time series graphs for death statistics in each of the months.
 
 # Investigation: comparing Asia to Oceania
 
