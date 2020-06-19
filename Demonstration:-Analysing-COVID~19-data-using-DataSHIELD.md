@@ -208,7 +208,7 @@ ds.scatterPlot("D$day", "Population_sqrt_scaled_cases") # IT FLIPPIN WORKS!
 It is very noticeable that the clustering has changed a lot. The spread is made more even (even though there is some tail). This is a better state to see if the transformed data is normally distributed.
 
 ## Mean & Variance, and their interpretation
-There are dataSHIELD functions to directly calculate these two statistics:
+There are DataSHIELD functions to directly calculate these two statistics:
 ```R
 ds.mean(x="Population_sqrt_scaled_cases", datasources= connections)
 ?ds.var()
