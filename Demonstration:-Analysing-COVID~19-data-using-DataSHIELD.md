@@ -142,7 +142,7 @@ Subsets can be created for each of the following months 2 through 6.
 We are now set up ready to create some time series graphs. ds.scatterplot can be used to plot the cases in January against the day of that month.
 
 ```R
-ds.scatterPlot("January$day","January$cases") #creates datashield.errors, so run them:
+ds.scatterPlot("January$day","January$cases")
 ```
 This unfortunately fails. By investigating the datashield.errors(), we can learn this is disclosive. This is not surprising, very few cases existed around the world in January, and some continents may not have any data (though we can't check that for sure!). The algorithm behind ds.scatterplot() can't find enough nearest neighbours to ensure it is fully non-disclosive.
 
@@ -165,19 +165,38 @@ Code is also available showing time series graphs for death statistics in each o
 
 The axes on these plots are not to scale. There is much talk of how well New Zealand and the rest of Oceania is doing in the news. Are these comparisons fair to make?
 
-Is it fair to compare a large continent like Asia with a small continent like Oceania? Are we giving countries like New Zealand too much praise?
+Is it fair to compare cases on a small continent like Oceania with a large continent like Asia? Are we giving countries like New Zealand too much praise?
+
+It may be an idea to normalise cases per million population (most data in this dataset are from country-level counts; if not then they are subnational areas).
+
+We can do this using ds.make(). "ds.make()" is an assign type function. It creates an object that gets stored on the serverside **<- Stuart: serverside or server-side?**. We cannot directly view it. But we can do some functions on it that investigate its properties, and we can use it for other things like plotting.
+
+```R
+?ds.make()                      # to view the help, which arguments to use for what.
+ds.make(toAssign = "(1*10^6)*D$cases/D$popData2018", newobj = "Population_scaled_cases", datasources = connections)
+
+```
+"is.object.created" and "validity.check" both come back positive, so we can progress to plotting this:
+
+```R
+ds.scatterPlot("D$day", "Population_scaled_cases")   
+ds.mean(x="Population_scaled_cases")
+
+```
+we're not separating the months, instead seeing the worst cases across all months stand out.
+what we can see is that europe comes in "worst", with cases in the order of x10^3 for some case numbers in some countries. Asia, Africa, and America are all around the x10^2 magnitude. Oceania is still doing the best with none being greater than x10^1 magnitude.
+
+## Further investigation: central tendency and spread?
+
+This plot is still not the best it could be. The spread of possible case numbers is clearly not normally distributed, it is highly clustered towards the zero lower bound end and very dispersed at the upper end of case numbers. It could be replotted with a logged y axis - but there were some errors while performing ds.log(). **<-should i talk about errors??**
+
+There is however another solution- the cases variable can be square-root transformed. "This will have a moderate effect on the distribution and usually works for data with non-constant variance. However, it is considered to be weaker than logarithmic or cube root transforms." [1]
 
 
 
 
-ds.scatterPlot("January$day","January$cases") #creates datashield.errors, so run them:
-
-
-# Content
-
--- explainn why subsets take so long
-
-
+# Speaking notes
+--- explain why subsets take so long
 
 --- do the generic scatterplot- explain dataSHIELD is capable of doing it- but explain why it's no good and solution
 
@@ -191,8 +210,12 @@ not fair to compare england witih new zealand. so we have to transform the data 
 -- this is showing you can manipulate data on the server, from the client.
 
 
--- keep any analyses within 
+-- keep any analyses within DataSHIELD.
 
 ```R
 
 ```
+
+# References:
+
+[1] https://www.statisticshowto.com/transformation-statistics/#:~:text=Log%20transformation%20is%20where%20you,data%20with%20non%2Dconstant%20variance. , Accessed 19/06/20
