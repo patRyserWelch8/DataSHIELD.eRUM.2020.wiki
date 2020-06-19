@@ -237,7 +237,9 @@ library("scales")
 my_colors <-alpha(rainbow(6), alpha = 0.35)
 polygon(x=c(-10,0,0,-10),y=c(-2,-2,0.3,0.3),col= my_colors)
 ```
-
+The plot this yields is:
+![e-Rum_plot_1](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_plot_1.png)
+Note that where the number of cases previously appeared up the y axis, now they appear along the x axis, with the normal density plotted against them.
 
 
 # Speaking notes
