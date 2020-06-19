@@ -11,32 +11,35 @@
 This brief demonstration illustrates some currently relevant COVID-19 data pertaining to case & death numbers from around the world. It shows how a DataSHIELD analyst (or data scientist) may access the data remotely using a non-disclosive federated analysis system.
 
 # Introduction
-
 For this demonstration, we took publicly-available data and uploaded them to a server hosted on a virtual machine running on a PC.  The COVID19 data isn't sensitive, but for this exercise we are pretending the case and deaths values are sensitive.
 
-The source of the datasets: data was accessed from [EU Open Data Portal] (https://data.europa.eu/euodp/en/data/dataset/covid-19-coronavirus-data/resource/55e8f966-d5c8-438e-85bc-c7a5a26f4863) on Monday 08/06/20 .
-
+**Resources:** 
+* [EU Open Data Portal] (https://data.europa.eu/euodp/en/data/dataset/covid-19-coronavirus-data/resource/55e8f966-d5c8-438e-85bc-c7a5a26f4863). The data was downloaded on Monday 08/06/20.
+* [DataSHIELD Analyst script] (https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data)
 # Uploading data on the server
 
-YES PLEASE ADD SOME SCREEN HERE ...
+YES PLEASE ADD SOME SCREEN HERE ... WITH THE DATA DICTIONARY AND  THANK YOU
 
 # Client analysis 
-## Installing DataSHIELD:
-A VM is used with some uploaded COVID-19  data. The latter can be installed from the **Useful reading section**. Some more instructions can be found here [here](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data).
+The client analysis has several steps:
 
-Once DataSHIELD has been installed, a DataSHIELD analyst can write a R script. The latter calls some client-side functions.
+1. Connecting to at least DataSHIELD server
+## Connecting to some DataSHIELD server
 
- A full R script of the demonstrated analysis is also available in https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data
+The first stage of any DataSHIELD analysis is to connect to the data hosting server. This is done using a standard set of login commands using DataSHIELD Inteface ('DSI'). 
 
-## Connecting to the server
-
-The first stage of any DataSHIELD analysis is to connect to the data hosting server. This is done using a standard set of login commands using DataSHIELD Inteface ('DSI'). Firstly the required packages are loaded:
+Firstly the required packages are loaded:
 ```R
 library(DSI)
 library(DSOpal)
 library(dsBaseClient)
 ```
-Then we use the login builder, new to DataSHIELD version 6. Each argument of the builder is relevant, and would change if connecting to a different study. Here, we have prior knowledge that each of the datasets portrays covid data from a different continent. Therefore each server gets intuitively named after the data it is accessing, e.g. "africa". the url, user and password are the default for the training virtual machines, where this covid data is hosted. The table argument specifies the table which should be loaded into data frame call "D" from from the database.
+The login builder was introduced to DataSHIELD version 6, but prototyped in version 5. Each argument needs to be adapted for each server. For example, each server has been given a unique name; one for each continent. An IP address is often provided by the data governance, with a password and user id. A S6 class referred as builder appends each server information and then transform it in a format understood by login mechanism to a DataSHIELD server.
+
+In this demonstration, we are simulating our five DataSHIELD servers using one virtual machine. DataSHIELD Analysts are strongly encouraged to use HTTPS for securing their communication and keep the login data safely within their consortium or organisations. A driver allows to connect to a variety of storage, such data warehouse or gene databases, for examples.
+
+A data cleaning process has ensured each server uses the same meta-data (see above data dictionary). Therefore each server gets intuitively named after the data it is representing, e.g. "africa". the url, user and password are the default for the training virtual machines, where this covid data is hosted. The table argument specifies the table which should be loaded into data frame call "D" from from the database.
+
 ```R
 builder <- DSI::newDSLoginBuilder()
 
