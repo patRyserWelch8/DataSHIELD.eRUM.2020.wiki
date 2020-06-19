@@ -140,7 +140,6 @@ The pandemic is sadly developing in Europe, in Oceania, and Africa. In Asia, the
 
 
 # Investigation: comparing Asia to Oceania
-
 The axes on these plots are not to scale. There is much talk of how well New Zealand and the rest of Oceania is doing in the news. Are these comparisons fair to make?
 
 Is it fair to compare cases on a small continent like Oceania with a large continent like Asia? Are we giving countries like New Zealand too much praise?
@@ -161,7 +160,7 @@ ds.scatterPlot("D$day", "Population_scaled_cases")
 ds.mean(x="Population_scaled_cases")
 
 ```
-we're not separating the months, instead seeing the worst cases across all months stand out.
+We're not separating the months, instead seeing the worst cases across all months stand out.
 what we can see is that europe comes in "worst", with cases in the order of x10^3 for some case numbers in some countries. Asia, Africa, and America are all around the x10^2 magnitude. Oceania is still doing the best with none being greater than x10^1 magnitude.
 
 ## Further investigation: central tendency and spread?
@@ -177,7 +176,7 @@ ds.mean(x="Population_sqrt_scaled_cases", datasources= connections)
 The ds.mean() to check it has created values in sensible range. With this confirmation, we can proceed with plotting.
 
 ```R
-ds.scatterPlot("D$day", "Population_sqrt_scaled_cases") # IT FLIPPIN WORKS!
+ds.scatterPlot("D$day", "Population_sqrt_scaled_cases") 
 ```
 It is very noticeable that the clustering has changed a lot. The spread is made more even (even though there is some tail). This is a better state to see if the transformed data is normally distributed.
 
