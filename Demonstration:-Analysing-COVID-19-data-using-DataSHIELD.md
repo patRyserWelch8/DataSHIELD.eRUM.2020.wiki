@@ -3,7 +3,7 @@
 
 # Useful readings
 * [Introduction to workshop](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki)
-
+* [Installing DataSHIELD v6.0](https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/931069953/Installation%2BTraining%2BHub-%2BDataSHIELD%2Bv6)
 
 # Purpose
 <!-- This tutorial shows firstly how to prepare potentially disclosive data for DataSHIELD analysis, then changes to the client-side perspective, performing an analysis where viewing the underlying data is limited.-->
@@ -14,26 +14,19 @@ This brief demonstration illustrates some currently relevant COVID-19 data perta
 
 For this demonstration, we took publicly-available data and uploaded them to a server hosted on a virtual machine running on a PC.  The COVID19 data isn't sensitive, but for this exercise we are pretending the case and deaths values are sensitive.
 
-The source of the datasets: data was accessed from https://data.europa.eu/euodp/en/data/dataset/covid-19-coronavirus-data/resource/55e8f966-d5c8-438e-85bc-c7a5a26f4863 on Monday 08/06/20 .
+The source of the datasets: data was accessed from [EU Open Data Portal] (https://data.europa.eu/euodp/en/data/dataset/covid-19-coronavirus-data/resource/55e8f966-d5c8-438e-85bc-c7a5a26f4863) on Monday 08/06/20 .
 
 # Uploading data on the server
 
-**screen shots about opal server dataset spreadsheet some data placeholer** **<- Patricia is this needed?**
+YES PLEASE ADD SOME SCREEN HERE ...
 
 # Client analysis 
 ## Installing DataSHIELD:
-The VM with the data used for this COVID-19 analysis is available from the github folder https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data
+A VM is used with some uploaded COVID-19  data. The latter can be installed from the **Useful reading section**. Some more instructions can be found here [here](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data).
 
-Installation instructions for how to install and run the VM are found on the DataSHIELD wiki at https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/931069953/Installation%2BTraining%2BHub-%2BDataSHIELD%2Bv6
+Once DataSHIELD has been installed, a DataSHIELD analyst can write a R script. The latter calls some client-side functions.
 
-Once this is complete, and DataSHIELD is installed on the clientside using:
-```R
-install.packages('DSI')
-install.packages('DSOpal')
-install.packages('DSLite')
-install.packages('dsBaseClient', repos='http://cran.obiba.org', type='source')
-```
-Then, the rest of this demonstration can be followed with ease. A full R script of the demonstrated analysis is also available in https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data
+ A full R script of the demonstrated analysis is also available in https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data
 
 ## Connecting to the server
 
