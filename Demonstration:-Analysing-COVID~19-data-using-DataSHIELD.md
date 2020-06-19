@@ -18,7 +18,7 @@ The source of the datasets: data was accessed from https://data.europa.eu/euodp/
 
 # Uploading data on the server
 
-screen shots about opal server dataset spreadsheet some data
+** screen shots about opal server dataset spreadsheet some data placeholer** **<- Patricia is this needed?**
 
 # Client analysis 
 ## Installing DataSHIELD:
@@ -240,6 +240,18 @@ polygon(x=c(-10,0,0,-10),y=c(-2,-2,0.3,0.3),col= my_colors)
 The plot this yields is:
 ![e-Rum_plot_1](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_plot_1.png)
 Note that where the number of cases previously appeared up the y axis, now they appear along the x axis, with the normal density plotted against them.
+
+At this point, we can't say that our model of the distribution makes much sense. 
+
+Either
+a) our sqrt transformation didn't work well (although a sqrt transformation would never create negative values...)
+
+or
+
+b) the underlying dataset is not normally distributed. This is the more likely one.
+
+# What else could be done with the data?
+
 
 
 # Speaking notes
