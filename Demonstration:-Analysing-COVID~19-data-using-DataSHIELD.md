@@ -113,6 +113,9 @@ This produces what variables can be accessed.
 
 Multiple iterations of ds.class() on each of the colnames  then can illuminate what type of data each variable is.
 
+##STUART: what simple function can be used to artificially create a "disclosure error"?
+
+
 ## Scatter plots 
 From the colnames, we have learnt that each country on each continent has case numbers and death numbers for each day of the months from January-June. **<- haven't actually deduced this... is there a way to find out what value entries there are in a column?**
 
@@ -159,7 +162,7 @@ The numbers in Europe take off, as is the case in Oceania, and Africa, in Asia t
 
 Code is available in the accompanying analysis script for all the months up to June.
 
-Code is also available showing time series graphs for death statistics in each of the months also.
+Code is also available showing time series graphs for death statistics in each of the months.
 
 # Investigation: comparing Asia to Oceania
 
