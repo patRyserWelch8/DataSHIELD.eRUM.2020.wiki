@@ -57,7 +57,7 @@ A data cleaning process has ensured each server uses the same meta-data (see abo
 
 The client analysis has several steps:
 
-1. Connecting to DataSHIELD server
+1. Connecting to DataSHIELD servers
 2. Exploring the data
 3. Plotting the data
 4. Conducting a comparison analysis.
