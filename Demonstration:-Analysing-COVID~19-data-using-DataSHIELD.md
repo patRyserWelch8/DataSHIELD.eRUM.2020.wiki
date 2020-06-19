@@ -194,7 +194,7 @@ what we can see is that europe comes in "worst", with cases in the order of x10^
 
 This plot is still not the best it could be. The spread of possible case numbers is clearly not normally distributed, it is highly clustered towards the zero lower bound end and very dispersed at the upper end of case numbers. It could be replotted with a logged y axis - but there were some errors while performing ds.log(). **<-should i talk about errors??**
 
-There is however another solution- the cases variable can be square-root transformed. "This will have a moderate effect on the distribution and usually works for data with non-constant variance. However, it is considered to be weaker than logarithmic or cube root transforms." [1]
+There is however another solution - the cases variable can be square-root transformed. "This will have a moderate effect on the distribution and usually works for data with non-constant variance. However, it is considered to be weaker than logarithmic or cube root transforms." [1]
 
 ```R
 ds.make(toAssign = "(Population_scaled_cases)^0.5", newobj = "Population_sqrt_scaled_cases", datasources = connections)
