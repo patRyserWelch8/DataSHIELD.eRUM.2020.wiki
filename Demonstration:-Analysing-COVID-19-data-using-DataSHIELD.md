@@ -49,7 +49,7 @@ This leaves us ready to start the analysis.
 
 # Client analysis 
 
-In this demonstration, we are simulating our five DataSHIELD servers using one virtual machine. DataSHIELD Analysts are strongly encouraged to use HTTPS for securing their communication and keep the login data safely within their consortium or organisations. A driver allows to connect to a variety of storage, such data warehouse or gene databases, for example.
+In this demonstration, we are simulating our five DataSHIELD servers using one virtual machine. DataSHIELD Analysts are strongly encouraged to use HTTPS for securing their communication and keep the login data safely within their consortium or organisations. A driver allows to connect to a variety of storage, such as data warehouses or gene databases, for example.
 
 ![DataSHIELD analysis server diagram](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/DataSHIELD%20analysis%20server%20diagram.png)
 
