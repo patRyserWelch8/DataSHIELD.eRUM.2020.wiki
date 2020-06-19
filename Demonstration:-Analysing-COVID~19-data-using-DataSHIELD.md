@@ -218,6 +218,27 @@ ds.var(x="Population_sqrt_scaled_cases", datasources= connections)[[1]][[1,1]]
 ```
 The first [[x]] isolates the first part of the output which is a table, the second [[y,z]] accesses the element of the table. Here the first row and first column refers to the mean and variance for africa, respectively.
 
+From this we can simply create a visualisation of the cases in africa over the 6 monoth period:
+```R
+a<-ds.mean(x="Population_sqrt_scaled_cases", datasources= connections)[[1]][[1,1]] # extracts the mean for cases in africa
+b<-ds.var(x="Population_sqrt_scaled_cases", datasources= connections)[[1]][[1,1]] # extracts the variance for cases in africa
+c<-sqrt(ds.var(x="Population_sqrt_scaled_cases", datasources= connections)[[1]][[1,1]]) 
+par(mfrow=c(1,1))
+plot(seq(-5,10,by=0.01),dnorm(seq(-5,10,by=0.01),mean=a , c), xlab="Square root-transformed number of cases in Africa",ylab="Normal density curve for mean = 0.9830229 and standard deviation = 0.706878", type="l")
+?abline
+abline(v=0, col="red")
+abline(v=c(a,a+c,a+2*c),col="blue")
+
+#how to create shaded area?
+# source for solution: https://stackoverflow.com/questions/15975653/shading-certain-area-in-r
+?polygon
+install.packages("scales")
+library("scales")
+my_colors <-alpha(rainbow(6), alpha = 0.35)
+polygon(x=c(-10,0,0,-10),y=c(-2,-2,0.3,0.3),col= my_colors)
+```
+
+
 
 # Speaking notes
 --- explain why subsets take so long
