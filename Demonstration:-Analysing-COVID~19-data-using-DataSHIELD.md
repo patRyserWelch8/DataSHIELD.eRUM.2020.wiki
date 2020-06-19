@@ -254,8 +254,17 @@ or
 
 b) the underlying dataset is not normally distributed. This is the more likely one.
 
-# What else could be done with the data?
+# Where could we go from here?
 
+- It would be interesting to use a different transformation such as log or cube root, instead of square rooting, to see if the case data could be modelled normally. From that point, a table of all the means and variances on each continent could be created.
+
+- "prettify" the scatter plots: something not yet introduced in DataSHIELD, but is being considered to implement it in the future. With this, we could colour plotted points according to country to visually draw out any particularly high ones.
+
+- could do population scaling/ transforming/ fitting to a distribution on a per-month basis, to observe the change in central tendency and spread over time between continents.
+
+- could attempt to subset individual countries to see how they compared to the rest of their continent
+
+- could create a scatterplot of deaths/cases ratio against time, to see if it's particularly high in any continent (with possible inferences about worse outcomes for people catching it where this statistic is higher). Again could be split into month-by-month plots.
 
 
 # Speaking notes
