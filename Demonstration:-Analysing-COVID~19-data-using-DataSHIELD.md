@@ -44,7 +44,7 @@ library(DSOpal)
 library(dsBaseClient)
 ```
 Then we use the login builder, new to DataSHIELD version 6. Each argument of the builder is relevant, and would change if connecting to a different study. Here, we have prior knowledge that each of the datasets portrays covid data from a different continent. Therefore each server gets intuitively named after the data it is accessing, e.g. "africa". the url, user and password are the default for the training virtual machines, where this covid data is hosted. The table argument specifies the table which should be loaded into data frame call "D" from from the database.
-
+![DataSHIELD analysis server diagram](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/DataSHIELD%20analysis%20server%20diagram.png)
 ```R
 builder <- DSI::newDSLoginBuilder()
 
