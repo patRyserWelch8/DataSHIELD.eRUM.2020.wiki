@@ -214,6 +214,50 @@ ds.mean(x="Population_sqrt_scaled_cases", datasources= connections)
 ?ds.var()
 ds.var(x="Population_sqrt_scaled_cases", datasources= connections)
 ```
+The outputs of these are an interesting comparison between continents:
+```R
+> ds.mean(x="Population_sqrt_scaled_cases", datasources= connections)
+  Aggregated (meanDS(Population_sqrt_scaled_cases)) [====================================] 100% / 0s
+$Mean.by.Study
+        EstimatedMean Nmissing Nvalid Ntotal
+africa      0.9830229      128   4513   4641
+america     2.0317078      214   4309   4523
+asia        1.7405664        0   5431   5431
+europe      2.8874517        7   6921   6928
+oceania     0.8016230        0    796    796
+
+$Nstudies
+[1] 5
+
+$ValidityMessage
+        ValidityMessage 
+africa  "VALID ANALYSIS"
+america "VALID ANALYSIS"
+asia    "VALID ANALYSIS"
+europe  "VALID ANALYSIS"
+oceania "VALID ANALYSIS"
+
+> ds.var(x="Population_sqrt_scaled_cases", datasources= connections)
+$Variance.by.Study
+        EstimatedVar Nmissing Nvalid Ntotal
+africa      2.913433      128   4513   4641
+america     8.954753      214   4309   4523
+asia       11.052543        0   5431   5431
+europe     15.191859        7   6921   6928
+oceania     2.391546        0    796    796
+
+$Nstudies
+[1] 5
+
+$ValidityMessage
+        ValidityMessage 
+africa  "VALID ANALYSIS"
+america "VALID ANALYSIS"
+asia    "VALID ANALYSIS"
+europe  "VALID ANALYSIS"
+oceania "VALID ANALYSIS"
+```
+
 
 These can be used to plot locally in RStudio, by extracting individual entries of the DataSHIELD output:
 ```R
