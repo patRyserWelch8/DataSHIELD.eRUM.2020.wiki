@@ -266,6 +266,7 @@ b) the underlying dataset is not normally distributed. This is the more likely o
 
 - could create a scatterplot of deaths/cases ratio against time, to see if it's particularly high in any continent (with possible inferences about worse outcomes for people catching it where this statistic is higher). Again could be split into month-by-month plots.
 
+The DataSHIELD analysis script, and software, is available should you want to try any of these things, or if you have an idea of your own!
 
 # Speaking notes
 --- explain why subsets take so long
