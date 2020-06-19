@@ -18,7 +18,7 @@ The source of the datasets: data was accessed from https://data.europa.eu/euodp/
 
 # Uploading data on the server
 
-** screen shots about opal server dataset spreadsheet some data placeholer** **<- Patricia is this needed?**
+**screen shots about opal server dataset spreadsheet some data placeholer** **<- Patricia is this needed?**
 
 # Client analysis 
 ## Installing DataSHIELD:
@@ -127,7 +127,7 @@ ds.scatterPlot("D$day","D$cases")
 Applying scatter plot for cases over the entire dataset yields the graph:
 ![e-Rum_scatterplot_1](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_scatterplot_1.png)
 
-It doesn't work well; the dates for all the months are overlaying; and there is no differentiation between nodes **<-- Patricia: is nodes the right term? ** to pick out which month is highest or lowest. The early months where cases are low would be drowned out in this plot.
+It doesn't work well; the dates for all the months are overlaying; and there is no differentiation between nodes **<-- Patricia: is nodes the right term?** to pick out which month is highest or lowest. The early months where cases are low would be drowned out in this plot.
 
 What is needed is subsetting the data. We should use the function ds.dataFrameSubset()
 ```R
