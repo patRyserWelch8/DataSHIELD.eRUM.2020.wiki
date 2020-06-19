@@ -18,7 +18,7 @@ The functions for omics data analysis are available in [`dsOmicsClient`](https:/
 
 [**Gene expression**](https://www.genome.gov/genetics-glossary/Gene-Expression): A process by which the information encoded in a gene is used in the synthesis of a functional product, such as protein. 
 
-[**limma**](https://www.bioconductor.org/packages/release/bioc/vignettes/limma/inst/doc/usersguide.pdf): an R/Bioconductor package for the analysis of data from gene expression experiments. The data for the analysis can be obtained using microarray or RNA-seq technologies.  This package has been adapted in dataSHIELD through [`ds.limma`](https://github.com/isglobal-brge/dsOmicsClient/blob/master/R/ds.limma.R) client-side and [`limmaDS`](https://github.com/isglobal-brge/dsOmics/blob/master/R/limmaDS.R) server-side function. 
+[**limma**](https://www.bioconductor.org/packages/release/bioc/vignettes/limma/inst/doc/usersguide.pdf): an R/Bioconductor package for the analysis of data from gene expression experiments. The data for the analysis can be obtained using microarray or RNA-seq technologies.  This package has been adapted in DataSHIELD through [`ds.limma`](https://github.com/isglobal-brge/dsOmicsClient/blob/master/R/ds.limma.R) client-side and [`limmaDS`](https://github.com/isglobal-brge/dsOmics/blob/master/R/limmaDS.R) server-side function. 
 
 [**Microarray**](https://www.genome.gov/about-genomics/fact-sheets/DNA-Microarray-Technology): A microarray is a laboratory tool used to measure the expression levels of thousands of genes simultaneously. Samples are arranged on the array in tiny spots with defined positions, each spot containing a known DNA sequence or gene.  
 
@@ -40,7 +40,7 @@ The resources open the possibility to data analysts to access remotely to big, c
 
 ## Install server packages
 
-To analyse omics data using dataSHIELD is necessary to install [`dsBase`](https://github.com/LeireAbarrategui/dsBase), [`dsOmics`](https://github.com/isglobal-brge/dsOmics) and [`resourcer`](https://github.com/obiba/resourcer) in the opal server through **Administration** site by accessing to **dataSHIELD** tab. 
+To analyse omics data using dataSHIELD it is necessary to install [`dsBase`](https://github.com/LeireAbarrategui/dsBase), [`dsOmics`](https://github.com/isglobal-brge/dsOmics) and [`resourcer`](https://github.com/obiba/resourcer) in the opal server through the **Administration** site by accessing the **DataSHIELD** tab. 
 
 ![How to install dsBase package  into the opal server](https://github.com/LeireAbarrategui/DataSHIELD.eRUM.2020/blob/master/Images/install_dsBase.PNG)
 ![How to install dsOmics package  into the opal server](https://github.com/LeireAbarrategui/DataSHIELD.eRUM.2020/blob/master/Images/install_dsOmics.PNG)
@@ -49,20 +49,20 @@ To analyse omics data using dataSHIELD is necessary to install [`dsBase`](https:
 ## Obtaining the data for the tutorial and declaring the resource in the opal server
 ### Data collection 
 
-For this tutorial, we are going to use transcriptomic data which is in [ISGlobal](https://brge.isglobal.org/category/downloads/) server that is in Barcelona. The data was collected by [Estonian Biobank](https://genomics.ut.ee/en/access-biobank) which is a population-based biobank of the [Estonian Genome Center of the University of Tartu (EGCUT)](http://www.biomarcare.eu/the-cohorts-biomarcare/24-population-based-cohorts/34-estonian-genome-center-of-the-university-of-tartu-egcut). The dataset can be downloaded through this link: https://brge.isglobal.org/downloads/eSet_EGCUT_inv.Rdata. Note that it is not necessary to download the data for this tutorial.
+For this tutorial, we are going to use transcriptomic data which is in the [ISGlobal](https://brge.isglobal.org/category/downloads/) server, in Barcelona. The data was collected by [Estonian Biobank](https://genomics.ut.ee/en/access-biobank) which is a population-based biobank of the [Estonian Genome Center of the University of Tartu (EGCUT)](http://www.biomarcare.eu/the-cohorts-biomarcare/24-population-based-cohorts/34-estonian-genome-center-of-the-university-of-tartu-egcut). The dataset can be downloaded through this link: https://brge.isglobal.org/downloads/eSet_EGCUT_inv.Rdata. Note that it is not necessary to download the data for this tutorial.
 
-Whole-Genome gene-expression levels from whole blood RNA were obtained by Illumina HT12v3 arrays according to manufacture’s protocols. All probes with primer polymorphisms were discarded, leaving 48,803 probes. Raw gene expression data was Log-Quantile normalized using [MixupMapper](https://academic.oup.com/bioinformatics/article/27/15/2104/400933) software and gene expression represents the residuals after removing unwanted variability using the first 40 principal components. 
+Whole-Genome gene-expression levels from whole blood RNA were obtained by Illumina HT12v3 arrays. All probes with primer polymorphisms were discarded, leaving 48,803 probes. Raw gene expression data was Log-Quantile normalized using [MixupMapper](https://academic.oup.com/bioinformatics/article/27/15/2104/400933) software and gene expression represents the residuals after removing unwanted variability using the first 40 principal components. 
 
 
 ### Declare the resource in the server-side
 
-To analyse the data it is necessary to decelerate the resource using **resourcer** API. For this propose access to **Explore Data** tab through **Dashboard** site and select **+Add Resource** inside **OMICS** project. 
+To analyse the data it is necessary to decelerate the resource using **resourcer** API. To do this, access the **Explore Data** tab via **Dashboard** site and select **+Add Resource** inside **OMICS** project. 
 
 ![Declaration of a resource corresponding to a format ExpressionSet](https://github.com/LeireAbarrategui/DataSHIELD.eRUM.2020/blob/master/Images/declare_resource.png)
 
 # Configuring the client-side
 ## Install and load client-side packages
-Before starting the data analysis the following R packages must be installed and loaded in the client-side. Note that if you already are DataSHIELD user you only need to install `dsOmicsClient`:
+Before starting the data analysis the following R packages must be installed and loaded in the client-side. Note that if you are already a DataSHIELD user you only need to install `dsOmicsClient`:
 
 ```R
 devtools::install_github("datashield/DSI", dependencies = TRUE)
@@ -191,7 +191,7 @@ sqrt(variance[[1]][1])
 ```R
 [1] 15.92495
 ```
-In the above results, we can see that the maximum age of the participants is 84 years and the minimum 18 years. Also, the mean age of the participants is 37.6 years with a standard deviation of 15.9 years, so we can say that the age of the participants spread out from the mean. 
+In the above results, we can see that the maximum age is 84 years and the minimum 18 years. Also, the mean age is 37.6 years with a standard deviation of 15.9 years, so we can say that the age of the participants spread out from the mean. 
 
 The gender variable can be inspected by visualizing a table with the number of participants at each level of the variable: 
 
@@ -205,7 +205,7 @@ rse$gender   1
          1 490
          2 488
 ```
-As it is illustrated in the above table, the number of females and males in the study is similar.
+As illustrated in the above table, the number of females and males in the study is similar.
 
 Finally, in order to compare the gene expression between female and male (`gender` covariate) we are going to perform a differential expression analysis using `ds.limma()` function: 
 
@@ -227,7 +227,7 @@ Finally, in order to compare the gene expression between female and male (`gende
 10 6020~ -1.64 -1.91  -1.37 -0.0638 -12.0 3.82e-31  1.87e-27  58.2
 # ... with 48,793 more rows, and 1 more variable: SE <dbl>
 ```
-To study the obtained results in the above analysis, it is not necessary to use DataSHIELD functions due to this information is in the client-side, so we can use the native R functions. 
+To study the obtained results in the above analysis, it is not necessary to use DataSHIELD functions, as this information is in the client-side, so we can use the native R functions. 
 
 For the identification of differentially expressed genes, we are going to use the `logFC` and `adj.P.Val` columns. For those who are not familiar, the log fold change (logFC) describes the log difference in expression level between experimental conditions ([logFC visual explanation](http://rstudio-pubs-static.s3.amazonaws.com/13988_bb11d85b79b2436280de434988558140.html)). 
 
