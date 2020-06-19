@@ -192,9 +192,9 @@ what we can see is that europe comes in "worst", with cases in the order of x10^
 
 ## Further investigation: central tendency and spread?
 
-This plot is still not the best it could be. The spread of possible case numbers is clearly not normally distributed, it is highly clustered towards the zero lower bound end and very dispersed at the upper end of case numbers. It could be replotted with a logged y axis - but there were some errors while performing ds.log(). **<-should i talk about errors??**
-
-There is however another solution - the cases variable can be square-root transformed. "This will have a moderate effect on the distribution and usually works for data with non-constant variance. However, it is considered to be weaker than logarithmic or cube root transforms." [1]
+This plot is still not the best it could be. The spread of possible case numbers is clearly not normally distributed, it is highly clustered towards the zero lower bound end and very dispersed at the upper end of case numbers.
+<!-- It could be replotted with a logged y axis - but there were some errors while performing ds.log(). **<-should i talk about errors??** -->
+There is a solution - the cases variable can be square-root transformed. "This will have a moderate effect on the distribution and usually works for data with non-constant variance. However, it is considered to be weaker than logarithmic or cube root transforms." [1]
 
 ```R
 ds.make(toAssign = "(Population_scaled_cases)^0.5", newobj = "Population_sqrt_scaled_cases", datasources = connections)
@@ -220,7 +220,7 @@ These can be used to plot locally in RStudio, by extracting individual entries o
 ds.mean(x="Population_sqrt_scaled_cases", datasources= connections)[[1]][[1,1]] 
 ds.var(x="Population_sqrt_scaled_cases", datasources= connections)[[1]][[1,1]]
 ```
-The first [[x]] isolates the first part of the output which is a table, the second [[y,z]] accesses the element of the table. Here the first row and first column refers to the mean and variance for africa, respectively.
+The first [[x]] isolates the first part of the output which is a table, the second [[y,z]] accesses the element of the table. Here the first row and first column refers to the mean and variance for africa, respectively. The double square brackets are necessary as datashield outputs are often in the form of a "list".
 
 From this we can simply create a visualisation of the cases in africa over the 6 monoth period:
 ```R
