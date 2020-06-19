@@ -108,7 +108,7 @@ $study1
 attr(,"package")
 [1] "Biobase"
 ```
-[ExpressionSet](https://www.bioconductor.org/packages/release/bioc/vignettes/Biobase/inst/doc/ExpressionSetIntroduction.pdf) is a Biocnductor’s data class that combines several different sources of information into a single convenient structure. It contains expression data from microarray experiments, meta-data describing samples in the experiment, annotations and meta-data related with the features on the chip or technology used for the experiment, information about the protocol used for processing each sample experiment description. Taking into account that DataSHIELD is non-disclosive we cannot visualize in the client-side all this information. The next steps illustrate the information that we can obtain from this type of datasets using DataSHIELD. 
+[ExpressionSet](https://www.bioconductor.org/packages/release/bioc/vignettes/Biobase/inst/doc/ExpressionSetIntroduction.pdf) is a Biocnductor’s data class that combines several different sources of information into a single convenient structure. It contains expression data from microarray experiments, meta-data describing samples in the experiment, annotations and meta-data related with the features on the chip or technology used for the experiment, information about the protocol used for processing each sample and experiment description. Taking into account that DataSHIELD is non-disclosive we cannot visualize in the client-side all this information. The next steps illustrate the information that we can obtain from this type of datasets using DataSHIELD. 
 
 The number of features and samples can be calculated using `ds.dim()` function: 
 
