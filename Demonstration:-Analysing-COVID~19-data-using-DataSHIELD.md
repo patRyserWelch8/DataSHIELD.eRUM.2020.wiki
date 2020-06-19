@@ -73,7 +73,7 @@ The DSI::datashield.login() command connects the R session to the data server be
 ## Exploring the data
 We cannot directly observe the data using familiar commands such as head().
 
-Instead we must use only summary statistics that do not give away individual datapoints, which it may be very important not to disclose when dataSHIELD is deployed in a real world scenario.
+Instead we must use only summary statistics that do not give away individual datapoints, which it may be very important not to disclose when DataSHIELD is deployed in a real world scenario.
 
 All DataSHIELD functions are prefixed with "ds.". There are 93 available as of DataSHIELD release v6.0. This list can be viewed at the wiki page https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/1184825438/List+of+all+DataSHIELD+functions+v6
 
@@ -271,7 +271,7 @@ The DataSHIELD analysis script, and software, is available should you want to tr
 # Speaking notes
 --- explain why subsets take so long
 
---- do the generic scatterplot- explain dataSHIELD is capable of doing it- but explain why it's no good and solution
+--- do the generic scatterplot- explain DataSHIELD is capable of doing it- but explain why it's no good and solution
 
 --- emphasise in the plots how different the axes are- interpret this to our real world understanding
 
