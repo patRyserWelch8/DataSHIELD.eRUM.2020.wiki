@@ -11,14 +11,29 @@
 This brief demonstration illustrates some currently relevant COVID-19 data pertaining to case & death numbers from around the world. It shows how a DataSHIELD analyst (or data scientist) may access the data remotely using a non-disclosive federated analysis system.
 
 # Introduction
-For this demonstration, we took publicly-available data and uploaded them to a server hosted on a virtual machine running on a PC.  The COVID19 data isn't sensitive, but for this exercise we are pretending the case and deaths values are sensitive.
+For this demonstration, we took publicly-available data and uploaded them to a server hosted on a virtual machine running on a PC.  The COVID19 data isn't sensitive, but for this exercise we are pretending the case and deaths values _are_ sensitive.
 
 **Resources:** 
 * [EU Open Data Portal] (https://data.europa.eu/euodp/en/data/dataset/covid-19-coronavirus-data/resource/55e8f966-d5c8-438e-85bc-c7a5a26f4863). The data was downloaded on Monday 08/06/20.
 * [DataSHIELD Analyst script] (https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data)
+
 # Uploading data on the server
 
-YES PLEASE ADD SOME SCREEN HERE ... WITH THE DATA DICTIONARY AND  THANK YOU
+The .xls file provided by the EU Open Data Portal contained 20,000+ entries about countries across the world's continents. For the purposes of learning about studying different servers, we cut the spreadsheet by continent, and saved it as a .csv file format.
+
+![e-Rum_data_preparation_1](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_data_preparation_1.PNG)
+
+For the Opal server, each .csv needs a dictionary metadata file, which is uploaded in .xls form. 
+
+![e-Rum_data_preparation_2](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_data_preparation_2.PNG)
+
+The first page of the spreadsheet contains the variables, while the second "categories" page holds information about any factor levels for variables that are factors. In this particular case, there are no factors to define.
+
+Once the data has been cleaned and prepared, it can be added to the Opal server by the online portal, for a VM this is accessed via the broswser at http://192.168.56.100:8080/
+
+![e-Rum_data_preparation_3](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_data_preparation_3.PNG)
+
+
 
 # Client analysis 
 
