@@ -36,7 +36,7 @@ The resources open the possibility to data analysts to access remotely to big, c
 
 ![Resources: a new DataSHIELD infrastructure](https://github.com/LeireAbarrategui/DataSHIELD.eRUM.2020/blob/master/Images/resources_diagram.PNG)
 
-# Configure opal server
+# Configure the opal server
 
 ## Install server packages
 
