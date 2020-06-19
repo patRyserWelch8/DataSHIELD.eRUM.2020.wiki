@@ -21,6 +21,13 @@ For this demonstration, we took publicly-available data and uploaded them to a s
 YES PLEASE ADD SOME SCREEN HERE ... WITH THE DATA DICTIONARY AND  THANK YOU
 
 # Client analysis 
+
+In this demonstration, we are simulating our five DataSHIELD servers using one virtual machine. DataSHIELD Analysts are strongly encouraged to use HTTPS for securing their communication and keep the login data safely within their consortium or organisations. A driver allows to connect to a variety of storage, such data warehouse or gene databases, for example.
+
+![DataSHIELD analysis server diagram](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/DataSHIELD%20analysis%20server%20diagram.png)
+
+A data cleaning process has ensured each server uses the same meta-data (see above data dictionary). Therefore each server gets intuitively named after the data it is representing, e.g. "africa". the url, user and password are the default for the training virtual machines, where the Covid data is hosted. The symbol argument specifies name of a dataframe or tibble on each DataSHIELD server. In our code, we named it "D". Other name, can be used.
+
 The client analysis has several steps:
 
 1. Connecting to at least DataSHIELD server
@@ -36,9 +43,6 @@ library(dsBaseClient)
 ```
 The login builder was introduced to DataSHIELD version 6, but prototyped in version 5. Each argument needs to be adapted for each server. For example, each server has been given a unique name; one for each continent. An IP address is often provided by the data governance, with a password and user id. A S6 class referred as builder appends each server information and then transform it in a format understood by login mechanism to a DataSHIELD server.
 
-In this demonstration, we are simulating our five DataSHIELD servers using one virtual machine. DataSHIELD Analysts are strongly encouraged to use HTTPS for securing their communication and keep the login data safely within their consortium or organisations. A driver allows to connect to a variety of storage, such data warehouse or gene databases, for examples.
-
-A data cleaning process has ensured each server uses the same meta-data (see above data dictionary). Therefore each server gets intuitively named after the data it is representing, e.g. "africa". the url, user and password are the default for the training virtual machines, where the Covid data is hosted. The symbol argument specifies name of the dataframe on each DataSHIELD server. In our code, we named it "D". Other name, can be used.
 
 ```R
 builder <- DSI::newDSLoginBuilder()
@@ -63,23 +67,15 @@ logindata <- builder$build()
 
 connections <- DSI::datashield.login(logins = logindata, assign = TRUE, symbol = "D")
 ```
-The DSI::datashield.login() command connects the R session to the data server behind the firewall.
-
-![DataSHIELD analysis server diagram](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/DataSHIELD%20analysis%20server%20diagram.png)
+The DSI::datashield.login() command connects the R session to the data server behind a firewall. A TCP/IP connection occurs to an Opal Server. This Opal servers starts an R session on a R Server. If the data is stored in a database (i.e., document-based or relational), then the data is uploaded as data frame or a tibble in the R Server session. Otherwise, the link to the data source is managed in a transparent manner.
 
 ## Exploring the data
-We cannot directly observe the data using familiar commands such as head().
+We cannot directly observe the data using familiar commands such as head(). All the data is kept on a DataSHIELD server. Instead we must use only summary statistics that do not reveal individual data points. It is essential not to disclose any data, otherwise the data governance agreement is breached. 
 
-Instead we must use only summary statistics that do not give away individual datapoints, which it may be very important not to disclose when DataSHIELD is deployed in a real world scenario.
+All DataSHIELD client-side functions are prefixed with "ds.". 93 are currently available, and we are developing more related to non-parametric statistics and in the future some non-disclosive federated machine learning.  This [list](https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/1184825438/List+of+all+DataSHIELD+functions+v6)  provides more information.
 
-All DataSHIELD functions are prefixed with "ds.". There are 93 available as of DataSHIELD release v6.0. This list can be viewed at the wiki page https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/1184825438/List+of+all+DataSHIELD+functions+v6
+The function _ds.dim_ provides similar functionality as the regular R command dim(). It shows to the DataSHIELD Analyst the structure of the data available on each server.
 
-A useful one to start with is ds.dim, a good analogue for the regular R command dim().
-
-```R
-ds.dim(x = 'D')
-```
-This produces R output
 ```R
 > ds.dim(x = 'D')
   Aggregated (dimDS("D")) [==============================================================] 100% / 0s
@@ -101,18 +97,9 @@ $`dimensions of D in oceania`
 $`dimensions of D in combined studies`
 [1] 22319    11
 ```
-It takes a noticeable amount of time for DataSHIELD functions to return outputs to the analyst on the clientside. The input is being relayed to the server, the server computer (here the resources allocated to the virtual machine) is performing the analysis, and then the results are being relayed back to the user.
+It takes a reasonable amount of time for DataSHIELD servers to return outputs to the analyst on the client-side. An http requests has been sent to each server individually and the client-function has collected each server response to compute its outcome.
 
-Another useful investigation is
-```R
-ds.colnames(x='D')
-```
-This produces what variables can be accessed.
-
-Multiple iterations of ds.class() on each of the colnames  then can illuminate what type of data each variable is.
-
-## STUART: what simple function can be used to artificially create a "disclosure error"?
-
+The DataSHIELD analyst has also explored further the data with ds.colnames and ds.class. These client-side functions provides the name of the columns and the classes (R data type) of each column.
 
 ## Scatter plots 
 From the colnames, we have learnt that each country on each continent has case numbers and death numbers for each day of the months (January-June). 
