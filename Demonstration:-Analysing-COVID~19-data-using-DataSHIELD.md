@@ -12,7 +12,7 @@ This brief demonstration illustrates some currently relevant COVID-19 data perta
 
 # Introduction
 
-For this demonstration, we took publicly-available data and uploaded them to a server hosted on a virtual machine running on a PC.
+For this demonstration, we took publicly-available data and uploaded them to a server hosted on a virtual machine running on a PC.  The COVID19 data isn't sensitive, but for this exercise we are pretending the case and deaths values are sensitive.
 
 The source of the datasets: data was accessed from https://data.europa.eu/euodp/en/data/dataset/covid-19-coronavirus-data/resource/55e8f966-d5c8-438e-85bc-c7a5a26f4863 on Monday 08/06/20 .
 
