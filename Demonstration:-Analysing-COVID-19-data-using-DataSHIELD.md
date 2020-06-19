@@ -29,11 +29,23 @@ For the Opal server, each .csv needs a dictionary metadata file, which is upload
 
 The first page of the spreadsheet contains the variables, while the second "categories" page holds information about any factor levels for variables that are factors. In this particular case, there are no factors to define.
 
-Once the data has been cleaned and prepared, it can be added to the Opal server by the online portal, for a VM this is accessed via the broswser at http://192.168.56.100:8080/
+Once the data has been cleaned and prepared, it can be added to the Opal server by the online portal, for a Virtual Machine this is accessed via the broswser at http://192.168.56.100:8080/
 
 ![e-Rum_data_preparation_3](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_data_preparation_3.PNG)
 
+Inside the Dashboard/Projects , there are several named projects including COVID-19. Had we not already put it there, the blue "Add Project" button would be used, for which a "Name", "Title, "Database Type", and "Description" would be specified.
 
+![e-Rum_data_preparation_4](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_data_preparation_4.PNG)
+
+With the project created, each metadata file can be added using "Add table from dictionary".
+
+![e-Rum_data_preparation_5](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_data_preparation_5.PNG)
+
+And to each metadata file is added the .csv data file.
+
+![e-Rum_data_preparation_6](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_data_preparation_6.PNG)
+
+This leaves us ready to start the analysis. 
 
 # Client analysis 
 
