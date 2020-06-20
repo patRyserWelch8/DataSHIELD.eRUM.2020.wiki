@@ -38,7 +38,7 @@ R project | Wiki tutorial| Author
  [C. TutorialParser](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/C.%20TutorialParser) | [Limiting Access to the data ](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Limiting-access-to-the-data) | P. Ryser-Welch
 [D. TutorialClientFunction](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/D.%20TutorialClientFunction) | [Two types of analysis](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Virtually-joined-and-server-level-analysis) | P. Ryser-Welch
 [E. TutorialThreshold](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/E.%20TutorialThreshold) | [Limiting inference](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Limiting-inference) | P.Ryser-Welch
-F. Analysing Covid-19 data | [Demonstration](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data) | A. Westerberg
+F. Analysing Covid-19 data | [Demonstration of a DataSHIELD analysis](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data) | A. Westerberg
 G. Omics Data | [Gene expression analysis](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/wiki/Introduction-to-Omic-data-analysis-using-DataSHIELD) | L. Abarrategui
 H. Visualisation | [Introduction to non-disclosive visualisation techniques](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/blob/master/H.%20Visualisation/Visualisation.pdf) | D. Avraam
 None | [an overview of the DataSHIELD](https://www.datashield.ac.uk/about/datashielddetailedoverview/) | P. Burton, P. Ryser-Welch, S. Wheater, M. Murtag, Yannick Macron
