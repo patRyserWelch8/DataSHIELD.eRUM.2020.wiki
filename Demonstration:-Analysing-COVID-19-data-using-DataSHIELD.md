@@ -15,7 +15,7 @@ For this demonstration, we took publicly-available data and uploaded them to a s
 
 **Resources:** 
 * [EU Open Data Portal](https://data.europa.eu/euodp/en/data/dataset/covid-19-coronavirus-data/resource/55e8f966-d5c8-438e-85bc-c7a5a26f4863). The data was downloaded on Monday 08/06/20.
-* [DataSHIELD Analyst script](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data)
+* [DataSHIELD Analyst script](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data) to follow along with this analysis, or develop your own! It is well commented to understand each line of code and the motivations for each step.
 
 # Uploading data on the server
 
