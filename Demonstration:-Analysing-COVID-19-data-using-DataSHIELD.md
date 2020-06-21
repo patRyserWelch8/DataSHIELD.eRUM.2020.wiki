@@ -14,8 +14,8 @@ This brief demonstration illustrates some currently relevant COVID-19 data perta
 For this demonstration, we took publicly-available data and uploaded them to a server hosted on a virtual machine running on a PC.  The COVID19 data isn't sensitive, but for this exercise we are pretending the case and deaths values _are_ sensitive.
 
 **Resources:** 
-* [EU Open Data Portal] (https://data.europa.eu/euodp/en/data/dataset/covid-19-coronavirus-data/resource/55e8f966-d5c8-438e-85bc-c7a5a26f4863). The data was downloaded on Monday 08/06/20.
-* [DataSHIELD Analyst script] (https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data)
+* [EU Open Data Portal](https://data.europa.eu/euodp/en/data/dataset/covid-19-coronavirus-data/resource/55e8f966-d5c8-438e-85bc-c7a5a26f4863). The data was downloaded on Monday 08/06/20.
+* [DataSHIELD Analyst script](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data)
 
 # Uploading data on the server
 
