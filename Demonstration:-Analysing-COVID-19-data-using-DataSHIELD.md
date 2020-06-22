@@ -17,6 +17,24 @@ For this demonstration, we took publicly-available data and uploaded them to a s
 * [EU Open Data Portal](https://data.europa.eu/euodp/en/data/dataset/covid-19-coronavirus-data/resource/55e8f966-d5c8-438e-85bc-c7a5a26f4863). The data was downloaded on Monday 08/06/20.
 * [DataSHIELD Analyst script](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data) to follow along with this analysis, or develop your own! It is well commented to understand each line of code and the motivations for each step.
 
+# Installing DataSHIELD:
+
+Newcomers to DataSHIELD (including those from the beginners workshop, 23 June) may want to follow this analysis for practise. To do so, you should download a virtual machine to practice connecting to virtually distributed servers, before using the DataSHIELD environment to analyse.
+
+The Virtual machine (VM) with the data used for this COVID-19 analysis is available from the [github folder](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data). 
+
+Installation instructions for how to install and run the VM are found on the [DataSHIELD wiki](https://data2knowledge.atlassian.net/wiki/spaces/DSDEV/pages/931069953/Installation%2BTraining%2BHub-%2BDataSHIELD%2Bv6). 
+
+Once this is complete, and DataSHIELD is installed on the clientside by starting an R session and using the _install.packages_ commands:
+```R
+install.packages('DSI')
+install.packages('DSOpal')
+install.packages('DSLite')
+install.packages('dsBaseClient', repos='http://cran.obiba.org', type='source')
+```
+Then, the rest of this demonstration can be followed with ease. A full R script of the demonstrated analysis is also available in the [github folder](https://github.com/patRyserWelch8/DataSHIELD.eRUM.2020/tree/master/F.%20Analysing%20Covid-19%20data).
+
+
 # Uploading data on the server
 
 The .xls file provided by the EU Open Data Portal contained 20,000+ entries about countries across the world's continents. For the purposes of learning about analysing distributed servers, we cut the spreadsheet by continent, and saved it as a .csv file format.
