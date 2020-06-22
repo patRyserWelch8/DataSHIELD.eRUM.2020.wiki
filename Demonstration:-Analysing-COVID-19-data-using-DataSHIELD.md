@@ -37,6 +37,8 @@ Then, the rest of this demonstration can be followed with ease. A full R script 
 
 # Uploading data on the server
 
+These instructions are not relevant to the 23 June Beginners workshop, however they are insightful to how data to be analysed looks in preparation for being uploaded to a server.
+
 The .xls file provided by the EU Open Data Portal contained 20,000+ entries about countries across the world's continents. For the purposes of learning about analysing distributed servers, we cut the spreadsheet by continent, and saved it as a .csv file format.
 
 ![e-Rum_data_preparation_1](https://github.com/alexwesterberg/DataSHIELD.eRUM.2020/blob/master/Images/e-Rum_data_preparation_1.PNG)
